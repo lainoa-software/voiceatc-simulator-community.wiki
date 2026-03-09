@@ -9,3 +9,23 @@ The file should be formatted as follows:
 * `name` - String - Longer name of runway configurations.
 * `arr` - String - Arrival runway.
 * `dep` - String - Departure runway.
+
+```json
+{
+  "airport": "LEPA",
+  "runway_configs": [
+    {
+      "id": "WLR",
+      "name": "PREFERENTIAL",
+      "arr": "24L",
+      "dep": "24R"
+    },
+    {
+      "id": "ELR",
+      "name": "NON PREFERENTIAL",
+      "arr": "06L",
+      "dep": "06R"
+    }
+  ]
+}
+```
