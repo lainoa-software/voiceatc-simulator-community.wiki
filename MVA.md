@@ -4,7 +4,7 @@ The file should be formatted as follows:
 
 `airport` - String - Airport for the MVA.
 
-`mva_areas` - Object - Contains the following information:
+`mva_areas` - Array of objects - Contains the following information:
 * `area_id` - String - Name/id for the MVA sector.
 * `minimum_altitude_ft`- Number - The MVA in feet.
 * `polygon` - Array - Contains the coordinates for the MVA sector. Should be in decimal format.
