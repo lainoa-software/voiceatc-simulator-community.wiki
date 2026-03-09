@@ -12,7 +12,8 @@ The file should be formatted as follows:
     * `text` - String - The text to display.
     * `position` - Array - Contains the coordinate for the text. Should be in decimal format.
 
-```{
+```json
+{
   "airport": "LEPA",
   "mva_areas": [
     {
@@ -60,5 +61,7 @@ The file should be formatted as follows:
           "position": [39.99478347, 3.90619976]
         }
       ]
-    },
-}```
+    }
+  ]
+}
+```
