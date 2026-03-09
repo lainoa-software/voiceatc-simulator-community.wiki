@@ -1,1 +1,1 @@
-# [Home] (https://github.com/lainoa-software/voiceatc-simulator-community/wiki)
+# [Home](https://github.com/lainoa-software/voiceatc-simulator-community/wiki)
