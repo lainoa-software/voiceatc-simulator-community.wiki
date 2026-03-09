@@ -1,4 +1,4 @@
-This file contains information regarding different runway configurations to be used. 
+This file contains information regarding different runway configurations to be used. Should be named `runway_configs.json`.
 
 The file should be formatted as follows:
 
