@@ -1,1 +1,1 @@
-First letter of ICAO code of FIR. E.g. E for ESAA FIR.
+This folder should have the name of the first letter of your FIR's ICAO code. For example for ESAA FIR it would be `E`.
