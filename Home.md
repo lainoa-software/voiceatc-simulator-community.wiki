@@ -2,4 +2,4 @@ Welcome to the VoiceATC Simulator creator wiki, where you will find all relevant
 
 The structure of the wiki is made to mimic the file structure, which is as follows;
 * Hej
- * Hej
+    * Hej
