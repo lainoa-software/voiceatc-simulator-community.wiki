@@ -1,0 +1,1 @@
+First letter of ICAO code of FIR. E.g. E for ESAA FIR.
