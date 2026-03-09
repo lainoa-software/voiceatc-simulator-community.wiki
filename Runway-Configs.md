@@ -2,7 +2,7 @@ This file contains information regarding different runway configurations to be u
 
 The file should be formatted as follows:
 
-`airport` - Airport in question. Should be a string.
+`airport` - String - Airport in question.
 
 `runway_configs` - Object. Contains the following information:
 * `id` - String - Short name of the runway configuration.
