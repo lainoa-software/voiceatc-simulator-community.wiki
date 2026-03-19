@@ -1,1 +1,1 @@
-## If you have any questions, join our Discord [HERE](https://discord.gg/Hr4Z8e3cyn)! <img width="50" height="50" alt="image" src="https://github.com/user-attachments/assets/41a5cf0d-b7f9-4ea1-ab7f-4c768be8d64a" />
+## If you have any questions, join our Discord [HERE](https://discord.gg/Hr4Z8e3cyn)! <img width="25" height="25" alt="image" src="https://github.com/user-attachments/assets/81b44dd5-bdf6-4298-a0c4-d4325aa61ffa" />
