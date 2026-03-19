@@ -86,6 +86,10 @@ The file should be formatted as follows:
   "selected_cs_color": "ffffff",
   "dragging_tfc_color": "ffffff",
   "dragging_cs_color": "ffffff",
+  "alien_tfc_color": "a5a5a7",
+  "alien_cs_color": "a5a5a7",
+  "released_tfc_color": "a5a5a7",
+  "released_cs_color": "a5a5a7"
   "geo_color": "004a00",
   "sid_color": "005200",
   "star_color": "005200",
@@ -103,9 +107,5 @@ The file should be formatted as follows:
   "wake_medium_color": "3BF451",
   "wake_heavy_color": "F0E12A",
   "wake_super_color": "C00000",
-  "alien_tfc_color": "a5a5a7",
-  "alien_cs_color": "a5a5a7",
-  "released_tfc_color": "a5a5a7",
-  "released_cs_color": "a5a5a7"
 }
 ```
