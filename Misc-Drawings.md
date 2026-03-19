@@ -3,7 +3,9 @@ This files containes all data regarding miscellaneous drawings on the radar, tha
 The file should be formatted as follows:
 
 `airports` - Array - All airports relevant for the file.
+
 `runway_config` - String - Which runway configuration should it display for.
+
 `line_selections` - Array of objects - Contains the following information:
 * `color`  - String - Either a hex code for the colour, or a set name, such as `STAR`, `SID` etc.
 * `dash_length` - Number - If having a dashed line, then this is the lenght of the dashes.
