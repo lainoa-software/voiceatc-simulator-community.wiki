@@ -1,4 +1,4 @@
-This file contains information regarding different ATC configurations, so basically which controllers cover what with certain splits. This data is also almost impossible to gather online, and relies on you having real world information from somewhere. 
+This file contains information regarding different ATC configurations, so basically which controllers cover what with certain splits. This data is also almost impossible to gather online, and relies on you having real world information from somewhere. The file should be named `sector_configs.json`.
 
 The file should be formatted as follows:
 
