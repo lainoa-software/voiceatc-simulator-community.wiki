@@ -3,7 +3,7 @@ This file contains information regarding different ATC configurations, so basica
 The file should be formatted as follows:
 
 `sector_configs` - Array of objects - Contains the following information:
-* `sector_config_id` - String - Id or name of the configuration.
+* `sector_config_id` - String - ID or name of the configuration.
 * `runway_configs` - Array - Runway configurations of where this configuration should be used.
 * `sectors` - Array of objects - Contains the following information:
     * `sector_ids` - Array or string - Sectors to be used. Must strictly be the names of those defined in `sector_definitions.json`
