@@ -1,1 +1,1 @@
-If you have any questions, join our Discord [HERE](https://discord.gg/Hr4Z8e3cyn)!
+## If you have any questions, join our Discord [HERE](https://discord.gg/Hr4Z8e3cyn)!
