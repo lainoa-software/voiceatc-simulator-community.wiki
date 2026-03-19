@@ -11,5 +11,6 @@
     * ### [Styles](https://github.com/lainoa-software/voiceatc-simulator-community/wiki/Styles)
     * ### [Sector Definitions](https://github.com/lainoa-software/voiceatc-simulator-community/wiki/Sector-Definitions)
     * ### [Sector Configurations](https://github.com/lainoa-software/voiceatc-simulator-community/wiki/Sector-Configurations)
+    * ### [Sector Influence](https://github.com/lainoa-software/voiceatc-simulator-community/wiki/Sector-Influence)
 * ## [Airport](https://github.com/lainoa-software/voiceatc-simulator-community/wiki/Airport)
     * ### [Runway Configs](https://github.com/lainoa-software/voiceatc-simulator-community/wiki/Runway-Configs)
