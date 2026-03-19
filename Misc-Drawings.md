@@ -19,8 +19,6 @@ The file should be formatted as follows:
   "line_sections": [
     {
       "color": "STAR",
-      "dash_length": 1.0,
-      "gap_length": 0.0,
       "points": [
         [40.11138888888889, -3.538611111111111],
         [40.1175, -3.5458333333333334],
