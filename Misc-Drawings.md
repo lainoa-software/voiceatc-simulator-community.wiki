@@ -41,7 +41,7 @@ The file should be formatted as follows:
     {
       "color": "#244985",
       "dash_length": 1.0,
-      "gap_length": 0.0,
+      "gap_length": 0.3,
       "points": [
         [40.27722222222222, -3.333055555555555],
         [40.2825, -3.3255555555555554],
