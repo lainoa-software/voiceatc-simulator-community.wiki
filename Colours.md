@@ -36,6 +36,16 @@ The file should be formatted as follows:
 
 ***
 
+`wake_light_color` - String - Hex colour of wake category if light.
+
+`wake_medium_color` - String - Hex colour of wake category if medium.
+
+`wake_heavy_color` - String - Hex colour of wake category if heavy.
+
+`wake_super_color` - String - Hex colour of wake category if super.
+
+***
+
 `geo_color` - String - Hex colour of all country borders, lakes etc.
 
 `sid_color` - String - Hex colour of SIDs drawn on the radar.
@@ -52,6 +62,8 @@ The file should be formatted as follows:
 
 `ils_color` - String - Hex colour of extended centrelines.
 
+***
+
 `qdm_color` - String - Hex colour of drawn QDMs.
 
 `route_tab_color` - String - Hex colour of the routes shown by pressing TAB.
@@ -62,13 +74,6 @@ The file should be formatted as follows:
 
 `bg_color` - String - Hex colour of the background.
 
-`wake_light_color` - String - Hex colour of wake category if light.
-
-`wake_medium_color` - String - Hex colour of wake category if medium.
-
-`wake_heavy_color` - String - Hex colour of wake category if heavy.
-
-`wake_super_color` - String - Hex colour of wake category if super.
 
 ***
 
