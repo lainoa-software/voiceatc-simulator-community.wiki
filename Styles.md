@@ -23,7 +23,7 @@ The file should be formatted as follows:
 `traildot_symbol` - String - Symbol of aircraft's trails (expolated track symbols). Should be one of the defined symbols below.
 
 `defined_symbols` - Array of arrays - Defines all the symbols. Contains the following information:
-* `_The name_` - Array -  The name of the symbol. Contains the following information:
+* `The name` - Array -  The name of the symbol. Contains the following information:
     * `type` - String - Type of symbol. Either `wireframe` or `filled`.
     * `draw` - String - How to draw the symbol. This utilizes a coordinate system. M stands for `move to` and L for `line to`. 
     * `connection_points` - Array of arrays - Points to connect the lines. Each coordinate is in a separate array.
