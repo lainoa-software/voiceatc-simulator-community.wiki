@@ -10,7 +10,11 @@ The file should be formatted as follows:
 * `color`  - String - Either a hex code for the colour, or a set name, such as `STAR`, `SID` etc.
 * `dash_length` - Number - If having a dashed line, then this is the lenght of the dashes.
 * `gap_length` - Number - If having a dashed line, then this the lenght of the gaps.
-* `points` - Array of arrays - Contains all the coordinates in decimal format. Each coordinate should be in a different array.
+* `points` - Array of arrays - Contains all the coordinates in decimal format. Each coordinate should be in a separate array.
+
+`filled_polygons` - Array of objects - Instead of lines, this is filled polygons. Contains the following information:
+* `points` - Array of arrays - Contains all the coordinates in decimal format. Each coordinate should be in a separate array.
+* `color` - String - Colour of the polygon.
 
 ```json
 {
@@ -52,6 +56,8 @@ The file should be formatted as follows:
         [40.347500000000004, -3.3216666666666663]
       ]
     }
-  ]
+  ],
+  "filled_polygons": []
 }
+
 ```
