@@ -12,7 +12,7 @@ The file should be formatted as follows:
 * `gap_length` - Number - If having a dashed line, then this the lenght of the gaps.
 * `points` - Array of arrays - Contains all the coordinates in decimal format. Each coordinate should be in a separate array.
 
-`filled_polygons` - Array of objects - Instead of lines, this is filled polygons. Contains the following information:
+`filled_polygons` - Array of objects - Instead of lines, these are filled polygons. Contains the following information:
 * `points` - Array of arrays - Contains all the coordinates in decimal format. Each coordinate should be in a separate array.
 * `color` - String - Colour of the polygon.
 
