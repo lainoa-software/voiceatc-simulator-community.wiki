@@ -2,33 +2,60 @@ This file contains all the style settings for the whole region, or a specific TM
 
 The file should be formatted as follows:
 
-`defined_symbols` - Object - Each line here represents one symbol styling. The key is the name of the symbol. The value is a string containing a 13*13 grid of 1s or 0s. 1 represents a filled pixel, and 0 represents an empty pixel.
+`symbol_size` - Number - Size of the radar positioning symbol (RPS) as a precentage in decimals. 0.5 means 50% and 2 means 200% etc.
 
-`forecast_symbol` - String - Symbol of aircraft that will enter your airspace. Should be one of the defined symbols above.
+`traildot_size` - Number - Size of the expolated track symbols (the trail) as a precentage in decimals. 0.5 means 50% and 2 means 200% etc.
 
-`incoming_symbol` - String - Symbol of aircraft that is on inbound transfer. Should be one of the defined symbols above.
+`symbol_line_width` - Number - The width of the lines in the symbols as a precentage in decimals. 0.5 means 50% and 2 means 200% etc.
 
-`assumed_symbol` - String - Symbol of aircraft that is assumed by your sector. Should be one of the defined symbols above.
+`forecast_symbol` - String - Symbol of aircraft that will enter your airspace. Should be one of the defined symbols below.
 
-`of_interest_symbol` - String - Symbol of aircraft that is of interest to your sector. Should be one of the defined symbols above.
+`incoming_symbol` - String - Symbol of aircraft that is on inbound transfer. Should be one of the defined symbols below.
 
-`unreleted_symbol` - String - Symbol of aircraft that are uncorrelated. Should be one of the defined symbols above.
+`assumed_symbol` - String - Symbol of aircraft that is assumed by your sector. Should be one of the defined symbols below.
 
-`past_symbol` - String - Symbol of aircraft's trails (expolated track symbols). Should be one of the defined symbols above.
+`of_interest_symbol` - String - Symbol of aircraft that is of interest to your sector. Should be one of the defined symbols below.
+
+`alien_symbol` - String - Symbol of aircraft that are uncorrelated. Should be one of the defined symbols below.
+
+`released_symbol` - String - Symbol of aircraft that are released. Should be one of the defined symbols below.
+
+`traildot_symbol` - String - Symbol of aircraft's trails (expolated track symbols). Should be one of the defined symbols below.
+
+`defined_symbols` - Array of arrays - Defines all the symbols. Contains the following information:
+* `_The name_` - Array -  The name of the symbol. Contains the following information:
+    * `type` - String - Type of symbol. Either `wireframe` or `filled`.
+    * `draw` - String - How to draw the symbol. This utilizes a coordinate system. M stands for `move to` and L for `line to`. 
+    * `connection_points` - Array of arrays - Points to connect the lines. Each coordinate is in a separate array.
 
 ```json
 {
-  "defined_symbols": {
-    "diamond": "0000001000000;0000010100000;0000100010000;0001000001000;0010000000100;0100000000010;1000000000001;0100000000010;0010000000100;0001000001000;0000100010000;0000010100000;0000001000000",
-    "diamond_crossed": "0000001000000;0000011100000;0000101010000;0001001001000;0010001000100;0100001000010;1111111111111;0100001000010;0010001000100;0001001001000;0000101010000;0000011100000;0000001000000",
-    "square": "1111111111111;1000000000001;1000000000001;1000000000001;1000000000001;1000000000001;1000000000001;1000000000001;1000000000001;1000000000001;1000000000001;1000000000001;1111111111111",
-    "square_crossed": "1111111111111;1000001000001;1000001000001;1000001000001;1000001000001;1000001000001;1111111111111;1000001000001;1000001000001;1000001000001;1000001000001;1000001000001;1111111111111"
-  },
+  "symbol_size": 0.75,
+  "traildot_size": 0.15,
+  "symbol_line_width": 1.0,
   "forecast_symbol": "square_crossed",
   "incoming_symbol": "square_crossed",
   "assumed_symbol": "diamond_crossed",
   "of_interest_symbol": "square_crossed",
-  "unrelated_symbol": "square_crossed",
-  "past_symbol": "square_crossed"
+  "alien_symbol": "square_crossed",
+  "released_symbol": "square_crossed",
+  "traildot_symbol": "diamond_filled",
+  "defined_symbols": {
+    "diamond_crossed": {
+      "type": "wireframe",
+      "draw": "M 0 -7 L 7 0 L 0 7 L -7 0 L 0 -7 M 0 -7 L 0 7 M -7 0 L 7 0",
+      "connection_points": [[0, 0]]
+    },
+    "square_crossed": {
+      "type": "wireframe",
+      "draw": "M -7 0 L 7 0 M 0 -7 L 0 7 M 7 7 L 7 -7 L -7 -7 L -7 7 L 7 7",
+      "connection_points": [[0, 0]]
+    },
+    "diamond_filled": {
+      "type": "filled",
+      "draw": "M 0 -7 L 7 0 L 0 7 L -7 0",
+      "connection_points": [[0, 0]]
+    }
+  }
 }
 ```
