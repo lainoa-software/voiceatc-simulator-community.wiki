@@ -79,38 +79,35 @@ The file should be formatted as follows:
 
 ```json
 {
-  "forecast_tfc_color": "a5a5a7",
-  "forecast_cs_color": "a5a5a7",
-  "incoming_tfc_color": "a5a5a7",
-  "incoming_cs_color": "234813",
-  "assumed_tfc_color": "a5a5a7",
-  "assumed_cs_color": "a5a5a7",
-  "of_interest_tfc_color": "a5a5a7",
-  "of_interest_cs_color": "a5a5a7",
-  "selected_tfc_color": "ffffff",
-  "selected_cs_color": "ffffff",
-  "dragging_tfc_color": "ffffff",
-  "dragging_cs_color": "ffffff",
-  "alien_tfc_color": "a5a5a7",
-  "alien_cs_color": "a5a5a7",
-  "released_tfc_color": "a5a5a7",
-  "released_cs_color": "a5a5a7"
-  "geo_color": "004a00",
-  "sid_color": "005200",
-  "star_color": "005200",
-  "tran_color": "005200",
-  "fix_color": "005200",
-  "vor_color": "005200",
-  "rwy_color": "5e8a55",
-  "ils_color": "005200",
-  "qdm_color": "ffff00",
-  "route_tab_color": "ffff00",
-  "mrva_color": "2f780c",
-  "alert_color": "ff0000",
-  "bg_color": "071010",
-  "wake_light_color": "6B6E6B",
-  "wake_medium_color": "3BF451",
-  "wake_heavy_color": "F0E12A",
-  "wake_super_color": "C00000",
+  "bg_color": "343a3e",
+
+  "assumed_tfc_color": "e3e3e3",
+  "incoming_tfc_color": "9cd595",
+  "selected_tfc_color": "e3e3e3",
+  "dragging_tfc_color": "e3e3e3",
+  "alien_tfc_color": "858076",
+  "alien_cs_color": "858076",
+  "released_tfc_color": "b48b5a",
+  "released_cs_color": "b48b5a",
+
+  "wake_light_color": "e3e3e3",
+  "wake_medium_color": "e3e3e3",
+  "wake_heavy_color": "ffffff",
+  "wake_super_color": "ffffff",
+
+  "geo_color": "2c2c2c",
+  "sid_color": "646c6f",
+  "star_color": "646c6f",
+  "tran_color": "646c6f",
+  "fix_color": "9f9fa0",
+  "vor_color": "9f9fa0",
+  "rwy_color": "52be73",
+  "ils_color": "52be73",
+
+  "qdm_color": "d7bea3",
+  "route_tab_color": "29f529",
+  "mrva_color": "9f9fa0",
+  "alert_color": "e11920"
 }
+
 ```
