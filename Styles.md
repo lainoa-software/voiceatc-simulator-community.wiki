@@ -26,7 +26,7 @@ The file should be formatted as follows:
 * `The name` - Array -  The name of the symbol. Contains the following information:
     * `type` - String - Type of symbol. Either `wireframe` or `filled`.
     * `draw` - String - How to draw the symbol. This utilizes a coordinate system. M stands for `move to` and L for `line to`. 
-    * `connection_points` - Array of arrays - Points to connect the lines. Each coordinate is in a separate array.
+    * `connection_points` - Array of arrays - Points where it will connect label to symbol. Each coordinate is in a separate array. Where there are multiple ones, it will select the best one.
 
 ```json
 {
