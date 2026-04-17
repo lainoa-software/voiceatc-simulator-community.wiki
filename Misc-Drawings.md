@@ -73,6 +73,7 @@ The file should be formatted as follows:
         [24.883888888889, 54.899444444444],
         [25.916666666667, 55.634722222222]
       ]
+    }
   ],
   "labels": [
     "text": "Max 2500 feet",
