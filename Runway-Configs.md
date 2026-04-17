@@ -4,9 +4,9 @@ The file should be formatted as follows:
 
 `airport` - String - Airport in question.
 
-`runway_configs` - Object. Contains the following information:
-* `id` - String - Short name of the runway configuration.
-* `name` - String - Longer name of runway configurations.
+`runway_configs` - Object - Contains the following information:
+* `id` - String - Short name of the runway configuration. Used when defining sectors and drawings.
+* `name` - String - Longer name of runway configurations. Shown in-game when selecting the config.
 * `arr` - String - Arrival runway.
 * `dep` - String - Departure runway.
 
