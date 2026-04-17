@@ -16,6 +16,11 @@ The file should be formatted as follows:
 * `points` - Array of arrays - Contains all the coordinates in decimal format. Each coordinate should be in a separate array.
 * `color` - String - Colour of the polygon.
 
+`labels` - Array of objects - Labels, or free text, to be placed on the radar screen.
+* `text` - String - The text itself.
+* `color`  - String - Either a hex code for the colour, or a set name, such as `STAR`, `SID` etc.
+* `point` - Array - The coordinate for the label.
+
 ```json
 {
   "airports": ["LEMD"],
@@ -57,7 +62,12 @@ The file should be formatted as follows:
       ]
     }
   ],
-  "filled_polygons": []
+  "filled_polygons": [],
+  "labels": [
+    "text": "Max 2500 feet",
+    "color": "#244985",
+    "point": [40.146388888888886, -3.565]
+  ]
 }
 
 ```
