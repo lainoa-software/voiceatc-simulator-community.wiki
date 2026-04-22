@@ -74,12 +74,15 @@ The file should be formatted as follows:
 
 `bg_color` - String - Hex colour of the background.
 
+`controlled_sector_color` - String - Hex colouf of the airspace controlled by you.
+
 
 ***
 
 ```json
 {
   "bg_color": "343a3e",
+  "controlled_sector_color": "ffffaa",
 
   "assumed_tfc_color": "e3e3e3",
   "incoming_tfc_color": "9cd595",
