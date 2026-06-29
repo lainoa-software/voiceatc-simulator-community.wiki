@@ -47,7 +47,10 @@ The file should be formatted as follows:
     "REUT5A": { "spawn_enabled": false },
     "TEKS5A": { "spawn_enabled": false }
   },
-  "sids": {},
+  "sids": {
+    "ABTA4B": { "spawn_enabled": false },
+    "ABTA4H": { "spawn_enabled": false }
+  },
   "iaps": {},
   "runways": {
     "25": {
@@ -90,4 +93,5 @@ The file should be formatted as follows:
     }
   }
 }
+
 ```
