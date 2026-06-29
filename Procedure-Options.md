@@ -70,6 +70,9 @@ The file should be formatted as follows:
         "DITB1E": { "spawn_enabled": false },
         "KRH1E": { "spawn_enabled": false },
         "NOSB1E": { "spawn_enabled": false }
+      },
+      "sids": {
+        "ETAS4B": { "spawn_enabled": false }
       }
     },
     "07": {
@@ -89,9 +92,11 @@ The file should be formatted as follows:
         "SUL1W": { "spawn_enabled": false },
         "TAGI1W": { "spawn_enabled": false },
         "TEKS1W": { "spawn_enabled": false }
+      },
+      "sids": {
+        "ETAS2H": { "spawn_enabled": false }
       }
     }
   }
 }
-
 ```
