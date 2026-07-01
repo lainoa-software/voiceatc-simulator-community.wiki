@@ -37,64 +37,77 @@ The file should be formatted as follows:
         * `(IAP identifier)` - Object - Contains the following information:
             * `spawn_enabled` - Boolean - Wheather aircraft can spawn on this IAP or not.
 
+`configs` - Object - Contains the following information:
+* `(Config ID)` - Object - Contains the following information:
+    * `stars` - Object - Contains the following information:
+        * `(STAR identifier)` - Object - Contains the following information:
+            * `spawn_enabled` - Boolean - Wheather aircraft can spawn on this STAR or not.
+    * `sids` - Object - Contains the following information:
+        * `(SID identifier)` - Object - Contains the following information:
+            * `spawn_enabled` - Boolean - Wheather aircraft can spawn on this SID or not.
+    * `iaps` - Object - Contains the following information:
+        * `(IAP identifier)` - Object - Contains the following information:
+            * `spawn_enabled` - Boolean - Wheather aircraft can spawn on this IAP or not.
+
 ```json
 {
-  "airport": "EDDS",
+  "airport": "EDDF",
   "schema_version": 1,
-  "airac_min": 2604,
-  "defaults": { "spawn_enabled": true },
-  "stars": {
-    "REUT5A": { "spawn_enabled": false },
-    "TEKS5A": { "spawn_enabled": false }
-  },
-  "sids": {
-    "ABTA4B": { "spawn_enabled": false },
-    "ABTA4H": { "spawn_enabled": false }
-  },
+  "airac_min": 2606,
+  "defaults": { "spawn_enabled": false },
+  "stars": {},
+  "sids": {},
   "iaps": {},
   "runways": {
-    "25": {
-      "stars": {
-        "BADS2A": { "spawn_enabled": true },
-        "GEBN1W": { "spawn_enabled": true },
-        "TEKS1W": { "spawn_enabled": true },
-        "REUT1W": { "spawn_enabled": true },
-        "LUPO1W": { "spawn_enabled": true },
-        "SUL1W": { "spawn_enabled": true },
-        "KRH1W": { "spawn_enabled": true },
-        "TAGI1W": { "spawn_enabled": true },
-        "REUT5A": { "spawn_enabled": false },
-        "TEKS5A": { "spawn_enabled": false },
-        "BABE1E": { "spawn_enabled": false },
-        "DENE1E": { "spawn_enabled": false },
-        "DITB1E": { "spawn_enabled": false },
-        "KRH1E": { "spawn_enabled": false },
-        "NOSB1E": { "spawn_enabled": false }
-      },
+    "25C": {
       "sids": {
-        "ETAS4B": { "spawn_enabled": false }
+        "MARU3W": { "spawn_enabled": true },
+        "OBOK3W": { "spawn_enabled": true },
+        "TOBA3W": { "spawn_enabled": true }
+      }
+    },
+    "07C": {
+      "sids": {
+        "MARU6E": { "spawn_enabled": true },
+        "OBOK2E": { "spawn_enabled": true },
+        "TOBA2D": { "spawn_enabled": true }
+      }
+    },
+    "18": {
+      "sids": {
+        "ANEK2L": { "spawn_enabled": true },
+        "CIND8S": { "spawn_enabled": true },
+        "SOBR2L": { "spawn_enabled": true }
+      }
+    }
+  },
+  "configs": {
+    "25": {
+      "sids": {
+        "SULU4D": { "spawn_enabled": true }
+      },
+      "stars": {
+        "DIXA1A": { "spawn_enabled": true },
+        "IMCO1A": { "spawn_enabled": true },
+        "DEBH1B": { "spawn_enabled": true },
+        "EMPA5B": { "spawn_enabled": true },
+        "KERA5A": { "spawn_enabled": true },
+        "RASV1A": { "spawn_enabled": true },
+        "ROLI5A": { "spawn_enabled": true }
       }
     },
     "07": {
-      "stars": {
-        "BABE1E": { "spawn_enabled": true },
-        "BADS2A": { "spawn_enabled": true },
-        "DENE1E": { "spawn_enabled": true },
-        "DITB1E": { "spawn_enabled": true },
-        "KRH1E": { "spawn_enabled": true },
-        "NOSB1E": { "spawn_enabled": true },
-        "REUT5A": { "spawn_enabled": false },
-        "TEKS5A": { "spawn_enabled": false },
-        "GEBN1W": { "spawn_enabled": false },
-        "KRH1W": { "spawn_enabled": false },
-        "LUPO1W": { "spawn_enabled": false },
-        "REUT1W": { "spawn_enabled": false },
-        "SUL1W": { "spawn_enabled": false },
-        "TAGI1W": { "spawn_enabled": false },
-        "TEKS1W": { "spawn_enabled": false }
-      },
       "sids": {
-        "ETAS2H": { "spawn_enabled": false }
+        "SULU7S": { "spawn_enabled": true }
+      },
+      "stars": {
+        "DIXA1D": { "spawn_enabled": true },
+        "IMCO1D": { "spawn_enabled": true },
+        "DEBH1C": { "spawn_enabled": true },
+        "EMPA5C": { "spawn_enabled": true },
+        "KERA5D": { "spawn_enabled": true },
+        "RASV1D": { "spawn_enabled": true },
+        "ROLI5D": { "spawn_enabled": true }
       }
     }
   }
