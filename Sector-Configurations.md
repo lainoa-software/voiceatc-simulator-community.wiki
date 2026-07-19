@@ -1,13 +1,31 @@
-This file contains information regarding different ATC configurations, so basically which controllers cover what with certain splits. This data is also almost impossible to gather online, and relies on you having real world information from somewhere. The file should be named `sector_configs.json`.
+# Configure controller sector splits
 
-The file should be formatted as follows:
+![Level: Advanced](https://img.shields.io/badge/level-advanced-amber)
 
-`sector_configs` - Array of objects - Contains the following information:
-* `sector_config_id` - String - ID or name of the configuration.
-* `runway_configs` - Array - Runway configurations of where this configuration should be used.
-* `sectors` - Array of objects - Contains the following information:
-    * `sector_ids` - Array or string - Sectors to be used. Must strictly be the names of those defined in `sector_definitions.json`
-    * `frequency` - String - Frequency to be used for that grouping.
+Create `sector_configs.json` to map defined sectors to controller frequencies
+for each operating configuration.
+
+Use real operational information. If the exact split is unknown, prefer a
+simple documented grouping over invented complexity.
+
+## Prerequisites
+
+- Complete [[Sector Definitions]].
+- Define referenced [[Runway Configs]].
+- Know the sector combinations and frequencies.
+
+## Schema
+
+| Key | Type | Purpose |
+|---|---|---|
+| `sector_configs` | array | Available controller configurations |
+| `sector_config_id` | string | Unique configuration ID |
+| `runway_configs` | array | Runway-configuration IDs that use this split |
+| `sectors` | array | Controller positions in this configuration |
+| `sector_ids` | string or array | One or more IDs from `sector_definitions.json` |
+| `frequency` | string | Frequency for that controller position |
+
+## Example
 
 ```json
 {
@@ -39,3 +57,28 @@ The file should be formatted as follows:
   ]
 }
 ```
+
+## Steps
+
+1. Add a unique `sector_config_id`.
+2. List the runway configuration IDs for which it is valid.
+3. Add one `sectors` row per controller position.
+4. Group sector IDs under the frequency that controls them.
+5. Add alternate configurations for different splits.
+
+## Validate
+
+- Parse the file as JSON.
+- Confirm every sector and runway-configuration ID exists.
+- Confirm every active sector is covered once in each intended configuration.
+- Start sessions with each applicable runway flow.
+- Check displayed sectors and frequencies.
+
+## Common mistakes
+
+- Using a runway configuration's display name instead of its ID.
+- Typing a sector ID that differs only by case.
+- Assigning one sector to two frequencies in the same configuration.
+- Omitting a sector from a split.
+
+Next: [[Sector Influence]].

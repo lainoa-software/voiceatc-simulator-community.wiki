@@ -1,12 +1,30 @@
-This file contains all the coordinates for all ATC sectors. Data can often be found in the contry's AIP, but to always sadly. The file should be named `sector_definitions.json`.
+# Define sector volumes
 
-The file should be formatted as follows:
+![Level: Advanced](https://img.shields.io/badge/level-advanced-amber)
 
-`sector_definitions` - Array of objects - Contains the following information:
-* `sector_id` - String - ID or name of the sector.
-* `lower_limit` - Number - The lower limit of the sector.
-* `higher_limit` - Number - The higher limit of the sector.
-* `polygon` - Array of arrays - Contains all the coordinates for the sector. Should be in decimal format.
+Create `sector_definitions.json` to define each controller sector's horizontal
+boundary and vertical limits. Use an authoritative AIP or sector source.
+
+## Prerequisites
+
+- Obtain sector polygons and vertical limits.
+- Convert coordinates to decimal latitude and longitude.
+- Choose stable sector IDs for configuration and influence files.
+
+## Schema
+
+| Key | Type | Purpose |
+|---|---|---|
+| `sector_definitions` | array | Sector-volume definitions |
+| `sector_id` | string | ID referenced by other sector files |
+| `lower_limit` | number | Lower limit in feet |
+| `higher_limit` | number | Upper limit in feet |
+| `polygon` | array | `[latitude, longitude]` boundary points |
+
+A sector ID may appear in several rows when the sector has different horizontal
+boundaries at different altitude bands.
+
+## Example
 
 ```json
 {
@@ -76,3 +94,28 @@ The file should be formatted as follows:
   ]
 }
 ```
+
+## Steps
+
+1. Add one row for each distinct three-dimensional volume.
+2. Reuse `sector_id` only when the rows are parts of the same operational sector.
+3. Enter lower and upper limits in feet.
+4. Trace each polygon in order.
+5. Repeat the first coordinate at the end.
+
+## Validate
+
+- Parse the file as JSON.
+- Confirm every lower limit is below its upper limit.
+- Confirm every polygon closes and has at least three distinct points.
+- Check coordinate order, signs, and shared boundaries.
+- Load the sector in game and inspect its horizontal and vertical coverage.
+
+## Common mistakes
+
+- Treating flight levels as feet without conversion.
+- Swapping latitude and longitude.
+- Leaving gaps or overlaps between adjacent altitude bands.
+- Renaming a sector without updating configurations and influence.
+
+Next: [[Sector Configurations]] and [[Sector Influence]].

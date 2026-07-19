@@ -1,25 +1,33 @@
-This files containes all data regarding miscellaneous drawings on the radar, that serve no purpose except for giving a realistic feel. The file should be named `misc_drawings.json`. Finding data for this file is next to impossible, but if you have real world reference pictures, it's completely doable. 
+# Add radar background drawings
 
-The file should be formatted as follows:
+![Level: Advanced](https://img.shields.io/badge/level-advanced-amber)
 
-`airports` - Array - All airports relevant for the file.
+Create `misc_drawings.json` to reproduce useful non-interactive lines, filled
+areas, and labels from a controller display.
 
-`runway_config` - String - Which runway configuration should it display for.
+Use a real reference image or source file. Decorative drawings should support
+orientation without obscuring traffic.
 
-`line_selections` - Array of objects - Contains the following information:
-* `color`  - String - Either a hex code for the colour, or a set name, such as `STAR`, `SID` etc.
-* `dash_length` - Number - If having a dashed line, then this is the lenght of the dashes.
-* `gap_length` - Number - If having a dashed line, then this the lenght of the gaps.
-* `points` - Array of arrays - Contains all the coordinates in decimal format. Each coordinate should be in a separate array.
+## Prerequisites
 
-`filled_polygons` - Array of objects - Instead of lines, these are filled polygons. Contains the following information:
-* `points` - Array of arrays - Contains all the coordinates in decimal format. Each coordinate should be in a separate array.
-* `color` - String - Colour of the polygon.
+- Know the affected airport codes.
+- Define any referenced [[Runway Configs]].
+- Convert drawing points to decimal latitude and longitude.
 
-`labels` - Array of objects - Labels, or free text, to be placed on the radar screen.
-* `text` - String - The text itself.
-* `color`  - String - Either a hex code for the colour, or a set name, such as `STAR`, `SID` etc.
-* `point` - Array - The coordinate for the label.
+## Schema
+
+| Key | Type | Purpose |
+|---|---|---|
+| `airports` | array | Affected airport ICAO codes |
+| `runway_config` | string or array | Configuration IDs that display the dataset |
+| `line_sections` | array | Polylines with at least two points |
+| `filled_polygons` | array | Filled shapes with at least three points |
+| `labels` | array | Text labels with positions |
+| `color` | string | Hex color or a supported named color such as `STAR` |
+| `dash_length`, `gap_length` | number | Optional dashed-line pattern |
+| `points` | array | `[latitude, longitude]` coordinates |
+
+## Example
 
 ```json
 {
@@ -76,10 +84,38 @@ The file should be formatted as follows:
     }
   ],
   "labels": [
-    "text": "Max 2500 feet",
-    "color": "#244985",
-    "point": [40.146388888888886, -3.565]
+    {
+      "text": "Max 2500 feet",
+      "color": "#244985",
+      "point": [40.146388888888886, -3.565]
+    }
   ]
 }
 
 ```
+
+## Steps
+
+1. Add all affected airports.
+2. Limit the dataset to a runway configuration when needed.
+3. Build long lines from several short, ordered point sequences.
+4. Add filled polygons sparingly.
+5. Place labels at explicit coordinates.
+6. Use named colors when the drawing should follow the player's color scheme.
+
+## Validate
+
+- Parse the file as JSON.
+- Give every line at least two points and every polygon at least three.
+- Check coordinate order and signs.
+- Select each referenced runway configuration in game.
+- Confirm lines, fills, and labels appear only in the intended flow.
+
+## Common mistakes
+
+- Writing `line_selections` instead of `line_sections`.
+- Supplying one label object instead of a `labels` array.
+- Referring to a runway configuration name instead of its ID.
+- Drawing dense shapes that hide aircraft labels or procedures.
+
+Next: [[Colours]] and [[Styles]].

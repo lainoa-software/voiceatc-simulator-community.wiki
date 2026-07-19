@@ -1,16 +1,34 @@
-This file contains data regarding the MVA (Minimum Vectoring Altitude). Should be named `mva.json`. Data can often be found in the country's AIP. 
+# Add minimum vectoring altitudes
 
-The file should be formatted as follows:
+![Level: Advanced](https://img.shields.io/badge/level-advanced-amber)
 
-`airport` - String - Airport for the MVA.
+Create `mva.json` in a [[TMA]] folder to draw minimum vectoring altitude areas.
+Use an authoritative AIP or controller chart.
 
-`mva_areas` - Array of objects - Contains the following information:
-* `area_id` - String - Name/id for the MVA sector.
-* `minimum_altitude_ft`- Number - The MVA in feet.
-* `polygon` - Array - Contains the coordinates for the MVA sector. Should be in decimal format.
-* `labels` - Object - Contains the following information:
-    * `text` - String - The text to display.
-    * `position` - Array - Contains the coordinate for the text. Should be in decimal format.
+> [!WARNING]
+> An MVA is safety-critical reference data. Do not estimate boundaries or
+> altitudes from a screenshot.
+
+## Prerequisites
+
+- Obtain the published MVA areas and altitudes.
+- Convert every coordinate to decimal degrees.
+- Confirm the airport ICAO code used by the file.
+
+## Schema
+
+| Key | Type | Purpose |
+|---|---|---|
+| `airport` | string | Airport ICAO code |
+| `mva_areas` | array | MVA area definitions |
+| `area_id` | string | Unique area identifier |
+| `minimum_altitude_ft` | number | Minimum altitude in feet |
+| `polygon` | array | `[latitude, longitude]` boundary points |
+| `labels` | array | One or more displayed labels |
+| `labels[].text` | string | Displayed altitude text |
+| `labels[].position` | array | Label latitude and longitude |
+
+## Example
 
 ```json
 {
@@ -65,3 +83,29 @@ The file should be formatted as follows:
   ]
 }
 ```
+
+## Steps
+
+1. Add one object for each published MVA area.
+2. Give every object a unique `area_id`.
+3. Enter the altitude in feet.
+4. Trace the polygon in order.
+5. Repeat the first point at the end to close the polygon.
+6. Place at least one readable label inside the area.
+
+## Validate
+
+- Parse the file as JSON.
+- Check latitude/longitude order and signs.
+- Confirm every polygon has at least three distinct points and closes.
+- Draw the MVA layer in game.
+- Compare boundaries, labels, and altitude values with the source chart.
+
+## Common mistakes
+
+- Swapping latitude and longitude.
+- Omitting the final closing point.
+- Putting `labels` in an object instead of an array.
+- Entering flight levels where the schema expects feet.
+
+Next: [[Misc Drawings]] or [[Sector Definitions]].

@@ -1,53 +1,49 @@
-This file contains data regarding which STARs and SIDs to use for different runways. Should be named `procedure_options.json`. Sadly, this data isn't really obtainable in any other way than observing for example FlightRadar24, or knowing your airport's procedures.
+# Choose procedures for each flow
 
-The *SID/STAR/TRANS identifier* is the abbreviated name of the procedure. E.g. *NILU2M* and *PETE2G* for NILUG2M and PETEV2G respectively.
+![Level: Core](https://img.shields.io/badge/level-core-blue)
 
-The file should be formatted as follows:
+Create `procedure_options.json` in an [[Airport]] folder to control which SIDs,
+STARs, and approaches may be assigned to spawned traffic.
 
-`airport` - String - Airport that it applies to.
+Use published operational information when available. Observed traffic can help,
+but it does not prove that a procedure is generally valid.
 
-`schema_version` - Number - Used for internal purposes. Should for now always be `1`.
+## Prerequisites
 
-`airac_min` - Number - Which AIRAC the file should apply after. If set to 2604, it will apply to AIRAC 2604 and all after that.
+- Define the airport's [[Runway Configs]].
+- Know the applicable AIRAC cycle.
+- Confirm procedure identifiers in the game's navigation data.
 
-`defaults` - Object - Contains the following information:
-* `spawn_enabled` - Boolean - This is what the game will default to if nothing is mentioned for a procedure. If this is set to `false` and later on you don't define anything for a certain SID - then it will revert to default -> false. This can be used to keep the file shorter and to aviod repetition. 
+Procedure keys use abbreviated identifiers. For example, published `NILUG2M`
+and `PETEV2G` may appear as `NILU2M` and `PETE2G`.
 
-`stars` - Object - Contains the following information:
-* `(STAR identifier)` - Object - Contains the following information:
-    * `spawn_enabled` - Boolean - Wheather aircraft can spawn on this STAR or not.
+## Precedence
 
-`sids` - Object - Contains the following information:
-* `(SID identifier)` - Object - Contains the following information:
-    * `spawn_enabled` - Boolean - Wheather aircraft can spawn on this SID or not.
+Start with `defaults`, then add broad procedure overrides. Add runway or
+configuration overrides only where behavior differs.
 
-`iaps` - Object - Contains the following information:
-* `(IAP identifier)` - Object - Contains the following information:
-    * `spawn_enabled` - Boolean - Wheather aircraft can spawn on this IAP (initial approach procedure) or not.
+```mermaid
+flowchart LR
+    D[defaults] --> G[global SID / STAR / IAP]
+    G --> R[runway override]
+    R --> C[configuration override]
+```
 
-`runways` - Object - Contains the following information:
-* `(Runway number)` - Object - Contains the following information:
-    * `stars` - Object - Contains the following information:
-        * `(STAR identifier)` - Object - Contains the following information:
-            * `spawn_enabled` - Boolean - Wheather aircraft can spawn on this STAR or not.
-    * `sids` - Object - Contains the following information:
-        * `(SID identifier)` - Object - Contains the following information:
-            * `spawn_enabled` - Boolean - Wheather aircraft can spawn on this SID or not.
-    * `iaps` - Object - Contains the following information:
-        * `(IAP identifier)` - Object - Contains the following information:
-            * `spawn_enabled` - Boolean - Wheather aircraft can spawn on this IAP or not.
+## Schema
 
-`configs` - Object - Contains the following information:
-* `(Config ID)` - Object - Contains the following information:
-    * `stars` - Object - Contains the following information:
-        * `(STAR identifier)` - Object - Contains the following information:
-            * `spawn_enabled` - Boolean - Wheather aircraft can spawn on this STAR or not.
-    * `sids` - Object - Contains the following information:
-        * `(SID identifier)` - Object - Contains the following information:
-            * `spawn_enabled` - Boolean - Wheather aircraft can spawn on this SID or not.
-    * `iaps` - Object - Contains the following information:
-        * `(IAP identifier)` - Object - Contains the following information:
-            * `spawn_enabled` - Boolean - Wheather aircraft can spawn on this IAP or not.
+| Key | Type | Purpose |
+|---|---|---|
+| `airport` | string | Airport ICAO code |
+| `schema_version` | number | Use `1` |
+| `airac_min` | number | First AIRAC cycle to which the file applies |
+| `defaults.spawn_enabled` | boolean | Fallback for procedures not listed |
+| `stars`, `sids`, `iaps` | object | Airport-wide overrides by identifier |
+| `runways` | object | Overrides by runway identifier |
+| `configs` | object | Overrides by runway-configuration ID |
+
+Every procedure entry contains `"spawn_enabled": true` or `false`.
+
+## Example
 
 ```json
 {
@@ -113,3 +109,28 @@ The file should be formatted as follows:
   }
 }
 ```
+
+## Steps
+
+1. Set `defaults.spawn_enabled`.
+2. Add airport-wide exceptions under `stars`, `sids`, or `iaps`.
+3. Add runway-specific exceptions only where needed.
+4. Add configuration-specific exceptions using IDs from `runway_configs.json`.
+5. Keep empty groups as `{}` when they improve readability.
+
+## Validate
+
+- Parse the file as JSON.
+- Confirm `schema_version` is `1`.
+- Confirm every procedure, runway, and configuration key exists.
+- Start sessions with each runway configuration.
+- Verify spawned routes use only enabled procedures.
+
+## Common mistakes
+
+- Using a full procedure name when navigation data uses an abbreviated key.
+- Setting `defaults` to `false` and forgetting to enable an ordinary procedure.
+- Copying an AIRAC minimum that predates the procedure revision.
+- Writing a runway configuration name instead of its short `id`.
+
+Next: [[Constraints]] for corrections to published altitude restrictions.

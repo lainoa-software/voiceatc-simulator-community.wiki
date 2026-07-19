@@ -1,17 +1,28 @@
-# [Home](https://github.com/lainoa-software/voiceatc-simulator-community/wiki)
-* ## [Region](https://github.com/lainoa-software/voiceatc-simulator-community/wiki/Region)
-* ## [FIR](https://github.com/lainoa-software/voiceatc-simulator-community/wiki/FIR)
-    * ### [Colours](https://github.com/lainoa-software/voiceatc-simulator-community/wiki/Colours)
-    * ### [Styles](https://github.com/lainoa-software/voiceatc-simulator-community/wiki/Styles)
-* ## [ACC](https://github.com/lainoa-software/voiceatc-simulator-community/wiki/ACC)
-* ## [TMA](https://github.com/lainoa-software/voiceatc-simulator-community/wiki/TMA)
-    * ### [Colours](https://github.com/lainoa-software/voiceatc-simulator-community/wiki/Colours)
-    * ### [MVA](https://github.com/lainoa-software/voiceatc-simulator-community/wiki/MVA)
-    * ### [Misc Drawings](https://github.com/lainoa-software/voiceatc-simulator-community/wiki/Misc-Drawings)
-    * ### [Styles](https://github.com/lainoa-software/voiceatc-simulator-community/wiki/Styles)
-    * ### [Sector Definitions](https://github.com/lainoa-software/voiceatc-simulator-community/wiki/Sector-Definitions)
-    * ### [Sector Configurations](https://github.com/lainoa-software/voiceatc-simulator-community/wiki/Sector-Configurations)
-    * ### [Sector Influence](https://github.com/lainoa-software/voiceatc-simulator-community/wiki/Sector-Influence)
-* ## [Airport](https://github.com/lainoa-software/voiceatc-simulator-community/wiki/Airport)
-    * ### [Procedure Options](https://github.com/lainoa-software/voiceatc-simulator-community/wiki/Procedure-Options)
-    * ### [Runway Configs](https://github.com/lainoa-software/voiceatc-simulator-community/wiki/Runway-Configs)
+# [[Home]]
+
+## Build the hierarchy
+
+- [[Region]]
+- [[FIR]]
+- [[ACC]]
+- [[TMA]]
+- [[Airport]]
+
+## Configure airports
+
+- [[Runway Configs]]
+- [[Procedure Options]]
+- [[Constraints]]
+
+## Define sectors
+
+- [[Sector Definitions]]
+- [[Sector Configurations]]
+- [[Sector Influence]]
+- [[MVA]]
+
+## Customize the radar
+
+- [[Colours]]
+- [[Styles]]
+- [[Misc Drawings]]

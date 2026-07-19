@@ -1,32 +1,42 @@
-This file contains all the style settings for the whole region, or a specific TMA/airport. This depends on the location of the file. It can either be placed in the "region folder", or in the "TMA folder", depending on what you want it to do. Styles in the "TMA folder" will override styles in the "region folder". The file should be named `style.json`.
+# Create radar symbols and sizing
 
-The file should be formatted as follows:
+![Level: Advanced](https://img.shields.io/badge/level-advanced-amber)
 
-`symbol_size` - Number - Size of the radar positioning symbol (RPS) as a precentage in decimals. 0.5 means 50% and 2 means 200% etc.
+Create `style.json` in a [[Region]] or [[TMA]] folder to define target symbols,
+trail dots, line widths, and label connection points. TMA values override the
+regional style.
 
-`traildot_size` - Number - Size of the expolated track symbols (the trail) as a precentage in decimals. 0.5 means 50% and 2 means 200% etc.
+## Prerequisites
 
-`symbol_line_width` - Number - The width of the lines in the symbols as a precentage in decimals. 0.5 means 50% and 2 means 200% etc.
+- Obtain a reliable display reference.
+- Define the matching [[Colours]] profile.
+- Understand the local symbol coordinate system.
 
-`forecast_symbol` - String - Symbol of aircraft that will enter your airspace. Should be one of the defined symbols below.
+## Sizing keys
 
-`incoming_symbol` - String - Symbol of aircraft that is on inbound transfer. Should be one of the defined symbols below.
+| Key | Type | Purpose |
+|---|---|---|
+| `symbol_size` | number | Target-symbol scale; `1.0` is 100% |
+| `traildot_size` | number | Trail-symbol scale |
+| `symbol_line_width` | number | Wireframe line-width scale |
 
-`assumed_symbol` - String - Symbol of aircraft that is assumed by your sector. Should be one of the defined symbols below.
+## State keys
 
-`of_interest_symbol` - String - Symbol of aircraft that is of interest to your sector. Should be one of the defined symbols below.
+`forecast_symbol`, `incoming_symbol`, `assumed_symbol`,
+`of_interest_symbol`, `alien_symbol`, `released_symbol`, and
+`traildot_symbol` each name an entry in `defined_symbols`.
 
-`alien_symbol` - String - Symbol of aircraft that are uncorrelated. Should be one of the defined symbols below.
+## Symbol definitions
 
-`released_symbol` - String - Symbol of aircraft that are released. Should be one of the defined symbols below.
+`defined_symbols` is an object keyed by symbol name.
 
-`traildot_symbol` - String - Symbol of aircraft's trails (expolated track symbols). Should be one of the defined symbols below.
+| Key | Type | Purpose |
+|---|---|---|
+| `type` | string | `wireframe` or `filled` |
+| `draw` | string | Path commands; `M` moves and `L` draws a line |
+| `connection_points` | array | Candidate `[x, y]` label attachment points |
 
-`defined_symbols` - Array of arrays - Defines all the symbols. Contains the following information:
-* `The name` - Array -  The name of the symbol. Contains the following information:
-    * `type` - String - Type of symbol. Either `wireframe` or `filled`.
-    * `draw` - String - How to draw the symbol. This utilizes a coordinate system. M stands for `move to` and L for `line to`. 
-    * `connection_points` - Array of arrays - Points where it will connect label to symbol. Each coordinate is in a separate array. Where there are multiple ones, it will select the best one.
+## Example
 
 ```json
 {
@@ -59,3 +69,30 @@ The file should be formatted as follows:
   }
 }
 ```
+
+## Steps
+
+1. Copy a working style.
+2. Define each custom symbol once.
+3. Assign a symbol name to every traffic state.
+4. Set size and line-width scales.
+5. Add several connection points when labels may sit on different sides.
+6. Add a TMA override only when its display differs from the region.
+
+## Validate
+
+- Parse the file as JSON.
+- Confirm every assigned symbol exists in `defined_symbols`.
+- Confirm every `type` is `wireframe` or `filled`.
+- Inspect every traffic state at several zoom levels.
+- Drag labels around each symbol and check connection points.
+- Confirm trails remain readable without dominating the target.
+
+## Common mistakes
+
+- Treating a scale as a percentage (`75`) instead of a decimal (`0.75`).
+- Misspelling a symbol name in a state key.
+- Leaving a wireframe path open when the source symbol is closed.
+- Defining only one label connection point for an asymmetric symbol.
+
+Next: [[Colours]] or [[Misc Drawings]].
