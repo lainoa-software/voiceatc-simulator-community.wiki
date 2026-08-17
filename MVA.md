@@ -15,11 +15,37 @@ Use an authoritative AIP or controller chart.
 - Convert every coordinate to decimal degrees.
 - Confirm the airport ICAO code used by the file.
 
+## Where the data comes from
+
+For **United States** airports, use the FAA's AIXM MVA publication at
+<https://aeronav.faa.gov/MVA_Charts/aixm/>. It holds one file per TRACON or
+tower, named `<FACILITY>_MVA_FUS*.xml`.
+
+> [!IMPORTANT]
+> Take the **FUS3** variant of a facility's chart. A facility publishes several
+> and they are not interchangeable.
+
+Elsewhere, use the published AIP MVA chart or the controller chart for the
+facility.
+
+When converting a facility file:
+
+- Keep only the sectors that cover the playable terminal area.
+- Give every area one label, with the altitude in **full feet** (`3200`, not `32`).
+- A source sector may contain a hole. Drop the hole and keep the outer ring
+  **only** when a higher-altitude sector covers that hole. The game reads the
+  highest altitude of every area covering a point, so the hole still resolves to
+  the right figure. If nothing covers it, the hole matters — split the area.
+
+Worked examples in this repository: `KJFK` from `KJFKAPP`, and `KLGA` from
+`KLGAAPP`, both from N90 FUS3.
+
 ## Schema
 
 | Key | Type | Purpose |
 |---|---|---|
 | `airport` | string | Airport ICAO code |
+| `airports` | array | Several ICAO codes, when one file serves a terminal group |
 | `mva_areas` | array | MVA area definitions |
 | `area_id` | string | Unique area identifier |
 | `minimum_altitude_ft` | number | Minimum altitude in feet |
@@ -95,7 +121,10 @@ Use an authoritative AIP or controller chart.
 
 ## Validate
 
-- Parse the file as JSON.
+```text
+python tools/mva_manifest.py --validate-only
+```
+
 - Check latitude/longitude order and signs.
 - Confirm every polygon has at least three distinct points and closes.
 - Draw the MVA layer in game.
@@ -107,5 +136,7 @@ Use an authoritative AIP or controller chart.
 - Omitting the final closing point.
 - Putting `labels` in an object instead of an array.
 - Entering flight levels where the schema expects feet.
+- Using a variant other than FUS3 for a US facility.
 
-Next: [[Misc Drawings]] or [[Sector Definitions]].
+Next: [[Misc Drawings]] or [[Sector Definitions]]. Finish with
+[[Validate and Submit]].

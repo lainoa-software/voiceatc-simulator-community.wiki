@@ -12,21 +12,37 @@ An airport folder holds files that apply to one airport.
 ## Steps
 
 1. Create a folder named with the uppercase ICAO code.
-2. Add only files that apply to that airport.
-3. Copy a working nearby airport file when possible.
-4. Change the top-level `airport` value to the same ICAO code.
+2. Register the airport (see below).
+3. Add only files that apply to that airport.
+4. Copy a working nearby airport file when possible.
+5. Change the top-level `airport` value to the same ICAO code.
 
 Example:
 
 ```text
-STOCKHOLM_TMA/
+E/ES/ESAA/ESOS_Y/ESOS_APP/
 └── ESSA/
     ├── runway_configs.json
     ├── procedure_options.json
     └── constraints.json
 ```
 
-Other valid folder names include `LEPA` and `LEMD`.
+Other valid folder names include `LEPA`, `LEMD` and `KORD`.
+
+## Register the airport
+
+Every airport is listed in `documentation/content_hierarchy.json` against the
+terminal area that contains it. Create the folder first, then run the tool for
+its parent terminal area:
+
+```text
+python tools/content_hierarchy.py --register K/KZAU/MKE_TMA
+```
+
+It rewrites that terminal area's line to include every airport folder it finds,
+so the same command works whether the terminal area is new or you are adding an
+airport to an existing one. Skip it and the `Validate Content Hierarchy` check
+fails on your pull request. Details: [[Validate and Submit]].
 
 ## Airport tasks
 

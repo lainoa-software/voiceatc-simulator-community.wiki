@@ -26,7 +26,9 @@ latitude and longitude in `[latitude, longitude]` order.
 
 ```mermaid
 flowchart TD
-    R[Region] --> F[FIR]
+    R[Region] --> N[Nationality]
+    N --> F[FIR]
+    R --> F
     F --> A[ACC group]
     F --> T[TMA]
     T --> P[Airport]
@@ -37,11 +39,16 @@ flowchart TD
 
 | Level | Purpose | Start here |
 |---|---|---|
-| Region | Top-level geographic group | [[Region]] |
-| FIR | Flight information region | [[FIR]] |
+| Region | One letter, from the FIR code | [[Region]] |
+| Nationality | Two letters — used everywhere except the United States | [[Region]] |
+| FIR | Flight information region or US ARTCC | [[FIR]] |
 | ACC | Group of area-control sectors | [[ACC]] |
 | TMA | Terminal-area data shared by airports | [[TMA]] |
 | Airport | Airport-specific data | [[Airport]] |
+
+Amsterdam is `E/EH/EHAA/AMSTERDAM_TMA/EHAM`. Stockholm adds an ACC group:
+`E/ES/ESAA/ESOS_Y/ESOS_APP/ESSA`. Chicago is `K/KZAU/CHICAGO_ORD_TMA/KORD` —
+United States paths go straight from the region letter to the ARTCC.
 
 ## Recommended workflow
 
@@ -52,7 +59,8 @@ flowchart TD
 5. Validate every JSON file with your editor or a JSON validator.
 6. Start the game and inspect the affected airport or sector.
 7. Check the log for rejected files, missing keys, or unknown identifiers.
-8. Submit the change to the community repository.
+8. Run the repository's validators and open a pull request:
+   [[Validate and Submit]].
 
 ## Choose a task
 
@@ -62,6 +70,7 @@ flowchart TD
 - Define controller airspace: [[Sector Definitions]], [[Sector Configurations]],
   and [[Sector Influence]].
 - Match a radar display: [[Colours]] and [[Styles]].
+- Check your work and submit it: [[Validate and Submit]].
 
 ## Validation checklist
 
@@ -69,6 +78,7 @@ flowchart TD
 - [ ] Folder names use the expected hierarchy.
 - [ ] Airport codes, sector IDs, runway IDs, and configuration IDs match exactly.
 - [ ] Coordinate polygons close cleanly and use the correct latitude/longitude order.
+- [ ] A new terminal area or airport is registered — see [[Validate and Submit]].
 - [ ] The target airport or sector loads without new errors.
 - [ ] The result is checked in game, not only in a text editor.
 
@@ -79,6 +89,8 @@ flowchart TD
 - Writing longitude before latitude.
 - Using smart quotes copied from a document.
 - Adding data from an old AIRAC without setting the applicable cycle.
+- Adding a new terminal area or airport folder without registering it.
 
 Continue with [[Region]] to create the directory structure, or open the page
-for the file you need.
+for the file you need. When the data is written, finish with
+[[Validate and Submit]].

@@ -35,6 +35,28 @@ regional style.
 | `type` | string | `wireframe` or `filled` |
 | `draw` | string | Path commands; `M` moves and `L` draws a line |
 | `connection_points` | array | Candidate `[x, y]` label attachment points |
+| `height` | number | Optional exact size in callsign-row units |
+
+### Exact symbol height (`height`)
+
+`symbol_size` scales a symbol and then adjusts it by eye, so two symbols with the
+same scale can end up looking different sizes. `height` sets the size outright
+instead: it is a positive number in callsign-row units, where `1.0` means the
+symbol's full outer height equals the rendered height of the callsign row. The
+symbol is fitted to that number with no further adjustment.
+
+Use it when a symbol must match a real display exactly. Keep the top-level
+`symbol_size` and `traildot_size` values in the file as well — older game versions
+do not read `height` and fall back to them.
+
+```json
+"diamond_crossed": {
+  "type": "wireframe",
+  "draw": "M 0 -7 L 7 0 L 0 7 L -7 0 L 0 -7",
+  "height": 1.0,
+  "connection_points": [[0, 0]]
+}
+```
 
 ## Example
 
@@ -81,7 +103,10 @@ regional style.
 
 ## Validate
 
-- Parse the file as JSON.
+```text
+python tools/color_profiles_manifest.py --validate-only
+```
+
 - Confirm every assigned symbol exists in `defined_symbols`.
 - Confirm every `type` is `wireframe` or `filled`.
 - Inspect every traffic state at several zoom levels.
@@ -94,5 +119,6 @@ regional style.
 - Misspelling a symbol name in a state key.
 - Leaving a wireframe path open when the source symbol is closed.
 - Defining only one label connection point for an asymmetric symbol.
+- Adding `height` and deleting `symbol_size`, which breaks older game versions.
 
-Next: [[Colours]] or [[Misc Drawings]].
+Next: [[Colours]] or [[Misc Drawings]]. Finish with [[Validate and Submit]].
