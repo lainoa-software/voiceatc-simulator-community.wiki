@@ -82,7 +82,10 @@ source lacks a published STAR constraint or contains an incorrect one.
 
 ## Validate
 
-- Parse the file as JSON.
+```text
+python tools/constraints_manifest.py --validate-only
+```
+
 - Confirm every STAR and fix exists in the target AIRAC.
 - Compare each value with the source chart.
 - Spawn or route an arrival on every changed STAR.
@@ -95,4 +98,4 @@ source lacks a published STAR constraint or contains an incorrect one.
 - Applying an old chart to a newer AIRAC.
 - Correcting a full procedure name when the game uses an abbreviated identifier.
 
-Next: [[Procedure Options]].
+Next: [[Procedure Options]], or finish with [[Validate and Submit]].

@@ -33,10 +33,8 @@ A passing run looks like this:
 Validated 129 runway config files.
 ```
 
-> [!IMPORTANT]
-> `procedure_options.json` and `constraints.json` are the only two files with no
-> automatic check on your pull request — they are checked overnight instead. Run
-> those two yourself, or a mistake in them is found after your change is merged.
+Every one of these also runs automatically on your pull request. Running them
+first is still faster than waiting for the result.
 
 ## Register a new terminal area or airport
 
@@ -88,6 +86,8 @@ files run; the rest are skipped and do not block the merge.
 |---|---|
 | Validate Content Hierarchy | Folder placement, registered areas, and airport registration. Runs on every pull request. |
 | Validate Runway Configs | `runway_configs.json` |
+| Validate Procedure Options | `procedure_options.json` |
+| Validate Constraints | `constraints.json` |
 | Validate MVA | `mva.json` |
 | Validate Sector Data | The three `sector_*.json` files as one bundle |
 | Validate Misc Drawings | `misc_drawings.json` |

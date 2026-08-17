@@ -264,10 +264,6 @@ the whole file in lower case if you prefer.
 python tools/procedure_options_manifest.py --validate-only
 ```
 
-> [!NOTE]
-> No automatic check runs this file on your pull request — it is checked
-> overnight instead. Run the command yourself.
-
 - Confirm `schema_version` is `1`.
 - Confirm every procedure, runway, and configuration key exists.
 - Start sessions with each runway configuration.
