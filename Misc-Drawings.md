@@ -19,7 +19,8 @@ orientation without obscuring traffic.
 | Key | Type | Purpose |
 |---|---|---|
 | `airports` | array | Affected airport ICAO codes |
-| `runway_config` | string or array | Configuration IDs that display the dataset |
+| `runway_config` | string or array | Optional configuration IDs that display the whole dataset |
+| `configs` | array | Optional configuration IDs that display one line, polygon, or label |
 | `line_sections` | array | Polylines with at least two points |
 | `filled_polygons` | array | Filled shapes with at least three points |
 | `labels` | array | Text labels with positions |
@@ -27,15 +28,28 @@ orientation without obscuring traffic.
 | `dash_length`, `gap_length` | number | Optional dashed-line pattern |
 | `points` | array | `[latitude, longitude]` coordinates |
 
+### Configuration filters
+
+Add `configs` to any object in `line_sections`, `filled_polygons`, or `labels`.
+Omit it to show that object in every flow. A present value must be an array of
+non-empty configuration-ID strings; `[]` intentionally shows the object
+nowhere. Matching trims whitespace, ignores letter case, and requires the exact
+active ID. In a MANUAL session, or when no configuration is active, only
+objects without `configs` appear.
+
+`runway_config` still limits the whole dataset. When an object also has
+`configs`, both restrictions must match.
+
 ## Example
 
 ```json
 {
   "airports": ["LEMD"],
-  "runway_config": "NORTH",
+  "runway_config": ["NORTH", "SOUTH"],
   "line_sections": [
     {
       "color": "STAR",
+      "configs": ["NORTH"],
       "points": [
         [40.11138888888889, -3.538611111111111],
         [40.1175, -3.5458333333333334],
@@ -53,6 +67,7 @@ orientation without obscuring traffic.
     },
     {
       "color": "#244985",
+      "configs": ["SOUTH"],
       "dash_length": 1.0,
       "gap_length": 0.3,
       "points": [
@@ -73,6 +88,7 @@ orientation without obscuring traffic.
   "filled_polygons": [
     {
       "color": "#1E1E1E",
+      "configs": ["NORTH"],
       "points": [
         [25.916666666667, 55.634722222222],
         [25.466666666667, 55.75],
@@ -87,6 +103,7 @@ orientation without obscuring traffic.
     {
       "text": "Max 2500 feet",
       "color": "#244985",
+      "configs": ["NORTH", "SOUTH"],
       "point": [40.146388888888886, -3.565]
     }
   ]
@@ -97,7 +114,7 @@ orientation without obscuring traffic.
 ## Steps
 
 1. Add all affected airports.
-2. Limit the dataset to a runway configuration when needed.
+2. Limit the whole dataset with `runway_config`, or individual objects with `configs`.
 3. Build long lines from several short, ordered point sequences.
 4. Add filled polygons sparingly.
 5. Place labels at explicit coordinates.
@@ -107,15 +124,25 @@ orientation without obscuring traffic.
 
 - Parse the file as JSON.
 - Give every line at least two points and every polygon at least three.
+- Keep each `configs` value as an array of non-empty strings; an empty array is valid but hides the object everywhere.
 - Check coordinate order and signs.
 - Select each referenced runway configuration in game.
 - Confirm lines, fills, and labels appear only in the intended flow.
+
+Validation checks the shape of configuration IDs, not whether every referenced
+ID exists in that airport's runway-configuration file.
+
+> [!WARNING]
+> Older game versions ignore per-object `configs` and show those objects in
+> every flow. Use the filter only when that compatibility trade-off is acceptable.
 
 ## Common mistakes
 
 - Writing `line_selections` instead of `line_sections`.
 - Supplying one label object instead of a `labels` array.
 - Referring to a runway configuration name instead of its ID.
+- Writing `"configs": "NORTH"` instead of `"configs": ["NORTH"]`.
+- Expecting restricted objects to appear in MANUAL sessions.
 - Drawing dense shapes that hide aircraft labels or procedures.
 
 Next: [[Colours]] and [[Styles]].
