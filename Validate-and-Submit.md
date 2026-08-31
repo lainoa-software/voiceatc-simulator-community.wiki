@@ -20,8 +20,10 @@ exits successfully, or names the file and the problem and exits with an error.
 |---|---|
 | anything, always | `python tools/content_hierarchy.py --validate-only` |
 | `runway_configs.json` | `python tools/runway_configs_manifest.py --validate-only` |
-| `procedure_options.json` | Follow the indexed-data sequence below |
-| `constraints.json` | Follow the indexed-data sequence below |
+| `procedure_options.json` | `python tools/procedure_options_manifest.py --validate-sources` |
+| `constraints.json` | `python tools/constraints_manifest.py --validate-sources` |
+| `visual_procedures.json` | `python tools/visual_procedures_manifest.py --validate-sources` |
+| `visual_go_arounds.json` | `python tools/visual_go_arounds_manifest.py --validate-sources` |
 | `mva.json` | `python tools/mva_manifest.py --validate-only` |
 | `misc_drawings.json` | `python tools/misc_drawings_manifest.py --validate-only` |
 | `sector_definitions.json`, `sector_configs.json`, `sector_influence.json` | `python tools/sector_data_manifest.py --validate-only` |
@@ -36,29 +38,10 @@ Validated 129 runway config files.
 Every one of these also runs automatically on your pull request. Running them
 first is still faster than waiting for the result.
 
-`procedure_options.json` and `constraints.json` are indexed by the exact bytes
-committed to the repository. Prepare either one in this order:
-
-1. Normalize the changed JSON with Prettier.
-2. Regenerate its manifest with `--write`.
-3. Check the source and generated manifest together with `--validate-only`.
-4. Commit both the changed JSON and generated manifest.
-
-For procedure options:
-
-```text
-npx prettier --write path/to/procedure_options.json
-python tools/procedure_options_manifest.py --write
-python tools/procedure_options_manifest.py --validate-only
-```
-
-For constraints:
-
-```text
-npx prettier --write path/to/constraints.json
-python tools/constraints_manifest.py --write
-python tools/constraints_manifest.py --validate-only
-```
+Four of these file types are also listed in an index under `.voiceatc/`, which
+records the exact bytes of every file so the game can verify what it downloads.
+You do not maintain that index and you should not commit it. It is rebuilt
+automatically after your pull request merges, and again in the nightly release.
 
 ## Register a new terminal area or airport
 
@@ -83,10 +66,10 @@ and tells you the same command.
 
 ## What you do not need to do
 
-- **Do not reformat unrelated JSON.** The repository normalises ordinary JSON
-  formatting automatically after merge. The exception is a changed
-  `procedure_options.json` or `constraints.json`: normalize that file before
-  regenerating its manifest, using the exact sequence above.
+- **Do not reformat JSON.** The repository normalises JSON formatting
+  automatically after merge.
+- **Do not edit anything under `.voiceatc/`.** Those indexes are written by CI.
+  A pull request that leaves one out of date is still correct and still merges.
 - **Do not run** `tools/generate_us_runway_configs.py`. It is maintainer tooling
   that replays a one-off import, and it already disagrees with several shipped
   airports on purpose.

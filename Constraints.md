@@ -83,7 +83,7 @@ source lacks a published STAR constraint or contains an incorrect one.
 ## Validate
 
 ```text
-python tools/constraints_manifest.py --validate-only
+python tools/constraints_manifest.py --validate-sources
 ```
 
 - Confirm every STAR and fix exists in the target AIRAC.
