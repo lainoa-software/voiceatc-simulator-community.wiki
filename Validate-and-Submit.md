@@ -43,6 +43,39 @@ records the exact bytes of every file so the game can verify what it downloads.
 You do not maintain that index and you should not commit it. It is rebuilt
 automatically after your pull request merges, and again in the nightly release.
 
+## Test in the game
+
+Drop a copy of your file into the game's user folder to load it before it is
+merged. All paths are under `%APPDATA%\VoiceATCSimulator\`.
+
+| File | Drop-in path |
+|---|---|
+| `procedure_options.json` | `community\procedure_options\local\<ICAO>.json` |
+| `constraints.json` | `community\constraints\local\<ICAO>.json` |
+| `mva.json` | `community\mva\local\<ICAO>.json` |
+| `runway_configs.json` | `community\runway_configs\local\<ICAO>.json` |
+| `misc_drawings.json` | `community\misc_drawings\local\<ICAO>.json` |
+
+Restart the game after copying. Drop-ins are read whether or not the local
+override is on.
+
+`community\local_override.json` is a separate switch. When it holds
+`{"local_override": true}`, community downloads are paused for everything
+except routes, and the game instead discovers repo-layout copies placed under
+the user community folders for runway configs, MVAs, drawings, sectors, and,
+from closed beta 2026-09-07, procedure options and constraints. The game logs
+`[CommunityLocalOverride] active=true` at boot and the New Session screen shows
+**Community updates paused** while it is on. Set it back to `false` when you
+want merged files again.
+
+Log lines to look for:
+
+- `[ProcedureOptionsSync] lookup airport=<ICAO> source=dropin` or
+  `source=hierarchy` (the same shape appears for `[ConstraintsSync]`).
+- `[ProcedureOptionsSync] sync_end reason=local_override override=true` when the
+  override is on, so you know why nothing downloaded.
+- `[ProcedureOptions] <ICAO>/sids…spawn-disabled dropped` once a session starts.
+
 ## Register a new terminal area or airport
 
 A new `*_TMA` folder, or a new airport folder inside one, also needs one line in
@@ -114,5 +147,7 @@ checks do not block unrelated pull requests.
 - Opening the pull request from your fork's `main`, which makes later fixes
   harder to keep separate.
 - Citing no source, which stalls the review however good the data is.
+- Leaving `local_override.json` set to `true` after testing, which keeps every
+  community download except routes paused until you turn it off.
 
 Next: back to [[Home]].

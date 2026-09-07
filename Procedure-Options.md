@@ -58,6 +58,20 @@ that only sets initial climbs changes no spawn behavior.
 Selection applies to spawned traffic only. The controller can always assign any
 published procedure by voice or from the interface.
 
+## What this file changes in the game
+
+- `init_climb` applies to departures that start on the runway. Flights that
+  spawn already airborne keep their planned climb.
+- An empty bucket such as `"stars": {}` publishes nothing: every arrival follows
+  `defaults.spawn_enabled` (enabled unless that default is `false`). Omit empty
+  buckets rather than shipping them.
+- An identifier that matches no procedure in the navigation data is a silent
+  no-op. Example: `DUQQ3Q` was written for Barcelona, where the real identifier
+  is `DUQI3Q`.
+- `airac_min` is descriptive only. The game does not enforce it.
+- On the Steam stable build a missing initial climb still clears departures to
+  cruise. Closed beta uses the SID restriction, or 10,000 ft.
+
 ## Initial climb
 
 `init_climb` is the altitude departures are cleared to on first contact, in feet.
@@ -186,9 +200,6 @@ keep a climb inside protected airspace — shape the legs themselves instead.
   "schema_version": 1,
   "airac_min": 2606,
   "defaults": { "spawn_enabled": false },
-  "stars": {},
-  "sids": {},
-  "iaps": {},
   "runways": {
     "25C": {
       "sids": {
@@ -253,7 +264,7 @@ keep a climb inside protected airspace — shape the legs themselves instead.
 4. Add configuration-specific exceptions using IDs from `runway_configs.json`.
 5. Add `init_climb` where the published initial climb differs from cruise.
 6. Add a `transitions` block only to withhold rarely-flown approach feeders.
-7. Keep empty groups as `{}` when they improve readability.
+7. Omit groups you do not curate; an empty `{}` publishes nothing.
 
 Procedure and feeder keys are matched without regard to case, so you may write
 the whole file in lower case if you prefer.
@@ -270,6 +281,19 @@ python tools/procedure_options_manifest.py --validate-only
 - Verify spawned routes use only enabled procedures.
 - Read back a departure clearance and confirm the initial climb altitude.
 
+Test it in your game:
+
+- Copy the file to
+  `%APPDATA%\VoiceATCSimulator\community\procedure_options\local\<ICAO>.json`.
+  That drop-in is read even with the local override on.
+- Restart the game and start a session at the airport.
+- Confirm the New Session airport card says **Community procedures**.
+- Grep the log for `[ProcedureOptionsSync] lookup airport=<ICAO> source=dropin`
+  and `[ProcedureOptions] <ICAO>/sids…spawn-disabled dropped`.
+- With `local_override.json` set to `true` the game also discovers repo-layout
+  copies under `community\procedure_options\<hierarchy>\` (closed beta
+  2026-09-07 onward).
+
 ## Common mistakes
 
 - Using a full procedure name when navigation data uses an abbreviated key.
@@ -278,6 +302,11 @@ python tools/procedure_options_manifest.py --validate-only
 - Writing a runway configuration name instead of its short `id`.
 - Writing `init_climb` as a flight level or a decimal — it is whole feet.
 - Placing `climb_variants` under `runways` or `configs`, where it is not read.
+- Leaving `%APPDATA%\VoiceATCSimulator\community\local_override.json` set to
+  `true` and expecting merged files to arrive — that switch pauses every
+  community download except routes; the New Session screen shows
+  **Community updates paused** while it is on.
+- Shipping empty buckets and expecting them to restrict anything.
 
 Next: [[Constraints]] for corrections to published altitude restrictions, or
 finish with [[Validate and Submit]].
