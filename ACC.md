@@ -1,9 +1,11 @@
 # Group ACC sectors
 
-![Level: Core](https://img.shields.io/badge/level-core-blue)
-
 Use an ACC folder to group area-control sectors that are normally operated
 together.
+
+This page describes **repository folders**. Start at [[Home]] to choose a task,
+use [[Content Hierarchy]] for placement, and [[Test Locally]] for game installation.
+Creating folders does not create airport or procedure records in the game navdata.
 
 ## Prerequisites
 
@@ -15,7 +17,7 @@ together.
 1. Choose a short, recognizable name.
 2. Include the ACC or FIR identifier.
 3. Add the grouped sector identifiers when that improves clarity.
-4. Keep the sector files for that grouping inside the folder.
+4. Put the terminal folders beneath the group. The three sector bundle files belong together at terminal scope.
 
 Example:
 
@@ -34,10 +36,18 @@ Here, `23`, `W`, and `45` identify sectors commonly grouped together.
 
 ## Validate
 
+From the community clone root:
+
+```powershell
+python tools/content_hierarchy.py --validate-only
+```
+
 - Another contributor can identify the area from the folder name.
 - There is only one ACC folder between the FIR and the terminal area.
-- Each referenced sector exists in [[Sector Definitions]].
+- The terminal beneath the group contains its [[Sector Definitions]].
 - Sector combinations in [[Sector Configurations]] use the same IDs.
+
+Fix the named path or assignment on failure. Then follow the validator and in-game checks in the guide for the file you edited.
 
 ## Common mistakes
 
@@ -46,4 +56,4 @@ Here, `23`, `W`, and `45` identify sectors commonly grouped together.
 - Inventing sector IDs that do not exist in the definitions file.
 - Using an operational grouping name without documenting its sectors.
 
-Next: [[Sector Definitions]].
+Continue with [[Home]] to choose content, or [[Validate and Submit]] when ready.

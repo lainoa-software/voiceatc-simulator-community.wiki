@@ -1,7 +1,5 @@
 # Add minimum vectoring altitudes
 
-![Level: Advanced](https://img.shields.io/badge/level-advanced-amber)
-
 Create `mva.json` in a [[TMA]] folder to draw minimum vectoring altitude areas.
 Use an authoritative AIP or controller chart.
 
@@ -14,6 +12,86 @@ Use an authoritative AIP or controller chart.
 - Obtain the published MVA areas and altitudes.
 - Convert every coordinate to decimal degrees.
 - Confirm the airport ICAO code used by the file.
+
+## Where the files go
+
+Put `mva.json` in the repository **terminal folder**, not an airport folder.
+Example: `L/LE/LECB/LECB_E/PALMA_TMA/mva.json`.
+For a first test, copy it to `community\mva\local\<ICAO>.json`; see [[Test Locally#airport-drop-ins]].
+
+## Example
+
+One published area is shown to explain the structure. Use the full source file for an airport test so its other areas remain present.
+
+[Source example](https://github.com/lainoa-software/voiceatc-simulator-community/blob/main/L/LE/LECB/LECB_E/PALMA_TMA/mva.json)
+
+```json
+{
+  "airport": [
+    "LEPA",
+    "LEMH",
+    "LEIB"
+  ],
+  "mva_areas": [
+    {
+      "area_id": "LEIB25",
+      "minimum_altitude_ft": 3200,
+      "polygon": [
+        [38.981323333333, 0.94451916666667],
+        [38.8494875, 0.91931166666667],
+        [38.8494875, 0.91931166666667],
+        [38.828674444444, 1.1967163888889],
+        [38.828674444444, 1.1967163888889],
+        [38.972290277778, 1.2083130555556],
+        [38.972290277778, 1.2083130555556],
+        [38.981323333333, 0.94451916666667]
+      ],
+      "labels": [
+        {
+          "text": "3200",
+          "position": [38.917798888889, 1.0173036111111]
+        },
+        {
+          "text": "3600",
+          "position": [38.920653888889, 1.267225]
+        }
+      ]
+    }
+  ]
+}
+```
+
+## Steps
+
+1. Add one object for each published MVA area.
+2. Give every object a unique `area_id`.
+3. Enter the altitude in feet.
+4. Trace the polygon in order.
+5. Repeat the first point at the end to close the polygon.
+6. Place at least one readable label inside the area.
+
+## Test locally
+
+Follow [[Test Locally]] for installation and cleanup. Enable the MVA layer. Inspect the areas, label positions and full-feet altitudes at each served airport, including overlap boundaries.
+
+## Validate
+
+From the community clone root:
+
+```powershell
+python tools/mva_manifest.py --validate-only
+```
+
+- Check latitude/longitude order and signs.
+- Confirm every polygon has at least three distinct points and closes.
+- Draw the MVA layer in game.
+- Compare boundaries, labels, and altitude values with the source chart.
+
+A successful check reports validated content. If it fails, fix the named file/field; see [[Troubleshooting]].
+
+## Submit
+
+Follow [[Validate and Submit]]. Include the source evidence and what you checked in-game. Do not commit local test flags or generated manifests.
 
 ## Where the data comes from
 
@@ -44,7 +122,7 @@ Worked examples in this repository: `KJFK` from `KJFKAPP`, and `KLGA` from
 
 | Key | Type | Purpose |
 |---|---|---|
-| `airport` | string | Airport ICAO code |
+| `airport` | string or array | One airport ICAO code or several served codes |
 | `airports` | array | Several ICAO codes, when one file serves a terminal group |
 | `mva_areas` | array | MVA area definitions |
 | `area_id` | string | Unique area identifier |
@@ -54,82 +132,6 @@ Worked examples in this repository: `KJFK` from `KJFKAPP`, and `KLGA` from
 | `labels[].text` | string | Displayed altitude text |
 | `labels[].position` | array | Label latitude and longitude |
 
-## Example
-
-```json
-{
-  "airport": "LEPA",
-  "mva_areas": [
-    {
-      "area_id": "LECP3",
-      "minimum_altitude_ft": 3200,
-      "polygon": [
-        [40.09063889, 4.14497222],
-        [40.07008333, 4.06958333],
-        [40.01175, 3.98163889],
-        [39.92002778, 4.02852778],
-        [39.88497222, 4.14561111],
-        [39.90869444, 4.16480556],
-        [39.92111111, 4.19472222],
-        [39.92205556, 4.22302778],
-        [40.01986111, 4.23338889],
-        [40.09063889, 4.14497222]
-      ],
-      "labels": [
-        {
-          "text": "3200",
-          "position": [40.00672226, 4.08796625]
-        }
-      ]
-    },
-    {
-      "area_id": "LECP4",
-      "minimum_altitude_ft": 2700,
-      "polygon": [
-        [40.09616667, 4.25108333],
-        [40.20013889, 4.24391667],
-        [40.19958333, 4.17408333],
-        [40.19172222, 4.11197222],
-        [40.16158333, 4.00888889],
-        [40.11472222, 3.92227778],
-        [40.06933333, 3.86805556],
-        [40.05583333, 3.85194444],
-        [39.97841667, 3.80455556],
-        [39.77041667, 4.16891667],
-        [39.88825, 4.43025],
-        [40.09616667, 4.25108333]
-      ],
-      "labels": [
-        {
-          "text": "2700",
-          "position": [39.99478347, 3.90619976]
-        }
-      ]
-    }
-  ]
-}
-```
-
-## Steps
-
-1. Add one object for each published MVA area.
-2. Give every object a unique `area_id`.
-3. Enter the altitude in feet.
-4. Trace the polygon in order.
-5. Repeat the first point at the end to close the polygon.
-6. Place at least one readable label inside the area.
-
-## Validate
-
-```text
-python tools/mva_manifest.py --validate-only
-```
-
-- Check latitude/longitude order and signs.
-- Confirm every polygon has at least three distinct points and closes.
-- Draw the MVA layer in game.
-- Compare boundaries, labels, and altitude values with the source chart.
-
 ## Common mistakes
 
 - Swapping latitude and longitude.
@@ -138,5 +140,4 @@ python tools/mva_manifest.py --validate-only
 - Entering flight levels where the schema expects feet.
 - Using a variant other than FUS3 for a US facility.
 
-Next: [[Misc Drawings]] or [[Sector Definitions]]. Finish with
-[[Validate and Submit]].
+Return to [[Home]] or [[Test Locally]].

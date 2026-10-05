@@ -1,8 +1,10 @@
 # Create a TMA folder
 
-![Level: Beginner](https://img.shields.io/badge/level-new-green)
-
 A TMA folder holds terminal-area data that can affect several airports.
+
+This page describes **repository folders**. Start at [[Home]] to choose a task,
+use [[Content Hierarchy]] for placement, and [[Test Locally]] for game installation.
+Creating folders does not create airport or procedure records in the game navdata.
 
 ## Prerequisites
 
@@ -35,20 +37,8 @@ By convention almost every terminal folder ends in `_TMA`; a couple use `_APP` o
 
 ## Register the folder
 
-A new terminal-area folder is not accepted until it is listed in
-`documentation/content_hierarchy.json`. Create the folders first, then run:
-
-```text
-python tools/content_hierarchy.py --register K/KZAU/MKE_TMA
-```
-
-Use your own path in place of `K/KZAU/MKE_TMA`. The tool writes one line naming
-the terminal area and the airports it found inside it. A maintainer checks that
-line against published source data, which is why it is not inferred
-automatically.
-
-Skip this and the `Validate Content Hierarchy` check fails on your pull request.
-Details: [[Validate and Submit]].
+Registration is required for a new repository airport/terminal before submission, not for a local drop-in.
+Follow [[Validate and Submit#register-a-new-terminal-area-or-airport]] for the single maintained command and review checklist.
 
 ## Typical files
 
@@ -61,13 +51,17 @@ Details: [[Validate and Submit]].
 
 ## Validate
 
-```text
+From the community clone root:
+
+```powershell
 python tools/content_hierarchy.py --validate-only
 ```
 
 - Shared files apply to every intended airport.
 - Airport-only files remain in the airport folder.
 - The TMA name is clear and stable.
+
+Fix the named path or assignment on failure. Then follow the validator and in-game checks in the guide for the file you edited.
 
 ## Common mistakes
 
@@ -76,4 +70,4 @@ python tools/content_hierarchy.py --validate-only
 - Placing an airport's procedure options at TMA level.
 - Misspelling `_TMA`, which makes the hierarchy hard to scan.
 
-Next: [[Airport]] or [[MVA]].
+Continue with [[Home]] to choose content, or [[Validate and Submit]] when ready.

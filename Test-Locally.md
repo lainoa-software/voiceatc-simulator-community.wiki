@@ -1,0 +1,155 @@
+# Test locally before submitting
+
+The repository is where you author a contribution. The game reads a separate test copy.
+For supported local files, you can check the result before registering an airport or opening a PR.
+
+Jump to [airport drop-ins](#airport-drop-ins), [visuals](#visual-procedures-and-their-companion-files),
+[sectors](#repository-layout-datasets-and-sectors), [colours and skins](#colours-styles-and-skin-previews),
+[routes](#routes), or [cleanup](#restore-ordinary-downloads).
+
+## Open the game data folder
+
+Launch the game once, then close it. Press **Win+R**, paste the following and press Enter:
+
+```text
+%APPDATA%\VoiceATCSimulator
+```
+
+All paths below are relative to that folder. Create missing directories. Back up any
+file you are replacing outside this folder. Keep your editable original in your clone.
+
+`<ICAO>` means your airport's uppercase code, without the angle brackets. `<scope>` is
+the repository path to the terminal area or colour profile, not the airport directory.
+
+## Airport drop-ins
+
+Copy the source file, rename the copy to `<ICAO>.json`, and put it at the exact destination.
+These drop-ins are read with either value of the global local-override flag.
+**Restart the game after each edit** so cached data is reloaded.
+
+| Source file | Game destination | Companions and expected result |
+|---|---|---|
+| `runway_configs.json` | `community\runway_configs\local\<ICAO>.json` | Airport/runways must exist in navdata. Named flows appear in the runway configuration selector. |
+| `procedure_options.json` | `community\procedure_options\local\<ICAO>.json` | Referenced procedures must exist; install changed runway configs too. The airport shows Community procedures; check the selected procedures and initial climb. |
+| `constraints.json` | `community\constraints\local\<ICAO>.json` | The named STAR and fix must exist. Inspect the corrected restriction in its route/vertical profile. |
+| `mva.json` | `community\mva\local\<ICAO>.json` | File metadata must cover that airport. Enable the MVA layer and inspect areas and altitude labels. |
+| `misc_drawings.json` | `community\misc_drawings\local\<ICAO>.json` | File metadata must cover that airport. Check drawings in each referenced runway flow. |
+
+If a terminal file serves several airports, test each one. For the drop-in method, copy
+the same file under each airport's code; the source remains one shared terminal file.
+
+### Example: VTBS runway configurations
+
+The correct destination is:
+
+```text
+%APPDATA%\VoiceATCSimulator\community\runway_configs\local\VTBS.json
+```
+
+The file must identify `"airport": "VTBS"` and contain its runway configurations.
+`community\local\VTBS\VTBS.json` is not a runway-config search location.
+
+Check for your configuration names in New Session. **Community procedures** reports
+procedure-options data; its absence does not mean your runway configurations failed to load.
+
+## Visual procedures and their companion files
+
+These use **`overrides`**, not `local`. The global override flag is not required.
+Restart after editing; use a game build that supports the authored visual features.
+
+| Source file | Game destination | Check |
+|---|---|---|
+| `visual_procedures.json` | `community\visual_procedures\overrides\<ICAO>.json` | Named approach and runway variant are available. |
+| `visual_sight_references.json` | `community\visual_sight_references\overrides\<ICAO>.json` | Matching sight objects make the intended variants available on current clients. |
+| `visual_go_arounds.json` | `community\visual_go_arounds\overrides\<ICAO>.json` | The charted go-around uses the matching approach/variant IDs. |
+
+Install the approach and its sourced sight-reference file together. Include a go-around
+only where the chart publishes one. An approach label alone cannot supply missing sight
+geometry. Follow [[Visual Procedures]] for evidence and behavior checks.
+
+## Repository-layout datasets and sectors
+
+For sectors, keep all three files together beneath:
+
+```text
+community\sector_data\<scope>\sector_definitions.json
+community\sector_data\<scope>\sector_configs.json
+community\sector_data\<scope>\sector_influence.json
+```
+
+For example, Stockholm's `<scope>` is `E\ES\ESAA\ESOS_Y\ESOS_APP`.
+Install any changed airport runway configurations separately using the drop-in table.
+Enable the global override below to protect the sector files from startup sync, then restart.
+Select the airport and runway flow; check the available sector splits, frequencies,
+displayed boundaries and airport ownership. The influence file must include the intended airport.
+
+Runway configurations, MVA, drawings, procedure options and constraints can also use
+repository-layout copies with the global override active. Keep the original filename under
+`community\<dataset>\<repository-path>`, for example:
+
+```text
+community\runway_configs\L\LE\LECB\LECB_E\PALMA_TMA\LEPA\runway_configs.json
+```
+
+Use one method for an airport while testing. A drop-in takes priority over a hierarchy
+copy; multiple copies can hide the file you are editing. Prefer drop-ins for a first test.
+
+## Colours, styles and skin previews
+
+Keep these files in a profile scope under `community\color_profiles\<scope>\`:
+
+| File | Requirement | Expected result |
+|---|---|---|
+| `colors.json` | Required base profile | Radar colours change at that scope. |
+| `style.json` | Optional, beside `colors.json` | Target symbols, trails and label connections change. |
+| `panels.json` | Optional, beside `colors.json` | Interface appearance changes; select the skin in Settings → Skin if necessary. |
+| `local_override.json` | Set `{"local_override": true}` in this scope | Protects the scope and enables local profile discovery. |
+
+For example, a copy of the Spanish regional profile goes under
+`community\color_profiles\L\LE\`. A more specific profile or a saved personal choice can
+take precedence; select the intended skin and test the intended airport.
+
+Restart to discover the profile and for colour/style edits. On builds supporting skin live
+reload, saving `panels.json` in the selected override scope updates the interface during
+the session. Invalid saves retain the last good skin and show validation feedback.
+
+Preview a new **catalog skin** by placing its `panels.json` in this same local profile
+scope, beside a working `colors.json`. Its submission destination remains
+`SKINS/<id>/panels.json`. Copying an unpublished skin into `community\skins` alone does
+not register it in the downloaded catalog. See [[Skins]].
+
+## What the global override does
+
+The switch is `community\local_override.json`:
+
+```json
+{"local_override": true}
+```
+
+It pauses startup/retry downloads for participating datasets, including runway configurations,
+MVA, drawings, sectors, colour profiles, procedure options and constraints, and enables
+their supported local discovery. New Session shows **Community updates paused**.
+It is not a universal switch: routes remain managed, visual overrides use their own paths,
+and the skins catalog has its own sync. A scope-local colour-profile override is preferable
+when only that profile needs protection.
+
+## Routes
+
+There is no supported route-table drop-in in this workflow. A legacy
+`community\routes\local\routes.tsv` is ignored, even with the override active.
+Use the website's draft validation described in [[Routes]]. In-game checking of the
+published route follows acceptance/publication and a game restart; do not publish a
+practice route merely to test the editor.
+
+## Restore ordinary downloads
+
+1. Close the game and save your authored files outside the game directory.
+2. Move only your test drop-ins and visual overrides out of their searched folders.
+3. Restore backed-up files you replaced in sector/profile/repository-layout folders;
+   remove only files you introduced for this test.
+4. Restore any previous override flags, or set the flags you enabled to `false`.
+5. Restart online, allow sync to finish, and check the ordinary configuration/profile.
+
+Turning the global flag off does **not** disable airport drop-ins or visual overrides.
+Do not delete the whole community directory or edit cached manifests to troubleshoot.
+If the expected downloaded result is still absent, follow [[Troubleshooting]].

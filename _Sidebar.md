@@ -1,32 +1,42 @@
-# [[Home]]
+## Start here
 
-## Build the hierarchy
+- [[Home]]
+- [[Getting Started]]
+- [[Your First Contribution]]
 
-- [[Region]]
-- [[FIR]]
-- [[ACC]]
-- [[TMA]]
+## Make a change
+
 - [[Airport]]
-
-## Configure airports
-
 - [[Runway Configs]]
 - [[Procedure Options]]
 - [[Constraints]]
-
-## Define sectors
-
+- [[Visual Procedures]]
 - [[Sector Definitions]]
 - [[Sector Configurations]]
 - [[Sector Influence]]
 - [[MVA]]
-
-## Customize the radar
-
+- [[Misc Drawings]]
 - [[Colours]]
 - [[Styles]]
-- [[Misc Drawings]]
+- [[Skins]]
+- [[Routes]]
 
-## Finish
+## Test and submit
 
+- [[Test Locally]]
+- [[Troubleshooting]]
 - [[Validate and Submit]]
+
+## Reference
+
+- [[Content Hierarchy]]
+- [[Region]] · [[FIR]] · [[ACC]] · [[TMA]]
+- [[Glossary]]
+- [[Skin Authoring]]
+- [[Regional Skins]] · [[Skin Catalog]]
+- [Skin key reference](https://github.com/lainoa-software/voiceatc-simulator-community/blob/main/documentation/skins-reference.md)
+
+## Maintainers
+
+- [Publication](https://github.com/lainoa-software/voiceatc-simulator-community/blob/main/documentation/routes-publication.md)
+- [Channel gates](https://github.com/lainoa-software/voiceatc-simulator-community/blob/main/documentation/channel-gates.md)

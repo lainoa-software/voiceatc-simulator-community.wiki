@@ -1,14 +1,15 @@
 # Create an FIR folder
 
-![Level: Beginner](https://img.shields.io/badge/level-new-green)
-
 An FIR folder groups the control areas, terminal areas, and airports that belong
 to one flight information region. In the United States this level is the ARTCC.
 
+This page describes **repository folders**. Start at [[Home]] to choose a task,
+use [[Content Hierarchy]] for placement, and [[Test Locally]] for game installation.
+Creating folders does not create airport or procedure records in the game navdata.
+
 ## Prerequisites
 
-- Create the parent [[Region]] folder, and its nationality folder outside the
-  United States.
+- Create or reuse the parent [[Region]] and any registered nationality layer.
 - Confirm the official FIR or ARTCC abbreviation.
 
 ## Steps
@@ -38,17 +39,25 @@ K/
 
 ## Validate
 
+From the community clone root:
+
+```powershell
+python tools/content_hierarchy.py --validate-only
+```
+
 - The folder identifies an FIR or ARTCC, not a country.
 - Every child area belongs to that FIR.
 - Spelling and capitalization match references from existing content.
 - The name is a real FIR or ARTCC. Placeholders such as `EDXX` or `KXXX` are
   rejected.
 
+Fix the named path or assignment on failure. Then follow the validator and in-game checks in the guide for the file you edited.
+
 ## Common mistakes
 
 - Combining all FIRs for one country.
-- Placing the FIR directly under the region letter outside the United States.
+- Inventing a hierarchy that disagrees with the registered scope.
 - Using an airport ICAO code as the FIR name.
 - Moving shared regional display settings into only one FIR by accident.
 
-Next: create an [[ACC]] group or a [[TMA]].
+Continue with [[Home]] to choose content, or [[Validate and Submit]] when ready.

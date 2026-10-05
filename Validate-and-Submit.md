@@ -1,153 +1,109 @@
 # Validate and submit your change
 
-![Level: Beginner](https://img.shields.io/badge/level-new-green)
-
-Check your files with the same tools the repository runs, then open a pull
-request. This is the final step of every task in this wiki.
+Test your contribution before opening a pull request. This page covers file contributions;
+website route contributions follow [[Routes]]. You do not need a PR to use [[Test Locally]].
 
 ## Prerequisites
 
-- Python 3 installed.
-- A fork of the community repository.
-- Your edited files saved.
+Your files are saved in your fork's clone, on a branch for this change. You have recorded
+their source evidence and checked the result in the game. Setup is in [[Getting Started]].
 
 ## Run the validators
 
-Run these from the repository root. Each prints a count of what it checked and
-exits successfully, or names the file and the problem and exits with an error.
+Open PowerShell in the **community clone root**. Run the hierarchy check, then the rows
+for the files you changed. These commands validate without writing generated manifests.
 
 | You edited | Run |
 |---|---|
-| anything, always | `python tools/content_hierarchy.py --validate-only` |
+| Any hierarchy-based content | `python tools/content_hierarchy.py --validate-only` |
 | `runway_configs.json` | `python tools/runway_configs_manifest.py --validate-only` |
 | `procedure_options.json` | `python tools/procedure_options_manifest.py --validate-sources` |
 | `constraints.json` | `python tools/constraints_manifest.py --validate-sources` |
 | `visual_procedures.json` | `python tools/visual_procedures_manifest.py --validate-sources` |
 | `visual_go_arounds.json` | `python tools/visual_go_arounds_manifest.py --validate-sources` |
+| `visual_sight_references.json` | `python tools/visual_sight_references_manifest.py --validate-sources` |
 | `mva.json` | `python tools/mva_manifest.py --validate-only` |
 | `misc_drawings.json` | `python tools/misc_drawings_manifest.py --validate-only` |
-| `sector_definitions.json`, `sector_configs.json`, `sector_influence.json` | `python tools/sector_data_manifest.py --validate-only` |
-| `colors.json`, `style.json` | `python tools/color_profiles_manifest.py --validate-only` |
+| Any of the three `sector_*.json` files | `python tools/sector_data_manifest.py --validate-only` |
+| `colors.json`, `style.json`, regional `panels.json` | `python tools/color_profiles_manifest.py --validate-only` |
+| Catalog skin | `python tools/skins_manifest.py --validate-only` |
+| Any `panels.json` | `python tools/validate_skin.py "path/to/panels.json"` — replace the path |
 
-A passing run looks like this:
-
-```text
-Validated 129 runway config files.
-```
-
-Every one of these also runs automatically on your pull request. Running them
-first is still faster than waiting for the result.
-
-Four of these file types are also listed in an index under `.voiceatc/`, which
-records the exact bytes of every file so the game can verify what it downloads.
-You do not maintain that index and you should not commit it. It is rebuilt
-automatically after your pull request merges, and again in the nightly release.
+Most commands scan all files of their type, not just your edited file. A success message
+reports what was validated; its count changes as content grows. An error names a file or
+field to fix. If it names untouched content, include the failure in your PR rather than
+changing unrelated files or skipping the check. [[Troubleshooting]] covers common failures.
 
 ## Test in the game
 
-Drop a copy of your file into the game's user folder to load it before it is
-merged. All paths are under `%APPDATA%\VoiceATCSimulator\`.
-
-| File | Drop-in path |
-|---|---|
-| `procedure_options.json` | `community\procedure_options\local\<ICAO>.json` |
-| `constraints.json` | `community\constraints\local\<ICAO>.json` |
-| `mva.json` | `community\mva\local\<ICAO>.json` |
-| `runway_configs.json` | `community\runway_configs\local\<ICAO>.json` |
-| `misc_drawings.json` | `community\misc_drawings\local\<ICAO>.json` |
-
-Restart the game after copying. Drop-ins are read whether or not the local
-override is on.
-
-`community\local_override.json` is a separate switch. When it holds
-`{"local_override": true}`, community downloads are paused for everything
-except routes, and the game instead discovers repo-layout copies placed under
-the user community folders for runway configs, MVAs, drawings, sectors, and,
-from closed beta 2026-09-07, procedure options and constraints. The game logs
-`[CommunityLocalOverride] active=true` at boot and the New Session screen shows
-**Community updates paused** while it is on. Set it back to `false` when you
-want merged files again.
-
-Log lines to look for:
-
-- `[ProcedureOptionsSync] lookup airport=<ICAO> source=dropin` or
-  `source=hierarchy` (the same shape appears for `[ConstraintsSync]`).
-- `[ProcedureOptionsSync] sync_end reason=local_override override=true` when the
-  override is on, so you know why nothing downloaded.
-- `[ProcedureOptions] <ICAO>/sids…spawn-disabled dropped` once a session starts.
+Follow [[Test Locally]], then perform the behavior checks in your task guide. A validator
+cannot certify chart accuracy, procedure availability in your AIRAC, or visual readability.
 
 ## Register a new terminal area or airport
 
-A new `*_TMA` folder, or a new airport folder inside one, also needs one line in
-`documentation/content_hierarchy.json`. The line records which FIR or ARTCC the
-airport belongs to, so a maintainer can check that claim against published
-source data:
+Existing airports need no new registration. For a new terminal or an airport added beneath
+one, create the source folders first. Run the following from the clone root, replacing the
+example with the real parent terminal path:
 
-```json
-"K/KZAU/MKE_TMA": ["KMKE"]
-```
-
-Do not write it by hand. Create the folders first, then let the validator write
-the line from what it finds on disk:
-
-```text
+```powershell
 python tools/content_hierarchy.py --register K/KZAU/MKE_TMA
+python tools/content_hierarchy.py --validate-only
 ```
 
-If you skip this step, `Validate Content Hierarchy` fails on your pull request
-and tells you the same command.
+The first command updates `documentation/content_hierarchy.json` from the airport folders
+it finds. Review and include that registry change in your PR. The operational assignment
+must be supported by official data. If the parent authority is unknown, ask a maintainer;
+do not bypass the check with a fictional FIR or placeholder.
 
 ## What you do not need to do
 
-- **Do not reformat JSON.** The repository normalises JSON formatting
-  automatically after merge.
-- **Do not edit anything under `.voiceatc/`.** Those indexes are written by CI.
-  A pull request that leaves one out of date is still correct and still merges.
-- **Do not run** `tools/generate_us_runway_configs.py`. It is maintainer tooling
-  that replays a one-off import, and it already disagrees with several shipped
-  airports on purpose.
+- Do not commit generated files under `.voiceatc/`. CI maintains file hashes and indexes.
+  For the indexed JSON types above, contributors use `--validate-sources`.
+- Do not run Prettier or reformat unrelated data. CI normalises JSON after merge.
+- Do not run one-off import/generation tools such as `generate_us_runway_configs.py`.
+- Do not submit game-local override flags or the temporary display name from the tutorial.
 
 ## Submit
 
-1. Commit your change on a branch in your fork.
-2. Open a pull request against `main`.
-3. Title it `[FIR/Airport] Updated/Fixed/Added…` — for example
-   `[ESSA] Updated MVAs`, or `[KZAU] Added KMKE`.
-4. Say where the data comes from: chart, Chart Supplement, AIP, letter of
-   agreement, facility SOP, or published noise procedure. A link is best.
-   "Looks right on the map" is not enough to merge.
-5. Wait for the required `validate` check to turn green, then for a maintainer
-   review. Approval does not override a red required check; both are necessary.
+1. In GitHub Desktop, review the diff. Include only the intended source files and any
+   required registry change. Keep related sector or visual companion files together.
+2. Write a short commit summary describing the actual correction, then commit on your branch.
+3. Publish/push that branch to your fork and choose **Create Pull Request**.
+   The destination is `lainoa-software/voiceatc-simulator-community`, branch `main`.
+4. Use a title such as `[ESSA] Fix runway flow names` or `[Skin] Add Harbour Blue`.
+5. Explain what changed, cite the authoritative source and effective date, and list the
+   commands and game checks performed. Include the game build/channel and AIRAC when relevant.
+   For display changes, add a screenshot of your own in-game result.
+6. Wait for a green required `validate` check and maintainer review. If asked to revise,
+   edit and push to the same branch; the PR updates automatically.
+
+Review has no promised turnaround. Approval does not override a failing required check.
 
 ## What the checks mean
 
-Every pull request runs the required `validate` check, which executes the full
-test suite and all release-input validators. Focused checks also run for the
-matching changed files so failures have a clearly named home; skipped focused
-checks do not block unrelated pull requests.
+The required **Validate Community Repository** job (`validate`) runs the repository tests,
+content validators and release compatibility checks. Focused checks give more specific
+feedback for runways, procedures, visuals, constraints, MVA, sectors, drawings, profiles,
+skins and player routes. A skipped focused check is not evidence that a changed file passed.
 
-| Check | Inspects |
-|---|---|
-| Validate Community Repository (`validate`, required) | Full tests plus every validation that can stop the daily release. Runs on every pull request. |
-| Validate Runway Configs | `runway_configs.json` |
-| Validate Procedure Options | `procedure_options.json` |
-| Validate Constraints | `constraints.json` |
-| Validate MVA | `mva.json` |
-| Validate Sector Data | The three `sector_*.json` files as one bundle |
-| Validate Misc Drawings | `misc_drawings.json` |
-| Validate Color Profiles | `colors.json` and `style.json` |
-| Validate Player Routes | `ROUTES/player/` — written by the website, not by hand |
+You normally only need the relevant commands above locally. The complete automated suite
+also runs in the PR; do not regenerate manifests to work around a source error.
+
+## After merge
+
+Accepted content must pass publication before players receive it. A merged PR is not itself
+a downloaded release. Check the repository's publication workflow or the website receipt
+where one exists. Downloads are also subject to the installed game's supported features.
+
+Follow [[Test Locally#restore-ordinary-downloads]] to remove test overrides, then restart
+the game online. Confirm the published result without the local copy masking it.
 
 ## Common mistakes
 
-- Adding a terminal area or airport folder without its
-  `content_hierarchy.json` entry.
-- Changing or adding indexed JSON without committing its regenerated manifest.
-- Reformatting unrelated files, which buries the real change in the diff.
-- Opening the pull request from your fork's `main`, which makes later fixes
-  harder to keep separate.
-- Citing no source, which stalls the review however good the data is.
-- Leaving `local_override.json` set to `true` after testing, which keeps every
-  community download except routes paused until you turn it off.
+- Confusing local testing with registering or publishing an airport.
+- Leaving out a companion file or new hierarchy registration.
+- Committing generated indexes or unrelated reformatting.
+- Citing no evidence for an aviation change.
+- Leaving a local copy installed and mistaking it for the published update.
 
-Next: back to [[Home]].
+Return to [[Home]] or [[Troubleshooting]].

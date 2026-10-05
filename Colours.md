@@ -1,7 +1,5 @@
 # Create a radar colour profile
 
-![Level: Core](https://img.shields.io/badge/level-core-blue)
-
 Create `colors.json` in a [[Region]] or [[TMA]] folder to match a real radar
 display. A TMA profile overrides the regional profile.
 
@@ -11,7 +9,80 @@ display. A TMA profile overrides the regional profile.
 - Obtain a reliable display reference.
 - Keep enough contrast for traffic, alerts, and the background.
 
-Use six-digit hexadecimal strings without `#`.
+Use six-digit RGB or eight-digit RGBA hexadecimal strings without `#`.
+
+## Where the files go
+
+Put `colors.json` at the appropriate repository profile scope (region through terminal).
+Example: `L/LE/colors.json`.
+Test under `community\color_profiles\<scope>\`, with `colors.json` and a scope-local override flag. See [[Test Locally#colours-styles-and-skin-previews]].
+
+## Example
+
+[Source example](https://github.com/lainoa-software/voiceatc-simulator-community/blob/main/L/LE/colors.json)
+
+```json
+{
+  "bg_color": "080808",
+  "assumed_tfc_color": "0bb14C",
+  "incoming_tfc_color": "B3dc91",
+  "selected_tfc_color": "f7ee2d",
+  "dragging_tfc_color": "f79621",
+  "alien_tfc_color": "888b90",
+  "alien_cs_color": "888b90",
+  "released_tfc_color": "85858e",
+  "released_cs_color": "85858e",
+  "wake_light_color": "6b6e6b",
+  "wake_medium_color": "3bf451",
+  "wake_heavy_color": "f0e12a",
+  "wake_super_color": "c00000",
+  "geo_color": "3c3c3c",
+  "sid_color": "7c7c7c",
+  "star_color": "7c7c7c",
+  "tran_color": "7c7c7c",
+  "fix_color": "7c7c7c",
+  "vor_color": "7c7c7c",
+  "rwy_color": "787878",
+  "ils_color": "969696",
+  "qdm_color": "ff7d41",
+  "route_tab_color": "ff7d41",
+  "mrva_color": "664c00",
+  "alert_color": "ff0000"
+}
+```
+
+## Steps
+
+1. Copy a complete profile from a similar region.
+2. Set the background and map colors first.
+3. Set traffic states and callsign colors.
+4. Make alerts unmistakable.
+5. Adjust wake and procedure colors.
+6. Create a TMA profile only where the display differs. Start from a working complete profile.
+
+## Test locally
+
+Follow [[Test Locally]] for installation and cleanup. Inspect traffic and callsign states, map layers and alerts against the background. Test the intended airport and another scope to detect unintended changes.
+
+## Validate
+
+From the community clone root:
+
+```powershell
+python tools/color_profiles_manifest.py --validate-only
+```
+
+- Parse the file as JSON.
+- Confirm every color is six or eight hexadecimal characters.
+- Inspect forecast, incoming, assumed, selected, alien, and released traffic.
+- Open map, procedure, MVA, route-preview, and ILS layers.
+- Trigger or use a test case for the alert color.
+
+A successful check reports validated content. If it fails, fix the named file/field; see [[Troubleshooting]].
+
+## Submit
+
+Follow [[Validate and Submit]]. Include the source evidence and what you checked in-game. Do not commit local test flags or generated manifests.
 
 ## Traffic colors
 
@@ -45,61 +116,6 @@ For example, `incoming_tfc_color` sets the target symbol and
 - `qdm_color`, `route_tab_color`, `mrva_color`
 - `alert_color`, `bg_color`, `controlled_sector_color`
 
-## Example
-
-```json
-{
-  "bg_color": "343a3e",
-  "controlled_sector_color": "ffffaa",
-
-  "assumed_tfc_color": "e3e3e3",
-  "incoming_tfc_color": "9cd595",
-  "selected_tfc_color": "e3e3e3",
-  "dragging_tfc_color": "e3e3e3",
-  "alien_tfc_color": "858076",
-  "alien_cs_color": "858076",
-  "released_tfc_color": "b48b5a",
-  "released_cs_color": "b48b5a",
-
-  "wake_light_color": "e3e3e3",
-  "wake_medium_color": "e3e3e3",
-  "wake_heavy_color": "ffffff",
-  "wake_super_color": "ffffff",
-
-  "geo_color": "2c2c2c",
-  "sid_color": "646c6f",
-  "star_color": "646c6f",
-  "tran_color": "646c6f",
-  "fix_color": "9f9fa0",
-  "vor_color": "9f9fa0",
-  "rwy_color": "52be73",
-  "ils_color": "52be73",
-
-  "qdm_color": "d7bea3",
-  "route_tab_color": "29f529",
-  "mrva_color": "9f9fa0",
-  "alert_color": "e11920"
-}
-
-```
-
-## Steps
-
-1. Copy a complete profile from a similar region.
-2. Set the background and map colors first.
-3. Set traffic states and callsign colors.
-4. Make alerts unmistakable.
-5. Adjust wake and procedure colors.
-6. Add a TMA override only for values that must differ locally.
-
-## Validate
-
-- Parse the file as JSON.
-- Confirm every color is six hexadecimal characters.
-- Inspect forecast, incoming, assumed, selected, alien, and released traffic.
-- Open map, procedure, MVA, route-preview, and ILS layers.
-- Trigger or use a test case for the alert color.
-
 ## Common mistakes
 
 - Including `#` in a profile value.
@@ -107,4 +123,4 @@ For example, `incoming_tfc_color` sets the target symbol and
 - Giving assumed traffic too little contrast against the background.
 - Copying a TMA override to region level and changing unrelated airports.
 
-Next: [[Styles]].
+Return to [[Home]] or [[Test Locally]].

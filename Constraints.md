@@ -1,7 +1,5 @@
 # Override procedure constraints
 
-![Level: Advanced](https://img.shields.io/badge/level-advanced-amber)
-
 Create `constraints.json` in an [[Airport]] folder only when the navigation
 source lacks a published STAR constraint or contains an incorrect one.
 
@@ -15,20 +13,17 @@ source lacks a published STAR constraint or contains an incorrect one.
 - Verify that the bundled navigation data is actually wrong or incomplete.
 - Know whether the chart says at, above, below, or between.
 
-## Schema
+## Where the files go
 
-| Key | Type | Purpose |
-|---|---|---|
-| `airport` | string | Airport ICAO code |
-| `airac_min` | number | First AIRAC cycle to which the override applies |
-| `stars` | object | STAR identifiers |
-| STAR child key | object | Fix identifiers on that STAR |
-| `altitude.type` | string | `at`, `at_or_above`, `at_or_below`, or `between` |
-| `altitude.ft` | number | Altitude for all types except `between` |
-| `altitude.min_ft` | number | Lower bound for `between` |
-| `altitude.max_ft` | number | Upper bound for `between` |
+Put `constraints.json` in the repository **airport folder**, after the terminal scope.
+Example: `R/RC/RCAA/TAIPEI_TMA/RCTP/constraints.json`.
+The local test copy instead uses `community\constraints\local\<ICAO>.json`; see [[Test Locally#airport-drop-ins]].
 
 ## Example
+
+One existing restriction from the source file is shown. Copy the full source when testing the airport; do not replace its other corrections with this excerpt.
+
+[Source example](https://github.com/lainoa-software/voiceatc-simulator-community/blob/main/R/RC/RCAA/TAIPEI_TMA/RCTP/constraints.json)
 
 ```json
 {
@@ -40,31 +35,6 @@ source lacks a published STAR constraint or contains an incorrect one.
         "altitude": {
           "type": "at",
           "ft": 20000
-        }
-      }
-    },
-    "GRAC1B": {
-      "GRACE": {
-        "altitude": {
-          "type": "at",
-          "ft": 14000
-        }
-      }
-    },
-    "DRAK1A": {
-      "DRAKE": {
-        "altitude": {
-          "type": "at_or_above",
-          "ft": 20000
-        }
-      }
-    },
-    "DRAK1B": {
-      "DRAKE": {
-        "altitude": {
-          "type": "between",
-          "max_ft": 14000,
-          "min_ft": 11000
         }
       }
     }
@@ -80,9 +50,15 @@ source lacks a published STAR constraint or contains an incorrect one.
 4. Add one `altitude` object.
 5. Use `ft` for a single boundary, or both `min_ft` and `max_ft` for `between`.
 
+## Test locally
+
+Follow [[Test Locally]] for installation and cleanup. Inspect the corrected STAR restriction in the route/vertical profile and follow an arrival through the changed fix. Compare it with the chart and active AIRAC.
+
 ## Validate
 
-```text
+From the community clone root:
+
+```powershell
 python tools/constraints_manifest.py --validate-sources
 ```
 
@@ -91,6 +67,25 @@ python tools/constraints_manifest.py --validate-sources
 - Spawn or route an arrival on every changed STAR.
 - Inspect the route and vertical profile for the expected restriction.
 
+A successful check reports validated content. If it fails, fix the named file/field; see [[Troubleshooting]].
+
+## Submit
+
+Follow [[Validate and Submit]]. Include the source evidence and what you checked in-game. Do not commit local test flags or generated manifests.
+
+## Schema
+
+| Key | Type | Purpose |
+|---|---|---|
+| `airport` | string | Airport ICAO code |
+| `airac_min` | number | First AIRAC cycle to which the override applies |
+| `stars` | object | STAR identifiers |
+| STAR child key | object | Fix identifiers on that STAR |
+| `altitude.type` | string | `at`, `at_or_above`, `at_or_below`, or `between` |
+| `altitude.ft` | number | Altitude for all types except `between` |
+| `altitude.min_ft` | number | Lower bound for `between` |
+| `altitude.max_ft` | number | Upper bound for `between` |
+
 ## Common mistakes
 
 - Using `ft` together with `type: "between"`.
@@ -98,4 +93,4 @@ python tools/constraints_manifest.py --validate-sources
 - Applying an old chart to a newer AIRAC.
 - Correcting a full procedure name when the game uses an abbreviated identifier.
 
-Next: [[Procedure Options]], or finish with [[Validate and Submit]].
+Return to [[Home]] or [[Test Locally]].

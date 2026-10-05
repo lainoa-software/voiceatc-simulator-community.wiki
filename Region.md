@@ -1,9 +1,11 @@
 # Create a region folder
 
-![Level: Beginner](https://img.shields.io/badge/level-new-green)
-
 A region is the first level of the community-content hierarchy. Name it after
 the first letter of the FIR ICAO code.
+
+This page describes **repository folders**. Start at [[Home]] to choose a task,
+use [[Content Hierarchy]] for placement, and [[Test Locally]] for game installation.
+Creating folders does not create airport or procedure records in the game navdata.
 
 ## Prerequisites
 
@@ -14,14 +16,14 @@ the first letter of the FIR ICAO code.
 
 1. Take the first letter of the FIR code.
 2. Create a folder with that one uppercase letter.
-3. Create a nationality folder inside it — see below.
+3. Reuse the nationality layer where the registered hierarchy has one — see below.
 4. Create the [[FIR]] folder inside that.
 5. Add regional [[Colours]] or [[Styles]] only when they should apply to every
    child area.
 
 ## The nationality folder
 
-Between the region letter and the FIR sits a two-letter nationality folder, taken
+An optional two-letter nationality folder may sit between region and FIR, taken
 from the first two letters of the FIR code. It exists so several FIRs in one
 country can share colours and styles.
 
@@ -43,17 +45,25 @@ one for the same country.
 
 ## Validate
 
+From the community clone root:
+
+```powershell
+python tools/content_hierarchy.py --validate-only
+```
+
 - The region name is one uppercase letter.
-- Outside the United States, a two-letter nationality folder sits below it.
+- Where a nationality layer is used, its two-letter prefix matches the FIR.
 - The FIR folder uses the complete FIR abbreviation.
 - Regional display files do not unintentionally override unrelated areas.
+
+Fix the named path or assignment on failure. Then follow the validator and in-game checks in the guide for the file you edited.
 
 ## Common mistakes
 
 - Naming the region after a country.
-- Omitting the nationality folder outside the United States.
+- Changing an established nationality layer without checking the registry.
 - Adding a nationality folder to a US path.
 - Using the first letter of the airport code instead of the FIR code.
 - Putting airport files directly in the region folder.
 
-Next: [[FIR]].
+Continue with [[Home]] to choose content, or [[Validate and Submit]] when ready.
