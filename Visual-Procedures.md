@@ -92,3 +92,7 @@ object or branch, describe what is withheld rather than filling the gap from mem
 
 The repository owns the complete [schemas, source rules and review checklist](https://github.com/lainoa-software/voiceatc-simulator-community/blob/main/documentation/visual-procedures.md).
 The wiki owns this contributor workflow. Return to [[Home]] or [[Troubleshooting]].
+
+## AIRAC variants
+
+See [[AIRAC Variants]] for complete Bundled/Latest replacements and matching-tier references.

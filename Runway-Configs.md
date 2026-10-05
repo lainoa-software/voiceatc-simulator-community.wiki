@@ -121,3 +121,7 @@ configurations.
 - Listing two runways in one configuration to mean "either one".
 
 Return to [[Home]] or [[Test Locally]].
+
+## AIRAC variants
+
+See [[AIRAC Variants]] for complete Bundled/Latest replacements and matching-tier references.

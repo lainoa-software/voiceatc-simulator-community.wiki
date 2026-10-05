@@ -107,3 +107,7 @@ the game online. Confirm the published result without the local copy masking it.
 - Leaving a local copy installed and mistaking it for the published update.
 
 Return to [[Home]] or [[Troubleshooting]].
+
+## AIRAC variants
+
+See [[AIRAC Variants]] for complete Bundled/Latest replacements and matching-tier references.
