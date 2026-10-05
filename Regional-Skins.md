@@ -31,15 +31,7 @@ ACC group or terminal folder (see the [content hierarchy](https://github.com/lai
 
 A skin that keeps Generic and only makes the bars bevelled cells in upper case:
 
-```json
-{
-  "extends": "generic",
-  "tokens": { "case": "upper", "bevel": { "width": 2 } },
-  "primitives": {
-    "bar_cell": { "states": { "normal": { "box": { "kind": "bevel", "fill": "bar" } } } }
-  }
-}
-```
+[Open the validated minimal example example](https://github.com/lainoa-software/voiceatc-simulator-community/blob/main/documentation/session-skins-panels-json.md#minimal-example).
 
 ## Name, author and description
 

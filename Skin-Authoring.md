@@ -17,15 +17,7 @@ New to this? Start with [[Skins]] for the complete edit → preview → submit w
 
 1. Make a folder for your skin and a `panels.json` in it:
 
-   ```json
-   {
-     "$schema": "../../tools/interface_contract/interface.schema.json",
-     "name": "Harbour Blue",
-     "author": "Your name",
-     "extends": "generic",
-     "tokens": { "colors": { "bar": "10233F", "panel": "0E1C33", "accent": "2F6DB5" } }
-   }
-   ```
+   [Open the validated quick start example](https://github.com/lainoa-software/voiceatc-simulator-community/blob/main/documentation/skins-modding.md#quick-start).
 
    `$schema` is optional; with it, VS Code and other JSON editors autocomplete every key and underline mistakes
    as you type. Point it at the schema from where your file sits.
@@ -123,7 +115,7 @@ inherited value, and it shows Generic when a rule breaks or a capability is miss
 those mistakes never reach players.
 
 The schema and generated reference are maintained in the repository. Contributors validate
-their skin, not the schema copy. [Maintainer instructions](https://github.com/lainoa-software/voiceatc-simulator-community/blob/main/documentation/skins-modding.md#schema-maintenance).
+their skin, not the schema copy. [Maintainer instructions](https://github.com/lainoa-software/voiceatc-simulator-community/blob/main/documentation/skins-modding.md).
 
 ## Live reload
 
@@ -134,78 +126,26 @@ The canonical installation, reload and cleanup instructions are in
 
 ### A three-colour recolour
 
-```json
-{
-  "name": "Harbour Blue",
-  "extends": "generic",
-  "tokens": { "colors": { "bar": "10233F", "panel": "0E1C33", "accent": "2F6DB5" } }
-}
-```
+[Open the validated a three-colour recolour example](https://github.com/lainoa-software/voiceatc-simulator-community/blob/main/documentation/skins-modding.md#a-three-colour-recolour).
 
 ### A minimal dark skin
 
 Darker roles, capitals, a shorter title bar and denser lists with a text mark on the current value:
 
-```json
-{
-  "name": "Night Shift",
-  "author": "Jane Modder",
-  "extends": "generic",
-  "tokens": {
-    "colors": {
-      "bar": "05070B", "edge": "1A1F2A", "panel": "080B11", "title": "10141C",
-      "accent": "1E2A3D", "well": "05070B", "button": "10141C", "field": "05070B",
-      "text": "A7B0C0", "dim": "5D6678", "value": "E4E8F0", "scope": "020305"
-    },
-    "case": "upper"
-  },
-  "primitives": {
-    "window": { "title": { "height": 22 } },
-    "list": { "row_height": 20, "current": { "mark": "<", "left_bar": 0 } }
-  }
-}
-```
+[Open the validated a minimal dark skin example](https://github.com/lainoa-software/voiceatc-simulator-community/blob/main/documentation/skins-modding.md#a-minimal-dark-skin).
 
 ### The radio as a status line
 
 The radio state (RX, TX, BLOCKED, PARSING) as plain text instead of coloured pills:
 
-```json
-{
-  "name": "Quiet Radio",
-  "extends": "generic",
-  "components": { "radio": { "mode": "status_line" } }
-}
-```
+[Open the validated the radio as a status line example](https://github.com/lainoa-software/voiceatc-simulator-community/blob/main/documentation/skins-modding.md#the-radio-as-a-status-line).
 
 ### A STARS-like DCB bar
 
 Square buttons across the top, the bottom bar merged into them, the menus docked under them and the status
 lines (clock, airport, QNH; runways; radio) on the scope. Every top and bottom feature appears once:
 
-```json
-{
-  "name": "Square Buttons",
-  "extends": "generic",
-  "components": {
-    "top": {
-      "mode": "dcb_grid",
-      "slots": {
-        "columns": [
-          {"ids": ["maps"]}, {"ids": ["procs"]}, {"ids": ["airspaces"]},
-          {"ids": ["tag", "range"]}, {"ids": ["vector", "tl"]}, {"ids": ["com", "tfc"]},
-          {"ids": ["vprof"]}, {"ids": ["warp", "pause"]}, {"ids": ["clr_qdm", "clr_routes"]},
-          {"ids": ["settings"], "width": 1.5}
-        ],
-        "status": [["clock", "airport", "qnh"], ["rwy"], ["radio"]]
-      },
-      "templates": { "range": "RANGE\n{value}", "airspaces": "AIR\nSPACE" }
-    },
-    "bottom": { "mode": "merged_into_top" },
-    "menus": { "mode": "dock_strip" }
-  }
-}
-```
+[Open the validated a stars-like dcb bar example](https://github.com/lainoa-software/voiceatc-simulator-community/blob/main/documentation/skins-modding.md#a-stars-like-dcb-bar).
 
 The full US look adds the STARS colours, the `dcb_button` and `status_line` looks and the paper strip: read
 [`K/panels.json`](https://github.com/lainoa-software/voiceatc-simulator-community/blob/main/K/panels.json). The Spain SACTA look (thin window bars, bevelled cells, paper strips) is

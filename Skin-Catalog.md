@@ -32,23 +32,7 @@ every key is in the [skin key reference](https://github.com/lainoa-software/voic
 4. Optionally add `SKINS/<id>/README.md` with notes (what it is based on, credits). It is for reviewers and
    is not shipped to players.
 
-```json
-{
-  "name": "Harbour Blue",
-  "author": "Jane Modder",
-  "description": "Cool blue bevelled cells with upper-case chrome.",
-  "extends": "generic",
-  "tokens": {
-    "colors": { "bar": "1F3555", "edge": "35527D" },
-    "fonts": { "text": "barlow_semi_condensed" },
-    "case": "upper",
-    "bevel": { "width": 2 }
-  },
-  "primitives": {
-    "bar_cell": { "states": { "normal": { "box": { "kind": "bevel", "fill": "bar" } } } }
-  }
-}
-```
+[Open the validated make one example](https://github.com/lainoa-software/voiceatc-simulator-community/blob/main/documentation/skins-catalog.md#make-one).
 
 ## What you can and cannot change
 
