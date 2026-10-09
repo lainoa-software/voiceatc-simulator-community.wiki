@@ -108,6 +108,7 @@ A procedure entry holds any of these keys:
 | `spawn_enabled` | boolean | May spawned traffic be assigned this procedure |
 | `init_climb` | integer | Initial climb altitude in feet (SIDs, `defaults`, or as a blanket directly on a `runways`/`configs` entry) |
 | `climb_variants` | array | Named climb choices for one SID — see [Climb variants](#climb-variants) |
+| `join_from` | array | STARs only: fixes whose arrivals join this STAR although it does not start there — see [Joining a STAR from another fix](#joining-a-star-from-another-fix) |
 
 An entry may carry `init_climb` alone. Omitting `spawn_enabled` inherits
 `defaults.spawn_enabled`, and omitting that leaves the procedure enabled — a file
@@ -195,6 +196,33 @@ Partial example: merge this `transitions` member into a complete airport documen
   }
 }
 ```
+
+## Joining a STAR from another fix
+
+Some airports publish a filing rule that sends traffic from the end of an airway
+to a STAR that starts somewhere else. Singapore is one: arrivals on A464 file
+ARAMA, then fly direct to TEBUN to join the TEBUN STAR (AIP Singapore AD 2 WSSS
+19.2.1). A `join_from` list on the STAR models that rule:
+
+```json
+{
+  "stars": {
+    "TEBU1A": { "join_from": ["ARAMA"] },
+    "TEBU1B": { "join_from": ["ARAMA"] }
+  }
+}
+```
+
+A spawned arrival whose route ends at a listed fix flies direct to the STAR's
+first fix and follows that STAR. The joined STAR wins over STARs that start at
+the listed fix, so the ARAMA STARs need no `spawn_enabled: false`. The player can
+still clear them by voice. If every joined STAR is disabled or fits no active
+runway, arrivals fall back to the STARs that start at the listed fix.
+
+`join_from` is allowed only on STAR entries, at the top level and under `runways`
+or `configs`. The most specific entry that names `join_from` decides, and an
+empty list (`"join_from": []`) switches it off for that runway or configuration.
+It applies when the airport is the one you control.
 
 ## Climb variants
 
