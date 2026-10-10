@@ -10,29 +10,22 @@ their source evidence and checked the result in the game. Setup is in [[Getting 
 
 ## Run the validators
 
-Open PowerShell in the **community clone root**. Run the hierarchy check, then the rows
-for the files you changed. These commands validate without writing generated manifests.
+Open PowerShell in the **community clone root** and run one command:
 
-| You edited | Run |
-|---|---|
-| Any hierarchy-based content | `python tools/content_hierarchy.py --validate-only` |
-| `runway_configs.json` | `python tools/runway_configs_manifest.py --validate-only` |
-| `procedure_options.json` | `python tools/procedure_options_manifest.py --validate-sources` |
-| `constraints.json` | `python tools/constraints_manifest.py --validate-sources` |
-| `visual_procedures.json` | `python tools/visual_procedures_manifest.py --validate-sources` |
-| `visual_go_arounds.json` | `python tools/visual_go_arounds_manifest.py --validate-sources` |
-| `visual_sight_references.json` | `python tools/visual_sight_references_manifest.py --validate-sources` |
-| `mva.json` | `python tools/mva_manifest.py --validate-only` |
-| `misc_drawings.json` | `python tools/misc_drawings_manifest.py --validate-only` |
-| Any of the three `sector_*.json` files | `python tools/sector_data_manifest.py --validate-only` |
-| `colors.json`, `style.json`, regional `panels.json` | `python tools/color_profiles_manifest.py --validate-only` |
-| Catalog skin | `python tools/skins_manifest.py --validate-only` |
-| Any `panels.json` | `python tools/validate_skin.py "path/to/panels.json"` — replace the path |
+```powershell
+python tools/validate_all.py
+```
 
-Most commands scan all files of their type, not just your edited file. A success message
-reports what was validated; its count changes as content grows. An error names a file or
-field to fix. If it names untouched content, include the failure in your PR rather than
-changing unrelated files or skipping the check. [[Troubleshooting]] covers common failures.
+It runs every check of the required `validate` job on your pull request: the repository
+tests, every content validator, and the release compatibility check. It reads its
+commands from that job, so a local pass means the same checks pass in the PR. It takes
+about 15 seconds and writes no generated manifests.
+
+A passing run ends with a line such as `20/20 checks passed`. The number grows as checks
+are added. A failing run prints `FAILED:` with the check's command, then the file or
+field to fix. Each check scans all files of its type, not only your edited file. If a
+failure names content you did not touch, include it in your PR rather than changing
+unrelated files or skipping the check. [[Troubleshooting]] covers common failures.
 
 ## Test in the game
 
@@ -58,7 +51,6 @@ do not bypass the check with a fictional FIR or placeholder.
 ## What you do not need to do
 
 - Do not commit generated files under `.voiceatc/`. CI maintains file hashes and indexes.
-  For the indexed JSON types above, contributors use `--validate-sources`.
 - Do not run Prettier or reformat unrelated data. CI normalises JSON after merge.
 - Do not run one-off import/generation tools such as `generate_us_runway_configs.py`.
 - Do not submit game-local override flags or the temporary display name from the tutorial.
@@ -81,13 +73,10 @@ Review has no promised turnaround. Approval does not override a failing required
 
 ## What the checks mean
 
-The required **Validate Community Repository** job (`validate`) runs the repository tests,
-content validators and release compatibility checks. Focused checks give more specific
-feedback for runways, procedures, visuals, constraints, MVA, sectors, drawings, profiles,
-skins and player routes. A skipped focused check is not evidence that a changed file passed.
-
-You normally only need the relevant commands above locally. The complete automated suite
-also runs in the PR; do not regenerate manifests to work around a source error.
+Every pull request runs one required job, **Validate Community Repository** (`validate`).
+It runs the same checks as `python tools/validate_all.py`. When it fails, open the job log:
+each failed step is named after the check, such as **Validate MVA files**, and prints the
+same error you see locally. Do not regenerate manifests to work around a source error.
 
 ## After merge
 
