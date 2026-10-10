@@ -19,7 +19,6 @@ to register an airport on GitHub just to test its runway configurations.
 | Add minimum vectoring altitudes | [[MVA]] |
 | Draw radar lines, polygons or labels | [[Misc Drawings]] |
 | Change radar colours or aircraft symbols | [[Colours]] and [[Styles]] |
-| Change interface panels, fonts or layout | [[Skins]] |
 | Share a filed route between airports | [[Routes]] |
 | Add an airport that has no community files yet | [[Airport]] |
 

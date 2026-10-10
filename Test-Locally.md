@@ -4,7 +4,7 @@ The repository is where you author a contribution. The game reads a separate tes
 For supported local files, you can check the result before registering an airport or opening a PR.
 
 Jump to [airport drop-ins](#airport-drop-ins), [visuals](#visual-procedures-and-their-companion-files),
-[sectors](#repository-layout-datasets-and-sectors), [colours and skins](#colours-styles-and-skin-previews),
+[sectors](#repository-layout-datasets-and-sectors), [colours and styles](#colours-and-styles),
 [routes](#routes), or [cleanup](#restore-ordinary-downloads).
 
 ## Open the game data folder
@@ -94,7 +94,7 @@ community\runway_configs\L\LE\LECB\LECB_E\PALMA_TMA\LEPA\runway_configs.json
 Use one method for an airport while testing. A drop-in takes priority over a hierarchy
 copy; multiple copies can hide the file you are editing. Prefer drop-ins for a first test.
 
-## Colours, styles and skin previews
+## Colours and styles
 
 Keep these files in a profile scope under `community\color_profiles\<scope>\`:
 
@@ -102,21 +102,13 @@ Keep these files in a profile scope under `community\color_profiles\<scope>\`:
 |---|---|---|
 | `colors.json` | Required base profile | Radar colours change at that scope. |
 | `style.json` | Optional, beside `colors.json` | Target symbols, trails and label connections change. |
-| `panels.json` | Optional, beside `colors.json` | Interface appearance changes; select the skin in Settings → Skin if necessary. |
 | `local_override.json` | Set `{"local_override": true}` in this scope | Protects the scope and enables local profile discovery. |
 
 For example, a copy of the Spanish regional profile goes under
 `community\color_profiles\L\LE\`. A more specific profile or a saved personal choice can
-take precedence; select the intended skin and test the intended airport.
+take precedence; test the intended airport.
 
-Restart to discover the profile and for colour/style edits. On builds supporting skin live
-reload, saving `panels.json` in the selected override scope updates the interface during
-the session. Invalid saves retain the last good skin and show validation feedback.
-
-Preview a new **catalog skin** by placing its `panels.json` in this same local profile
-scope, beside a working `colors.json`. Its submission destination remains
-`SKINS/<id>/panels.json`. Copying an unpublished skin into `community\skins` alone does
-not register it in the downloaded catalog. See [[Skins]].
+Restart to discover the profile and after each colour or style edit.
 
 ## What the global override does
 
@@ -129,9 +121,8 @@ The switch is `community\local_override.json`:
 It pauses startup/retry downloads for participating datasets, including runway configurations,
 MVA, drawings, sectors, colour profiles, procedure options and constraints, and enables
 their supported local discovery. New Session shows **Community updates paused**.
-It is not a universal switch: routes remain managed, visual overrides use their own paths,
-and the skins catalog has its own sync. A scope-local colour-profile override is preferable
-when only that profile needs protection.
+It is not a universal switch: routes remain managed and visual overrides use their own paths.
+A scope-local colour-profile override is preferable when only that profile needs protection.
 
 ## Routes
 

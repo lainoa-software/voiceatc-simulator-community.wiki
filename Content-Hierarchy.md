@@ -31,8 +31,6 @@ sources and the repository registry; do not infer ownership merely from a nearby
 | `mva.json`, `misc_drawings.json` | Terminal folder |
 | `sector_definitions.json`, `sector_configs.json`, `sector_influence.json` | Terminal folder, together |
 | `colors.json`, `style.json` | Region, nationality, FIR/ARTCC, ACC or terminal scope |
-| Regional `panels.json` | Beside its `colors.json` |
-| Catalog skin | `SKINS/<id>/panels.json` |
 | Player route | Website-managed `ROUTES/player/`; see [[Routes]] |
 
 ## Register a new terminal area or airport

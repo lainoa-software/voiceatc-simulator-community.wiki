@@ -19,7 +19,6 @@
 - [[Misc Drawings]]
 - [[Colours]]
 - [[Styles]]
-- [[Skins]]
 - [[Routes]]
 
 ## Test and submit
@@ -33,9 +32,6 @@
 - [[Content Hierarchy]]
 - [[Region]] · [[FIR]] · [[ACC]] · [[TMA]]
 - [[Glossary]]
-- [[Skin Authoring]]
-- [[Regional Skins]] · [[Skin Catalog]]
-- [Skin key reference](https://github.com/lainoa-software/voiceatc-simulator-community/blob/main/documentation/skins-reference.md)
 
 ## Maintainers
 

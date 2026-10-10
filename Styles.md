@@ -14,7 +14,7 @@ regional style.
 
 Put `style.json` at the appropriate repository profile scope (region through terminal).
 Example: `L/LE/style.json`.
-Test under `community\color_profiles\<scope>\`, with `colors.json` and a scope-local override flag. See [[Test Locally#colours-styles-and-skin-previews]].
+Test under `community\color_profiles\<scope>\`, with `colors.json` and a scope-local override flag. See [[Test Locally#colours-and-styles]].
 
 ## Example
 
@@ -71,7 +71,7 @@ This complete style demonstrates the symbol definitions below. Test it beside a 
 
 ## Test locally
 
-Follow [[Test Locally]] for installation and cleanup. Inspect every traffic state at several zoom levels, drag labels around symbols and check trail-dot size. This changes radar symbols; interface panels belong to Skins.
+Follow [[Test Locally]] for installation and cleanup. Inspect every traffic state at several zoom levels, drag labels around symbols and check trail-dot size. This changes radar symbols only.
 
 ## Validate
 

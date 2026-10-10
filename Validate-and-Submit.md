@@ -62,7 +62,7 @@ do not bypass the check with a fictional FIR or placeholder.
 2. Write a short commit summary describing the actual correction, then commit on your branch.
 3. Publish/push that branch to your fork and choose **Create Pull Request**.
    The destination is `lainoa-software/voiceatc-simulator-community`, branch `main`.
-4. Use a title such as `[ESSA] Fix runway flow names` or `[Skin] Add Harbour Blue`.
+4. Use a title such as `[ESSA] Fix runway flow names` or `[KZAU] Add KMKE`.
 5. Explain what changed, cite the authoritative source and effective date, and list the
    commands and game checks performed. Include the game build/channel and AIRAC when relevant.
    For display changes, add a screenshot of your own in-game result.

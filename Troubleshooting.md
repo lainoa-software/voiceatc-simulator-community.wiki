@@ -14,8 +14,7 @@ game destinations; [[Content Hierarchy]] describes different, repository destina
 | Sector split is missing | Install the three sector files together. Check influence airport codes and referenced sector/runway-configuration IDs. |
 | Drawing is missing in one flow | Check dataset and object configuration filters; use IDs, not display names. An empty object `configs` array hides it everywhere. |
 | Visual approach is missing | Check the `overrides` paths, matching sight-reference companion, procedure/variant IDs and build support. A valid approach file alone may not make a variant available. |
-| Colours or skin did not change | Check the scope, its `colors.json` and local flag, any more-specific profile, and saved Settings → Skin choice. Catalog submission files need the documented preview installation. |
-| Skin save is rejected | Run the skin validator. Unsupported keys/modes and missing capabilities can keep the last good skin or use Generic. |
+| Colours did not change | Check the scope, its `colors.json` and local flag, and any more-specific profile. |
 | Merged files never arrive | A merge still needs publication. Remove your test copies, restore override flags, restart online, and check sync messages. |
 | Route drop-in has no effect | Routes are managed and ignore the global override. Use [[Routes]]. |
 | Validator cannot open a file/tool | Run from the clone root; quote paths containing spaces. Replace labelled placeholders with real values. |

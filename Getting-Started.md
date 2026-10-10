@@ -5,7 +5,7 @@ be a programmer. Choose one small change and keep a working original to compare 
 
 ## Choose how to contribute
 
-- **Files:** use this guide for airport data, sectors, drawings, colours and skins.
+- **Files:** use this guide for airport data, sectors, drawings, colours and styles.
 - **Routes:** use the [website route editor](https://voiceatcsimulator.com/contribute/routes/)
   and [[Routes]]. It does not require a local Git clone.
 

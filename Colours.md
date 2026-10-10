@@ -15,7 +15,7 @@ Use six-digit RGB or eight-digit RGBA hexadecimal strings without `#`.
 
 Put `colors.json` at the appropriate repository profile scope (region through terminal).
 Example: `L/LE/colors.json`.
-Test under `community\color_profiles\<scope>\`, with `colors.json` and a scope-local override flag. See [[Test Locally#colours-styles-and-skin-previews]].
+Test under `community\color_profiles\<scope>\`, with `colors.json` and a scope-local override flag. See [[Test Locally#colours-and-styles]].
 
 ## Example
 
