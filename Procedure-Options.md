@@ -16,6 +16,24 @@ but it does not prove that a procedure is generally valid.
 Procedure keys use abbreviated identifiers. For example, published `NILUG2M`
 and `PETEV2G` may appear as `NILU2M` and `PETE2G`.
 
+## Keys without the cycle digit
+
+The digit in a SID or STAR name changes with most AIRAC cycles: Frankfurt's MARUN 5E
+in the bundled database is MARUN 6E in the latest. A `sids` or `stars` key can leave
+it out. Write the fix as published, a dot, then the route letter: `MARUN.E`. The game
+uses the one procedure in the loaded database that ends (SID) or starts (STAR) at that
+fix with that letter, whether it is stored as `MARUN6E` or `MARU6E`. Under `runways`,
+it must also serve that runway. If no procedure or more than one matches, the game
+writes the key to the log and spawns nothing from it. Exact names still work and win
+over a key for the same procedure.
+
+Game versions without this feature read `MARUN.E` as a name that matches nothing. For
+now, put a document with these keys in both `bundled` and `latest` under
+`airac_overrides` ([[AIRAC Variants]]), and keep exact names in the shared default.
+The validator refuses these keys in the shared default.
+[EDDF](https://github.com/lainoa-software/voiceatc-simulator-community/blob/main/E/ED/EDGG/EDDF_TMA/EDDF/procedure_options.json)
+is the example.
+
 ## Where the files go
 
 Put `procedure_options.json` in the repository **airport folder**, after the terminal scope.
