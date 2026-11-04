@@ -62,3 +62,14 @@ never overwritten by compatibility output.
 Release the simulator readers before enabling website submissions with variants.
 Deploy the website after reader support reaches the selected release channels.
 Use capability names, never fixed game versions, for compatibility.
+
+## Keys without the cycle digit
+
+A `procedure_options.json` key can leave out the digit that changes between cycles:
+`MARUN.E` is MARUN 5E on the bundled database and MARUN 6E on the latest. For now these
+keys go in both `bundled` and `latest`, with exact names in the shared default. See
+[[Procedure Options#keys-without-the-cycle-digit]].
+
+## Reference
+
+The repository holds the [file contract](https://github.com/lainoa-software/voiceatc-simulator-community/blob/main/documentation/airac-overrides.md).

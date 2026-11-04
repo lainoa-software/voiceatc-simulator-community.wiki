@@ -18,6 +18,7 @@ to register an airport on GitHub just to test its runway configurations.
 | Define controller airspace and traffic ownership | [[Sector Definitions]] → [[Sector Configurations]] → [[Sector Influence]] |
 | Add minimum vectoring altitudes | [[MVA]] |
 | Draw radar lines, polygons or labels | [[Misc Drawings]] |
+| Choose which fixes and navaids the radar map shows, and which layers start on | [[Map Display]] |
 | Change radar colours or aircraft symbols | [[Colours]] and [[Styles]] |
 | Share a filed route between airports | [[Routes]] |
 | Add an airport that has no community files yet | [[Airport]] |

@@ -42,6 +42,7 @@ Follow [[Validate and Submit#register-a-new-terminal-area-or-airport]] for the s
 - Control which procedures can spawn: [[Procedure Options]].
 - Correct procedure restrictions: [[Constraints]].
 - Add a sourced named visual approach and companions: [[Visual Procedures]].
+- Choose what the radar map shows: [[Map Display]].
 
 ## Validate
 

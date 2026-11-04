@@ -17,6 +17,7 @@
 - [[Sector Influence]]
 - [[MVA]]
 - [[Misc Drawings]]
+- [[Map Display]]
 - [[Colours]]
 - [[Styles]]
 - [[Routes]]

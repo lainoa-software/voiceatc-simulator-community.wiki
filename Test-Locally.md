@@ -32,6 +32,7 @@ These drop-ins are read with either value of the global local-override flag.
 | `runway_configs.json` | `community\runway_configs\local\<ICAO>.json` | Airport/runways must exist in navdata. Named flows appear in the runway configuration selector. |
 | `procedure_options.json` | `community\procedure_options\local\<ICAO>.json` | Referenced procedures must exist; install changed runway configs too. The airport shows Community procedures; check the selected procedures and initial climb. |
 | `constraints.json` | `community\constraints\local\<ICAO>.json` | The named STAR and fix must exist. Inspect the corrected restriction in its route/vertical profile. |
+| `map_display.json` | `community\map_display\local\<ICAO>.json` | Closed-beta builds only. The MAPS menu's FIX row shows CUR / ALL; check the listed points on CUR and the layers that start on or off. |
 | `mva.json` | `community\mva\local\<ICAO>.json` | File metadata must cover that airport. Enable the MVA layer and inspect areas and altitude labels. |
 | `misc_drawings.json` | `community\misc_drawings\local\<ICAO>.json` | File metadata must cover that airport. Check drawings in each referenced runway flow. |
 
@@ -83,7 +84,7 @@ Enable the global override below to protect the sector files from startup sync, 
 Select the airport and runway flow; check the available sector splits, frequencies,
 displayed boundaries and airport ownership. The influence file must include the intended airport.
 
-Runway configurations, MVA, drawings, procedure options and constraints can also use
+Runway configurations, MVA, drawings, procedure options, constraints and map display can also use
 repository-layout copies with the global override active. Keep the original filename under
 `community\<dataset>\<repository-path>`, for example:
 
@@ -119,7 +120,7 @@ The switch is `community\local_override.json`:
 ```
 
 It pauses startup/retry downloads for participating datasets, including runway configurations,
-MVA, drawings, sectors, colour profiles, procedure options and constraints, and enables
+MVA, drawings, sectors, colour profiles, procedure options, constraints and map display, and enables
 their supported local discovery. New Session shows **Community updates paused**.
 It is not a universal switch: routes remain managed and visual overrides use their own paths.
 A scope-local colour-profile override is preferable when only that profile needs protection.

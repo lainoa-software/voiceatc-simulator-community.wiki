@@ -26,7 +26,7 @@ sources and the repository registry; do not infer ownership merely from a nearby
 
 | Files | Repository location |
 |---|---|
-| `runway_configs.json`, `procedure_options.json`, `constraints.json` | Airport folder |
+| `runway_configs.json`, `procedure_options.json`, `constraints.json`, `map_display.json` | Airport folder |
 | `visual_procedures.json`, `visual_go_arounds.json`, `visual_sight_references.json` | Airport folder; related files share procedure/variant IDs |
 | `mva.json`, `misc_drawings.json` | Terminal folder |
 | `sector_definitions.json`, `sector_configs.json`, `sector_influence.json` | Terminal folder, together |
