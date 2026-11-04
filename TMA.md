@@ -47,6 +47,7 @@ Follow [[Validate and Submit#register-a-new-terminal-area-or-airport]] for the s
 - [[Sector Definitions]]
 - [[Sector Configurations]]
 - [[Sector Influence]]
+- [[TMA File]]
 - TMA-specific [[Colours]] and [[Styles]]
 
 ## Validate

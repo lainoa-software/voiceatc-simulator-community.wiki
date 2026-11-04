@@ -84,6 +84,10 @@ Enable the global override below to protect the sector files from startup sync, 
 Select the airport and runway flow; check the available sector splits, frequencies,
 displayed boundaries and airport ownership. The influence file must include the intended airport.
 
+To try a [[TMA File]], copy the whole terminal folder, with its `tma.json`, to
+`%APPDATA%\VoiceATCSimulator\customization\<NAME>_TMA\`, then restart. New Session lists the file's positions,
+or shows **TMA ERROR** and the first problem.
+
 Runway configurations, MVA, drawings, procedure options, constraints and map display can also use
 repository-layout copies with the global override active. Keep the original filename under
 `community\<dataset>\<repository-path>`, for example:

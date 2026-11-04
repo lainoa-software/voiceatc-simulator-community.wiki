@@ -30,6 +30,7 @@ sources and the repository registry; do not infer ownership merely from a nearby
 | `visual_procedures.json`, `visual_go_arounds.json`, `visual_sight_references.json` | Airport folder; related files share procedure/variant IDs |
 | `mva.json`, `misc_drawings.json` | Terminal folder |
 | `sector_definitions.json`, `sector_configs.json`, `sector_influence.json` | Terminal folder, together |
+| `tma.json` | Terminal folder, beside the sector files; see [[TMA File]] |
 | `colors.json`, `style.json` | Region, nationality, FIR/ARTCC, ACC or terminal scope |
 | Player route | Website-managed `ROUTES/player/`; see [[Routes]] |
 
