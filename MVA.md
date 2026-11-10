@@ -15,8 +15,11 @@ Use an authoritative AIP or controller chart.
 
 ## Where the files go
 
-Put `mva.json` in the repository **terminal folder**, not an airport folder.
+Put `mva.json` in the repository **terminal folder**.
 Example: `L/LE/LECB/LECB_E/PALMA_TMA/mva.json`.
+When the source publishes one chart per airport, as France does, put each airport's `mva.json` in that airport's
+folder instead, naming only that airport. Example: `L/LF/LFFF/PARIS_TMA/LFPG/mva.json`. An airport has one MVA file,
+so it cannot also appear in the terminal folder's `mva.json`.
 For a first test, copy it to `community\mva\local\<ICAO>.json`; see [[Test Locally#airport-drop-ins]].
 
 ## Example
@@ -105,6 +108,11 @@ tower, named `<FACILITY>_MVA_FUS*.xml`.
 
 Elsewhere, use the published AIP MVA chart or the controller chart for the
 facility.
+
+For **France**, the AIP publishes one vector chart per airport (`AD 2 <ICAO> MVA 01`).
+`tools/aip_mva_chart.py` turns such a chart into `mva.json`; the
+[France MVA sources](https://github.com/lainoa-software/voiceatc-simulator-community/blob/main/documentation/FRANCE_MVA_SOURCES.md)
+note lists the charts used, how to rebuild them and the choices made.
 
 When converting a facility file:
 
