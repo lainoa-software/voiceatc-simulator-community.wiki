@@ -52,7 +52,6 @@ do not bypass the check with a fictional FIR or placeholder.
 
 - Do not commit generated files under `.voiceatc/`. CI maintains file hashes and indexes.
 - Do not run Prettier or reformat unrelated data. CI normalises JSON after merge.
-- Do not run one-off import/generation tools such as `generate_us_runway_configs.py`.
 - Do not submit game-local override flags or the temporary display name from the tutorial.
 
 ## Submit

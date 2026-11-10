@@ -17,7 +17,7 @@ Use an authoritative AIP or controller chart.
 
 Put `mva.json` in the repository **terminal folder**.
 Example: `L/LE/LECB/LECB_E/PALMA_TMA/mva.json`.
-When the source publishes one chart per airport, as France does, put each airport's `mva.json` in that airport's
+When the source publishes one chart per airport, put each airport's `mva.json` in that airport's
 folder instead, naming only that airport. Example: `L/LF/LFFF/PARIS_TMA/LFPG/mva.json`. An airport has one MVA file,
 so it cannot also appear in the terminal folder's `mva.json`.
 For a first test, copy it to `community\mva\local\<ICAO>.json`; see [[Test Locally#airport-drop-ins]].
@@ -112,12 +112,6 @@ tower, named `<FACILITY>_MVA_FUS*.xml`.
 Elsewhere, use the published AIP MVA chart or the controller chart for the
 facility.
 
-For **France**, the AIP publishes one vector chart per airport (`AD 2 <ICAO> MVA 01`).
-`tools/aip_mva_chart.py` turns such a chart into `mva.json`.
-
-The [MVA sources](https://github.com/lainoa-software/voiceatc-simulator-community/blob/main/documentation/MVA_SOURCES.md)
-note lists the chart behind every generated file, how to rebuild it and the choices made.
-
 When converting a chart:
 
 - Keep the facility's whole chart, so the scope shows what the real one shows.
@@ -126,7 +120,8 @@ When converting a chart:
   **only** when a higher-altitude sector covers that hole. The game reads the
   highest altitude of every area covering a point, so the hole still resolves to
   the right figure. If a lower sector, or nothing, sits in the hole, cut the area
-  into pieces without holes. Both tools do this for you.
+  into pieces without holes. `tools/faa_mva_aixm.py` does this for you, and
+  `tools/mva_geometry.py` holds the cut for any other converter.
 - Never draw a lower area wholly inside a higher one, such as a control zone
   inside its TMA: the game reads the higher figure over it. Cut the lower area
   out of the higher one. The validator refuses such a file, and
