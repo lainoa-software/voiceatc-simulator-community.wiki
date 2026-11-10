@@ -127,6 +127,10 @@ When converting a chart:
   highest altitude of every area covering a point, so the hole still resolves to
   the right figure. If a lower sector, or nothing, sits in the hole, cut the area
   into pieces without holes. Both tools do this for you.
+- Never draw a lower area wholly inside a higher one, such as a control zone
+  inside its TMA: the game reads the higher figure over it. Cut the lower area
+  out of the higher one. The validator refuses such a file, and
+  `python tools/mva_unhide.py <mva.json> --write` makes the cut for you.
 
 Worked example in this repository: `KJFK`, `KLGA` and `KEWR`, all from N90 FUS3.
 
