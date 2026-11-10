@@ -106,25 +106,29 @@ tower, named `<FACILITY>_MVA_FUS*.xml`.
 > Take the **FUS3** variant of a facility's chart. A facility publishes several
 > and they are not interchangeable.
 
+`tools/faa_mva_aixm.py` converts a facility's AIXM file into `mva.json`, and its
+`--check` confirms the game reads the same altitude as the chart everywhere.
+
 Elsewhere, use the published AIP MVA chart or the controller chart for the
 facility.
 
 For **France**, the AIP publishes one vector chart per airport (`AD 2 <ICAO> MVA 01`).
-`tools/aip_mva_chart.py` turns such a chart into `mva.json`; the
-[France MVA sources](https://github.com/lainoa-software/voiceatc-simulator-community/blob/main/documentation/FRANCE_MVA_SOURCES.md)
-note lists the charts used, how to rebuild them and the choices made.
+`tools/aip_mva_chart.py` turns such a chart into `mva.json`.
 
-When converting a facility file:
+The [MVA sources](https://github.com/lainoa-software/voiceatc-simulator-community/blob/main/documentation/MVA_SOURCES.md)
+note lists the chart behind every generated file, how to rebuild it and the choices made.
 
-- Keep only the sectors that cover the playable terminal area.
+When converting a chart:
+
+- Keep the facility's whole chart, so the scope shows what the real one shows.
 - Give every area one label, with the altitude in **full feet** (`3200`, not `32`).
 - A source sector may contain a hole. Drop the hole and keep the outer ring
   **only** when a higher-altitude sector covers that hole. The game reads the
   highest altitude of every area covering a point, so the hole still resolves to
-  the right figure. If nothing covers it, the hole matters — split the area.
+  the right figure. If a lower sector, or nothing, sits in the hole, cut the area
+  into pieces without holes. Both tools do this for you.
 
-Worked examples in this repository: `KJFK` from `KJFKAPP`, and `KLGA` from
-`KLGAAPP`, both from N90 FUS3.
+Worked example in this repository: `KJFK`, `KLGA` and `KEWR`, all from N90 FUS3.
 
 ## Schema
 
