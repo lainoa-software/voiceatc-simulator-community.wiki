@@ -47,6 +47,35 @@ Use real, public information. If you do not know a unit's services, do not guess
 
 Real examples: `L/LE/LECB/LECB_W/BARCELONA_TMA/tma.json` and `L/LE/LECM/LECM_R2/MADRID_TMA/tma.json`.
 
+## Agreements
+
+`agreements` (optional) lists the levels one unit hands a flow to another at, as a real letter of agreement
+states them. Each row:
+
+| Key | Meaning |
+|---|---|
+| `name` | A name unique in the file, such as `EHAM_ARR_ARTIP`. A player's own file changes a row by this name. |
+| `from`, `to` | The `id` of the unit handing the flow over and of the unit taking it. |
+| `fix` | The fix the flow is handed over at. An arrival row always names one. A departure row may leave it out: its level is then for every route leaving that airport, handed over where the flow leaves the `from` unit's air. |
+| `arrives` or `departs` | The airports whose arrivals or departures the row covers, such as `["EHAM"]`. |
+| `descent` or `climb` | The level, `F` or `A` and three digits: `F090` is FL090, `A060` is 6,000 ft. |
+| `priority` | A whole number. Where several rows match one flight the highest wins; two rows for one flow, fix and priority are refused. |
+
+The arrival is handed over still descending to its row's level, and its first call says its present level
+and that level. A flow no row covers is handed over at an estimate, drawn dashed with "~" in New Session's
+flows view; a row's level is drawn solid ("Real").
+
+Write the level the letter gives. Where several public sources disagree, use the network (VATSIM) value.
+
+Example:
+
+```json
+"agreements": [
+  {"name": "EHAM_ARR_ARTIP", "from": "EHAA_CTR", "to": "AMS_APP", "fix": "ARTIP",
+   "arrives": ["EHAM"], "descent": "F090", "priority": 10}
+]
+```
+
 ## When the file has a mistake
 
 The game refuses the whole file. New Session offers only **Default sector**, shows **TMA ERROR** and says the first

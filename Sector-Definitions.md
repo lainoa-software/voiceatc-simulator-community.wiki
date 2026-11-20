@@ -49,7 +49,7 @@ This is one file from the London bundle. Copy all three sibling sector files tog
 1. Add one row for each distinct three-dimensional volume.
 2. Reuse `sector_id` only when the rows are parts of the same operational sector.
 3. Enter lower and upper limits in feet.
-4. Trace each polygon in order.
+4. Trace each polygon in order without crossing or revisiting a point. Split a shape that would need to.
 5. Repeat the first coordinate at the end.
 
 ## Test locally
@@ -67,6 +67,8 @@ python tools/sector_data_manifest.py --validate-only
 - Parse the file as JSON.
 - Confirm every lower limit is below its upper limit.
 - Confirm every polygon closes and has at least three distinct points.
+- Confirm no polygon crosses itself, touches itself or repeats a point. `python tools/validate_all.py` refuses
+  any that does and names the sector and the points.
 - Check coordinate order, signs, and shared boundaries.
 - Load the sector in game and inspect its horizontal and vertical coverage.
 
@@ -89,11 +91,18 @@ Follow [[Validate and Submit]]. Include the source evidence and what you checked
 A sector ID may appear in several rows when the sector has different horizontal
 boundaries at different altitude bands.
 
+Each polygon must be a simple ring. No point may appear twice, except that the last point may repeat the first,
+and no two edges may cross or touch. An outline that crosses itself, or a cutout joined to the outline by a
+doubled seam, is not allowed. Write it as several rows with the same `sector_id` and the same limits, each one a
+plain polygon, so that together they cover the same air.
+
 ## Common mistakes
 
 - Treating flight levels as feet without conversion.
 - Swapping latitude and longitude.
 - Leaving gaps or overlaps between adjacent altitude bands.
 - Renaming a sector without updating configurations and influence.
+- Drawing a cutout as a hole joined to the outline by a seam. Split the sector into plain polygons instead.
+- Repeating a point twice in a row.
 
 Return to [[Home]] or [[Test Locally]].

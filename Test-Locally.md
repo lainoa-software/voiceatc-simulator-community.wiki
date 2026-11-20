@@ -39,6 +39,26 @@ These drop-ins are read with either value of the global local-override flag.
 If a terminal file serves several airports, test each one. For the drop-in method, copy
 the same file under each airport's code; the source remains one shared terminal file.
 
+### Your own agreed levels
+
+To change one flow's agreed level without editing the terminal file, create
+`community\agreements\local\<ICAO>.json` for the airport:
+
+```json
+{"agreements": [
+  {"name": "EHAM_ARR_ARTIP", "descent": "F080"}
+]}
+```
+
+A row with the `name` of a row in the shipped `tma.json` changes only the keys it gives. A row with a new
+`name` adds a complete row (every key in [[TMA File#agreements]]). Start a new session after each edit. In New
+Session's flows view the changed gate shows the new level as a Real tag, and the arrival's first call says the
+new level.
+
+A row that breaks a rule (a unit the file lacks, a level like `F9`, a key no row takes, a name two of your rows
+use) is skipped alone and the shipped level stays. The game log names it with a line starting `[agreements]`.
+When your levels are right, put the same rows in the terminal file's `tma.json` and open a pull request.
+
 ### Example: VTBS runway configurations
 
 The correct destination is:
