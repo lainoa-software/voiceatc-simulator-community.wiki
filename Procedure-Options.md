@@ -125,7 +125,8 @@ A procedure entry holds any of these keys:
 |---|---|---|
 | `spawn_enabled` | boolean | May spawned traffic be assigned this procedure |
 | `init_climb` | integer | Initial climb altitude in feet (SIDs, `defaults`, or as a blanket directly on a `runways`/`configs` entry) |
-| `share` | object | SIDs only: percent of same-runway, same-exit auto-traffic departures that take this SID — see [SID shares](#sid-shares) |
+| `only_for` | object | SIDs only: restrict and assign this SID to matching aircraft types or wake categories — see [SID eligibility](#sid-eligibility) |
+| `not_for` | object | SIDs only: exclude matching aircraft types or wake categories from this SID — see [SID eligibility](#sid-eligibility) |
 | `climb_variants` | array | Named climb choices for one SID — see [Climb variants](#climb-variants) |
 | `join_from` | array | STARs only: fixes whose arrivals join this STAR although it does not start there — see [Joining a STAR from another fix](#joining-a-star-from-another-fix) |
 
@@ -243,26 +244,31 @@ or `configs`. The most specific entry that names `join_from` decides, and an
 empty list (`"join_from": []`) switches it off for that runway or configuration.
 It applies when the airport is the one you control.
 
-## SID shares
+## SID eligibility
 
-When several SIDs leave the same runway for the same exit fix, a **top-level `sids` entry** may carry `share` to divide auto-traffic departures between them per flight — the pattern for airports like Berlin Brandenburg (EDDB), where standard SIDs start at 5000 ft and M/K/Z SIDs start at 4000 ft for aircraft unable to meet the standard climb:
+When several SIDs leave the same runway for the same exit fix, a SID entry may carry `only_for` and/or `not_for` (at `configs`, `runways`, or top-level `sids`; config overrides runway, which overrides global) to decide which flights fly each SID without percentages — the pattern for airports like Berlin Brandenburg (EDDB), where M SIDs off 24R start at 4000 ft for light aircraft while standard SIDs start at 5000 ft:
 
 ```json
 {
   "sids": {
-    "ARSA3M": { "share": { "*": 5, "L": 80 }, "init_climb": 4000 }
+    "ARSA3M": { "only_for": { "wake_categories": ["L"] }, "init_climb": 4000 }
   }
 }
 ```
 
-`share` is an object keyed by ICAO wake letter (`L`, `M`, `H`, `J`) with an optional `"*"` for every other category, each value `0`–`100`. Write `{"*": 5}` for one value for every category; a bare number is ignored with a warning naming the SID. Among the spawn-enabled SIDs leaving that runway for the same exit fix:
+Both `only_for` and `not_for` have a fixed object shape with two optional list keys:
 
-- Siblings listing no `share` for the flight's wake category split the remainder equally.
-- When listed shares total `100` or more, the listed siblings scale to `100` and unlisted siblings get `0`.
-- When no sibling lists a `share`, flights split evenly per flight.
-- Each flight's draw comes from its callsign.
+- `types`: array of ICAO aircraft type designators (e.g. `["A388", "B748"]`)
+- `wake_categories`: array of ICAO wake letters (`L`, `M`, `H`, `J`)
 
-`aircraft_types` still wins first when an aircraft type matches a sibling. A `share` never switches on a SID that `spawn_enabled` or a player override keeps off, and it affects auto-traffic only — never what the controller may assign by voice.
+Both `types` and `wake_categories` must always be arrays, never a single string; malformed values warn once naming the SID and are ignored. An aircraft matches a rule when its type is in `types` OR its wake category is in `wake_categories`.
+
+- `not_for`: matching aircraft never fly this SID. If exclusions leave no eligible SID at that exit, the flight follows the empty-pool fallback without resurrecting switched-off SIDs.
+- `only_for`: only matching aircraft fly this SID, and a matching aircraft takes it over same-runway, same-exit siblings even when `spawn_enabled` is `false` (unless a player override turns it off or `not_for` excludes the flight).
+- After eligibility, remaining eligible siblings leaving that runway for the same exit fix split evenly per flight by callsign.
+- Legacy `aircraft_types` is still read as `only_for.types` (`only_for` wins when both exist) until existing community files migrate; use `only_for.types` in new or updated files.
+
+These rules affect auto-traffic only — never what the controller may assign by voice.
 
 ## Climb variants
 
