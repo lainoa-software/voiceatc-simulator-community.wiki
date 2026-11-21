@@ -125,6 +125,7 @@ A procedure entry holds any of these keys:
 |---|---|---|
 | `spawn_enabled` | boolean | May spawned traffic be assigned this procedure |
 | `init_climb` | integer | Initial climb altitude in feet (SIDs, `defaults`, or as a blanket directly on a `runways`/`configs` entry) |
+| `share` | number or object | SIDs only: percent of same-runway, same-exit auto-traffic departures that take this SID — see [SID shares](#sid-shares) |
 | `climb_variants` | array | Named climb choices for one SID — see [Climb variants](#climb-variants) |
 | `join_from` | array | STARs only: fixes whose arrivals join this STAR although it does not start there — see [Joining a STAR from another fix](#joining-a-star-from-another-fix) |
 
@@ -241,6 +242,27 @@ runway, arrivals fall back to the STARs that start at the listed fix.
 or `configs`. The most specific entry that names `join_from` decides, and an
 empty list (`"join_from": []`) switches it off for that runway or configuration.
 It applies when the airport is the one you control.
+
+## SID shares
+
+When several SIDs leave the same runway for the same exit fix, a **top-level `sids` entry** may carry `share` to divide auto-traffic departures between them per flight — the pattern for airports like Berlin Brandenburg (EDDB), where standard SIDs start at 5000 ft and M/K/Z SIDs start at 4000 ft for aircraft unable to meet the standard climb:
+
+```json
+{
+  "sids": {
+    "ARSA3M": { "share": { "*": 5, "L": 80 }, "init_climb": 4000 }
+  }
+}
+```
+
+`share` accepts either a number `0`–`100` (all wake categories) or an object keyed by ICAO wake letter (`L`, `M`, `H`, `J`) with an optional `"*"` for every other category. Among the spawn-enabled SIDs leaving that runway for the same exit fix:
+
+- Siblings listing no `share` for the flight's wake category split the remainder equally.
+- When listed shares total `100` or more, the listed siblings scale to `100` and unlisted siblings get `0`.
+- When no sibling lists a `share`, flights split evenly per flight.
+- Each flight's draw comes from its callsign.
+
+`aircraft_types` still wins first when an aircraft type matches a sibling. A `share` never switches on a SID that `spawn_enabled` or a player override keeps off, and it affects auto-traffic only — never what the controller may assign by voice.
 
 ## Climb variants
 
