@@ -125,7 +125,7 @@ A procedure entry holds any of these keys:
 |---|---|---|
 | `spawn_enabled` | boolean | May spawned traffic be assigned this procedure |
 | `init_climb` | integer | Initial climb altitude in feet (SIDs, `defaults`, or as a blanket directly on a `runways`/`configs` entry) |
-| `share` | number or object | SIDs only: percent of same-runway, same-exit auto-traffic departures that take this SID — see [SID shares](#sid-shares) |
+| `share` | object | SIDs only: percent of same-runway, same-exit auto-traffic departures that take this SID — see [SID shares](#sid-shares) |
 | `climb_variants` | array | Named climb choices for one SID — see [Climb variants](#climb-variants) |
 | `join_from` | array | STARs only: fixes whose arrivals join this STAR although it does not start there — see [Joining a STAR from another fix](#joining-a-star-from-another-fix) |
 
@@ -255,7 +255,7 @@ When several SIDs leave the same runway for the same exit fix, a **top-level `si
 }
 ```
 
-`share` accepts either a number `0`–`100` (all wake categories) or an object keyed by ICAO wake letter (`L`, `M`, `H`, `J`) with an optional `"*"` for every other category. Among the spawn-enabled SIDs leaving that runway for the same exit fix:
+`share` is an object keyed by ICAO wake letter (`L`, `M`, `H`, `J`) with an optional `"*"` for every other category, each value `0`–`100`. Write `{"*": 5}` for one value for every category; a bare number is ignored with a warning naming the SID. Among the spawn-enabled SIDs leaving that runway for the same exit fix:
 
 - Siblings listing no `share` for the flight's wake category split the remainder equally.
 - When listed shares total `100` or more, the listed siblings scale to `100` and unlisted siblings get `0`.
