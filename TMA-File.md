@@ -55,10 +55,10 @@ states them. Each row:
 | Key | Meaning |
 |---|---|
 | `name` | A name unique in the file, such as `EHAM_ARR_ARTIP`. A player's own file changes a row by this name. |
-| `from`, `to` | The `id` of the unit handing the flow over and of the unit taking it. |
-| `fix` | The fix the flow is handed over at. An arrival row always names one. A departure row may leave it out: its level is then for every route leaving that airport, handed over where the flow leaves the `from` unit's air. |
-| `arrives` or `departs` | The airports whose arrivals or departures the row covers, such as `["EHAM"]`. |
-| `descent` or `climb` | The level, `F` or `A` and three digits: `F090` is FL090, `A060` is 6,000 ft. |
+| `from`, `to` | The `id` of the unit handing the flow over and of the unit taking it. For a departure from your position, `to` is the unit the flight is handed to. |
+| `fix` | The fix the flow is handed over at, or a list of fixes (`["XOSTA", "BAVER"]`): the row then applies over any of them. An arrival row always names one. A departure row may leave it out: its level is then for every route leaving that airport, handed over where the flow leaves the `from` unit's air. |
+| `arrives`, `departs` | The airports whose arrivals or departures the row covers, such as `["EHAM"]`. Give both to cover only flights from one of the `departs` airports to one of the `arrives` airports, like the departure and arrival fields of a EuroScope COPX line. |
+| `descent` or `climb` | The level, `F` or `A` and three digits: `F090` is FL090, `A060` is 6,000 ft. `climb` is the highest level the departure is cleared to: a flight cruising lower is handed over at its cruise. |
 | `priority` | A whole number. Where several rows match one flight the highest wins; two rows for one flow, fix and priority are refused. |
 
 The arrival is handed over still descending to its row's level, and its first call says its present level
@@ -67,12 +67,15 @@ flows view; a row's level is drawn solid ("Real").
 
 Write the level the letter gives. Where several public sources disagree, use the network (VATSIM) value.
 
-Example:
+Examples. The second row hands Ibiza departures to Valencia or Castellón over any of three fixes to Valencia Control, at most FL190 (Closed Beta 0.6.4):
 
 ```json
 "agreements": [
   {"name": "EHAM_ARR_ARTIP", "from": "EHAA_CTR", "to": "AMS_APP", "fix": "ARTIP",
-   "arrives": ["EHAM"], "descent": "F090", "priority": 10}
+   "arrives": ["EHAM"], "descent": "F090", "priority": 10},
+  {"name": "LEIB_DEP_VALENCIA_NORTH", "from": "LEIB_APP", "to": "LECL_CTR",
+   "fix": ["XOSTA", "BAVER", "INSUB"], "departs": ["LEIB"], "arrives": ["LEVC", "LECH"],
+   "climb": "F190", "priority": 0}
 ]
 ```
 
