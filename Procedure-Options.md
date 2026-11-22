@@ -125,8 +125,8 @@ A procedure entry holds any of these keys:
 |---|---|---|
 | `spawn_enabled` | boolean | May spawned traffic be assigned this procedure |
 | `init_climb` | integer | Initial climb altitude in feet (SIDs, `defaults`, or as a blanket directly on a `runways`/`configs` entry) |
-| `only_for` | object | SIDs only: restrict and assign this SID to matching aircraft types or wake categories — see [SID eligibility](#sid-eligibility) |
-| `not_for` | object | SIDs only: exclude matching aircraft types or wake categories from this SID — see [SID eligibility](#sid-eligibility) |
+| `only_for` | object | SIDs or a `runways` entry: limit it to matching aircraft types or wake categories — see [SID eligibility](#sid-eligibility) and [Runways limited by aircraft type](#runways-limited-by-aircraft-type) |
+| `not_for` | object | SIDs or a `runways` entry: exclude matching aircraft types or wake categories — see [SID eligibility](#sid-eligibility) and [Runways limited by aircraft type](#runways-limited-by-aircraft-type) |
 | `climb_variants` | array | Named climb choices for one SID — see [Climb variants](#climb-variants) |
 | `join_from` | array | STARs only: fixes whose arrivals join this STAR although it does not start there — see [Joining a STAR from another fix](#joining-a-star-from-another-fix) |
 
@@ -269,6 +269,26 @@ Both `types` and `wake_categories` must always be arrays, never a single string;
 - Legacy `aircraft_types` is still read as `only_for.types` (`only_for` wins when both exist) until existing community files migrate; use `only_for.types` in new or updated files.
 
 These rules affect auto-traffic only — never what the controller may assign by voice.
+
+## Runways limited by aircraft type
+
+A `runways` entry may carry `only_for` and `not_for` with the same meaning as on a SID, so a direction receives only the aircraft it serves. This filters departures only, and it applies when the airport is the one you control.
+
+```json
+{
+  "runways": {
+    "09": { "only_for": { "types": ["A220", "A318", "A319", "E190"] } }
+  }
+}
+```
+
+That list is an example, not a shipped airport rule. The shape is the same fixed object as on a SID: optional `types` and `wake_categories` lists, and an aircraft matches when its type is in `types` OR its wake category is in `wake_categories`. A bare string or an unknown key warns once naming the runway and is ignored. A runway without either field admits every aircraft.
+
+- `not_for`: matching aircraft never use this runway.
+- `only_for`: only matching aircraft use this runway.
+- An aircraft type that no departure runway of the active configuration admits is not scheduled to depart from that airport at all.
+
+Among the runways that admit the flight, a departure takes the one with the fewest other departures within five minutes of its take-off time. That balance is the game's choice, not an airport rule. Ties are settled per flight, so the same session seed makes the same choice every time.
 
 ## Climb variants
 
