@@ -50,14 +50,14 @@ To change one flow's agreed level without editing the terminal file, create
 ]}
 ```
 
-A row with the `name` of a row in the shipped `tma.json` changes only the keys it gives. A row with a new
-`name` adds a complete row (every key in [[TMA File#agreements]]). Start a new session after each edit. In New
-Session's flows view the changed gate shows the new level as a Real tag, and the arrival's first call says the
-new level.
+A row with the `name` of a row in the shipped `tma_coordination.json` changes only the keys it gives.
+A row with a new `name` adds a complete row (every key in [[TMA Coordination#agreements]]).
+Start a new session after each edit. In New Session's flows view the changed gate shows the new
+level as a Real tag, and the arrival's first call says the new level.
 
 A row that breaks a rule (a unit the file lacks, a level like `F9`, a key no row takes, a name two of your rows
 use) is skipped alone and the shipped level stays. The game log names it with a line starting `[agreements]`.
-When your levels are right, put the same rows in the terminal file's `tma.json` and open a pull request.
+When your levels are right, put the same rows in the terminal file's `tma_coordination.json` and open a pull request.
 
 ### Example: VTBS runway configurations
 
@@ -90,23 +90,32 @@ geometry. Follow [[Visual Procedures]] for evidence and behavior checks.
 
 ## Repository-layout datasets and sectors
 
-For sectors, keep all three files together beneath:
+For sectors, keep the terminal files together beneath:
 
 ```text
 community\sector_data\<scope>\sector_definitions.json
-community\sector_data\<scope>\sector_configs.json
-community\sector_data\<scope>\sector_influence.json
+community\sector_data\<scope>\tma_structure.json
+community\sector_data\<scope>\tma_coordination.json
+```
+
+A FIR's centre units, and its optional centre-to-centre letters, go in the FIR folder above
+the terminal areas. A bundle reads the nearest folder above it that holds `acc_structure.json`,
+so one copy serves every terminal area of the FIR:
+
+```text
+community\sector_data\L\LE\LECB\acc_structure.json
+community\sector_data\L\LE\LECB\acc_coordination.json
 ```
 
 For example, Stockholm's `<scope>` is `E\ES\ESAA\ESOS_Y\ESOS_APP`.
 Install any changed airport runway configurations separately using the drop-in table.
 Enable the global override below to protect the sector files from startup sync, then restart.
-Select the airport and runway flow; check the available sector splits, frequencies,
-displayed boundaries and airport ownership. The influence file must include the intended airport.
+Select the airport and runway flow; check the available layouts, their positions and frequencies,
+the displayed boundaries and the active airports each layout serves.
 
-To try a [[TMA File]], copy the whole terminal folder, with its `tma.json`, to
-`%APPDATA%\VoiceATCSimulator\customization\<NAME>_TMA\`, then restart. New Session lists the file's positions,
-or shows **TMA ERROR** and the first problem.
+To try a [[TMA Structure]] bundle, copy the whole terminal folder, with its `tma_structure.json`
+and `tma_coordination.json`, to `%APPDATA%\VoiceATCSimulator\customization\<NAME>_TMA\`, then restart.
+New Session lists the file's positions, or shows **TMA ERROR** and the first problem.
 
 Runway configurations, MVA, drawings, procedure options, constraints and map display can also use
 repository-layout copies with the global override active. Keep the original filename under

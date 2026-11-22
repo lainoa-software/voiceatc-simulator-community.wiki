@@ -17,7 +17,7 @@ Creating folders does not create airport or procedure records in the game navdat
 1. Choose a short, recognizable name.
 2. Include the ACC or FIR identifier.
 3. Add the grouped sector identifiers when that improves clarity.
-4. Put the terminal folders beneath the group. The three sector bundle files belong together at terminal scope.
+4. Put the terminal folders beneath the group. The terminal bundle files belong together at terminal scope.
 
 Example:
 
@@ -45,7 +45,7 @@ python tools/content_hierarchy.py --validate-only
 - Another contributor can identify the area from the folder name.
 - There is only one ACC folder between the FIR and the terminal area.
 - The terminal beneath the group contains its [[Sector Definitions]].
-- Sector combinations in [[Sector Configurations]] use the same IDs.
+- Sector combinations in [[TMA Structure]] use the same IDs.
 
 Fix the named path or assignment on failure. Then follow the validator and in-game checks in the guide for the file you edited.
 

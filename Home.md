@@ -15,7 +15,8 @@ to register an airport on GitHub just to test its runway configurations.
 | Choose which procedures traffic uses, or set initial climbs | [[Procedure Options]] |
 | Correct a published STAR altitude restriction | [[Constraints]] |
 | Add a named charted visual approach | [[Visual Procedures]] |
-| Define controller airspace and traffic ownership | [[Sector Definitions]] → [[Sector Configurations]] → [[Sector Influence]] |
+| Define controller airspace and traffic ownership | [[Sector Definitions]] → [[TMA Structure]] → [[TMA Coordination]] |
+| File a FIR's centre units and their centre-to-centre letters | [[ACC Structure]] and [[ACC Coordination]] |
 | Add minimum vectoring altitudes | [[MVA]] |
 | Draw radar lines, polygons or labels | [[Misc Drawings]] |
 | Choose which fixes and navaids the radar map shows, and which layers start on | [[Map Display]] |

@@ -22,8 +22,8 @@ The digit in a SID or STAR name changes with most AIRAC cycles: Frankfurt's MARU
 in the bundled database is MARUN 6E in the latest. A `sids` or `stars` key can leave
 it out. Write the fix as published, a dot, then the route letter: `MARUN.E`. The game
 uses the one procedure in the loaded database that ends (SID) or starts (STAR) at that
-fix with that letter, whether it is stored as `MARUN6E` or `MARU6E`. Under `runways`,
-it must also serve that runway. If no procedure or more than one matches, the game
+fix with that letter, whether it is stored as `MARUN6E` or `MARU6E`. Under a runway
+end, it must also serve that runway. If no procedure or more than one matches, the game
 writes the key to the log and spawns nothing from it. Exact names still work and win
 over a key for the same procedure.
 
@@ -57,18 +57,114 @@ This Mumbai example sets an initial climb only. Omitting empty procedure buckets
 }
 ```
 
+## The fields
+
+<!-- modding-schema-fields:start:procedure_options -->
+<!-- Generated from config/modding_schemas/procedure_options.json. Do not hand-edit inside markers. -->
+
+| Field | Type | Required | Level | Meaning |
+|---|---|---|---|---|
+| `schema_version` | integer (1..) | No | airport | Procedure options document format version checked by community manifest tooling. |
+| `airac_min` | integer (1..) | No | airport | Minimum AIRAC cycle (YYCC) for which these procedure options were authored. |
+| `airport` | string | Yes | airport | ICAO code of the airport these procedure options govern. |
+| `defaults` | object | No | airport | Airport-wide fallback defaults for spawn availability and initial climb. |
+| `defaults.spawn_enabled` | boolean | No | airport | Whether unlisted procedures spawn by default (true when omitted). |
+| `defaults.init_climb` | integer (1..) | No | airport | Airport-wide default SID initial climb altitude in feet. |
+| `stars` | map of object | No | airport | Per-STAR spawn enablement and join_from overrides keyed by procedure ident or route key. |
+| `stars.<IDENT>.spawn_enabled` | boolean | No | airport | Enables or disables automatic arrival spawning on this STAR. |
+| `stars.<IDENT>.join_from` | list of string | No | airport | Filed entry fixes from which auto-traffic joins this STAR. |
+| `sids` | map of object | No | airport | Per-SID spawn, initial climb, eligibility, and climb-variant rules. |
+| `sids.<IDENT>.spawn_enabled` | boolean | No | airport | Enables or disables automatic departure spawning on this SID. |
+| `sids.<IDENT>.init_climb` | integer (1..) | No | airport | Initial cleared climb altitude in feet for departures assigned this SID. |
+| `sids.<IDENT>.only_for` | object | No | airport | Restricts this SID exclusively to matching aircraft types or wake categories. |
+| `sids.<IDENT>.only_for.types` | list of string | No | airport | Allowed ICAO aircraft type codes for this SID. |
+| `sids.<IDENT>.only_for.wake_categories` | list of enum (`L`, `M`, `H`, `J`) | No | airport | Allowed ICAO wake turbulence classes (L, M, H, J) for this SID. |
+| `sids.<IDENT>.not_for` | object | No | airport | Excludes matching aircraft types or wake categories from this SID. |
+| `sids.<IDENT>.not_for.types` | list of string | No | airport | Excluded ICAO aircraft type codes for this SID. |
+| `sids.<IDENT>.not_for.wake_categories` | list of enum (`L`, `M`, `H`, `J`) | No | airport | Excluded ICAO wake turbulence classes (L, M, H, J) for this SID. |
+| `sids.<IDENT>.climb_variants` | list of object | No | airport | Curated alternate SID departure geometries selectable automatically by rule. |
+| `sids.<IDENT>.climb_variants[].id` | string | Yes | airport | Short identifier for this climb variant. |
+| `sids.<IDENT>.climb_variants[].display_name` | string | No | airport | Display name of the climb variant. |
+| `sids.<IDENT>.climb_variants[].runways` | list of string | No | airport | Runway ends to which this climb variant applies. |
+| `sids.<IDENT>.climb_variants[].auto_rule` | object | Yes | airport | Condition selecting this climb variant for a departure flight. |
+| `sids.<IDENT>.climb_variants[].auto_rule.kind` | enum (`route_contains`, `aircraft_type`, `utc_window`, `fallback`) | Yes | airport | Matcher type used to evaluate the climb variant rule. |
+| `sids.<IDENT>.climb_variants[].auto_rule.values` | list of string | No | airport | Route tokens or aircraft types matched by route_contains/aircraft_type. |
+| `sids.<IDENT>.climb_variants[].auto_rule.start_minute` | integer (0..1440) | No | airport | UTC window start minute of day (0-1439) for utc_window auto_rule. |
+| `sids.<IDENT>.climb_variants[].auto_rule.end_minute` | integer (0..1440) | No | airport | UTC window end minute of day (0-1440) for utc_window auto_rule. |
+| `sids.<IDENT>.climb_variants[].legs` | list of object | Yes | airport | Ordered ARINC-style leg sequence defining the climb variant path. |
+| `sids.<IDENT>.climb_variants[].legs[].path_term` | string | No | airport | ARINC 424 path terminator (defaults to TF). |
+| `sids.<IDENT>.climb_variants[].legs[].ident` | string | No | airport | Terminating waypoint or navaid ident for this leg. |
+| `sids.<IDENT>.climb_variants[].legs[].course` | number (0..360) | No | airport | Magnetic course or heading in degrees. |
+| `sids.<IDENT>.climb_variants[].legs[].turn_direction` | string | No | airport | Turn direction code (e.g. L or R). |
+| `sids.<IDENT>.climb_variants[].legs[].altitude_description` | string | No | airport | ARINC altitude constraint descriptor (+, -, @, B). |
+| `sids.<IDENT>.climb_variants[].legs[].altitude1` | integer (0..) | No | airport | Primary altitude constraint in feet. |
+| `sids.<IDENT>.climb_variants[].legs[].altitude2` | integer (0..) | No | airport | Secondary altitude constraint in feet (for B/between). |
+| `sids.<IDENT>.climb_variants[].legs[].speed_limit` | integer (0..) | No | airport | IAS speed limit in knots. |
+| `sids.<IDENT>.climb_variants[].legs[].speed_limit_description` | string | No | airport | Speed limit constraint descriptor. |
+| `sids.<IDENT>.climb_variants[].legs[].recommended_navaid` | string | No | airport | Reference VOR/DME navaid ident for the leg. |
+| `sids.<IDENT>.climb_variants[].legs[].distance_nm` | number (0..) | No | airport | Leg or DME distance in nautical miles. |
+| `sids.<IDENT>.climb_variants[].legs[].endpoint` | object | No | airport | Radial/DME point definition when the leg terminates at a synthetic point. |
+| `sids.<IDENT>.climb_variants[].legs[].endpoint.kind` | enum (`radial_dme`) | Yes | airport | Endpoint construction rule (radial_dme). |
+| `sids.<IDENT>.climb_variants[].legs[].endpoint.navaid` | string | Yes | airport | Reference navaid ident for radial/DME placement. |
+| `sids.<IDENT>.climb_variants[].legs[].endpoint.radial` | number (0..360) | Yes | airport | Magnetic radial from navaid in degrees. |
+| `sids.<IDENT>.climb_variants[].legs[].endpoint.distance_nm` | number (0..) | Yes | airport | DME distance from navaid in nautical miles. |
+| `sids.<IDENT>.climb_variants[].legs[].crossing` | object | No | airport | Synthetic crossing point computed before terminating this leg. |
+| `sids.<IDENT>.climb_variants[].legs[].crossing.id` | string | No | airport | Suffix identifier for the synthesized crossing waypoint. |
+| `sids.<IDENT>.climb_variants[].legs[].crossing.altitude_description` | string | No | airport | Altitude constraint descriptor at the crossing. |
+| `sids.<IDENT>.climb_variants[].legs[].crossing.altitude1` | integer (0..) | No | airport | Primary crossing altitude in feet. |
+| `sids.<IDENT>.climb_variants[].legs[].crossing.altitude2` | integer (0..) | No | airport | Secondary crossing altitude in feet. |
+| `sids.<IDENT>.climb_variants[].legs[].crossing.first_of` | list of object | Yes | airport | Candidate intercept geometries; the closest valid intersection along track wins. |
+| `sids.<IDENT>.climb_variants[].legs[].crossing.first_of[].kind` | enum (`dme`, `radial`) | Yes | airport | Intercept geometry kind (dme arc or radial). |
+| `sids.<IDENT>.climb_variants[].legs[].crossing.first_of[].navaid` | string | Yes | airport | Navaid ident for the intercept check. |
+| `sids.<IDENT>.climb_variants[].legs[].crossing.first_of[].distance_nm` | number (0..) | No | airport | DME distance in NM when kind is dme. |
+| `sids.<IDENT>.climb_variants[].legs[].crossing.first_of[].radial` | number (0..360) | No | airport | Magnetic radial in degrees when kind is radial. |
+| `sids.<IDENT>.climb_variants[].legs[].containment` | list of object | No | airport | Geometry containment assertions checked by community tooling on a climb variant leg. |
+| `sids.<IDENT>.climb_variants[].legs[].containment[].kind` | enum (`east_of_radial`, `max_dme`) | Yes | airport | Containment assertion type (east_of_radial or max_dme). |
+| `sids.<IDENT>.climb_variants[].legs[].containment[].navaid` | string | Yes | airport | Reference navaid ident for the containment assertion. |
+| `sids.<IDENT>.climb_variants[].legs[].containment[].radial` | number (0..360) | No (kind is east_of_radial) | airport | Boundary radial in degrees when kind is east_of_radial. |
+| `sids.<IDENT>.climb_variants[].legs[].containment[].distance_nm` | number (0..) | No (kind is max_dme) | airport | Maximum DME distance in NM when kind is max_dme. |
+| `iaps` | map of object | No | airport | Per-instrument-approach spawn enablement overrides. |
+| `iaps.<IDENT>.spawn_enabled` | boolean | No | airport | Enables or disables automatic traffic assignment of this approach. |
+| `transitions` | object | No | airport | Approach transition feeder availability overrides and blanket flag. |
+| `transitions.spawn_enabled` | boolean | No | airport | Blanket default determining whether named approach feeder transitions spawn. |
+| `transitions.<IDENT>.spawn_enabled` | boolean | No | airport | Per-transition override enabling or disabling an approach feeder. |
+| `runway_ends` | map of object | No | airport | Per-runway-end (e.g. 24L, 36R) override tiers checked after runway_configs. |
+| `runway_ends.<RWY>.init_climb` | integer (1..) | No | airport | Runway-end blanket initial climb altitude in feet. |
+| `runway_ends.<RWY>.only_for` | object | No | airport | Restricts departures on this runway end exclusively to matching aircraft types or wake categories. |
+| `runway_ends.<RWY>.only_for.types` | list of string | No | airport | Allowed ICAO aircraft type codes for departures on this runway end. |
+| `runway_ends.<RWY>.only_for.wake_categories` | list of enum (`L`, `M`, `H`, `J`) | No | airport | Allowed ICAO wake turbulence classes (L, M, H, J) for departures on this runway end. |
+| `runway_ends.<RWY>.not_for` | object | No | airport | Excludes matching aircraft types or wake categories from departures on this runway end. |
+| `runway_ends.<RWY>.not_for.types` | list of string | No | airport | Excluded ICAO aircraft type codes for departures on this runway end. |
+| `runway_ends.<RWY>.not_for.wake_categories` | list of enum (`L`, `M`, `H`, `J`) | No | airport | Excluded ICAO wake turbulence classes (L, M, H, J) for departures on this runway end. |
+| `runway_ends.<RWY>.stars` | map of object | No | airport | Per-STAR overrides active when this runway end is in use. |
+| `runway_ends.<RWY>.sids` | map of object | No | airport | Per-SID overrides active when this runway end is in use. |
+| `runway_ends.<RWY>.iaps` | map of object | No | airport | Per-IAP overrides active when this runway end is in use. |
+| `runway_ends.<RWY>.transitions` | object | No | airport | Per-transition overrides and blanket flag active for this runway end. |
+| `runway_configs` | map of object | No | airport | Highest-priority file overrides keyed by runway_configs preset ID. |
+| `runway_configs.<CONFIG_ID>.init_climb` | integer (1..) | No | airport | Runway-configuration blanket initial climb altitude in feet. |
+| `runway_configs.<CONFIG_ID>.stars` | map of object | No | airport | Per-STAR overrides active under this runway configuration. |
+| `runway_configs.<CONFIG_ID>.sids` | map of object | No | airport | Per-SID overrides active under this runway configuration. |
+| `runway_configs.<CONFIG_ID>.iaps` | map of object | No | airport | Per-IAP overrides active under this runway configuration. |
+| `runway_configs.<CONFIG_ID>.transitions` | object | No | airport | Per-transition overrides and blanket flag active under this runway configuration. |
+<!-- modding-schema-fields:end:procedure_options -->
+
 ## Steps
 
 1. Choose whether to curate spawn selection, initial climbs, or both. Leave `spawn_enabled` out if you only need climbs.
 2. Add airport-wide exceptions under `stars`, `sids`, or `iaps`.
-3. Add runway-specific exceptions only where needed.
-4. Add configuration-specific exceptions using IDs from `runway_configs.json`.
+3. Add runway-end exceptions under `runway_ends` only where needed.
+4. Add configuration-specific exceptions under `runway_configs` using ids from [[Runway Configs]].
 5. Add `init_climb` where a published initial climb should be applied.
 6. Add a `transitions` block only to withhold rarely-flown approach feeders.
 7. Omit groups you do not curate; an empty `{}` publishes nothing.
 
 Procedure and feeder keys are matched without regard to case, so you may write
 the whole file in lower case if you prefer.
+
+The per-direction block is `runway_ends`, keyed by a runway end such as `24L`. The per-configuration block is
+`runway_configs`, keyed by a configuration id such as `DOMINANT_02`. The older key names, and the SID fields
+aircraft_types and share, are not read by the game at all: a file that still carries them is rewritten the
+first time the game loads it, and a file you send is converted by the community tools.
 
 ## Test locally
 
@@ -96,37 +192,24 @@ Follow [[Validate and Submit]]. Include the source evidence and what you checked
 
 ## Precedence
 
-Start with `defaults`, then add broad procedure overrides. Add runway or
+Start with `defaults`, then add broad procedure overrides. Add runway-end or
 configuration overrides only where behavior differs.
 
 ```mermaid
 flowchart LR
     D[defaults] --> G[global SID / STAR / IAP]
-    G --> R[runway override]
+    G --> R[runway-end override]
     R --> C[configuration override]
 ```
-
-## Schema
-
-| Key | Type | Purpose |
-|---|---|---|
-| `airport` | string | Airport ICAO code |
-| `schema_version` | number | Use `1` |
-| `airac_min` | number | First AIRAC cycle to which the file applies |
-| `defaults` | object | Fallback entry for procedures not listed |
-| `stars`, `sids`, `iaps` | object | Airport-wide overrides by identifier |
-| `transitions` | object | Approach feeder overrides — see below |
-| `runways` | object | Overrides by runway identifier |
-| `configs` | object | Overrides by runway-configuration ID |
 
 A procedure entry holds any of these keys:
 
 | Key | Type | Purpose |
 |---|---|---|
 | `spawn_enabled` | boolean | May spawned traffic be assigned this procedure |
-| `init_climb` | integer | Initial climb altitude in feet (SIDs, `defaults`, or as a blanket directly on a `runways`/`configs` entry) |
-| `only_for` | object | SIDs or a `runways` entry: limit it to matching aircraft types or wake categories — see [SID eligibility](#sid-eligibility) and [Runways limited by aircraft type](#runways-limited-by-aircraft-type) |
-| `not_for` | object | SIDs or a `runways` entry: exclude matching aircraft types or wake categories — see [SID eligibility](#sid-eligibility) and [Runways limited by aircraft type](#runways-limited-by-aircraft-type) |
+| `init_climb` | integer | Initial climb altitude in feet (SIDs, `defaults`, or as a blanket directly on a `runway_ends`/`runway_configs` entry) |
+| `only_for` | object | SIDs or `runway_ends` entries: restrict exclusively to matching aircraft types or wake categories |
+| `not_for` | object | SIDs or `runway_ends` entries: exclude matching aircraft types or wake categories |
 | `climb_variants` | array | Named climb choices for one SID — see [Climb variants](#climb-variants) |
 | `join_from` | array | STARs only: fixes whose arrivals join this STAR although it does not start there — see [Joining a STAR from another fix](#joining-a-star-from-another-fix) |
 
@@ -159,20 +242,39 @@ It follows its own precedence, independent of the player's PROCS spawn selection
 
 ```mermaid
 flowchart LR
-    C[configs SID] --> R[runways SID]
-    R --> CB[config blanket]
-    CB --> RB[runway blanket]
+    C[configuration SID] --> R[runway-end SID]
+    R --> CB[configuration blanket]
+    CB --> RB[runway-end blanket]
     RB --> G[global SID]
     G --> D[defaults]
     D --> A[built-in initial clearance]
 ```
 
 The first positive value wins. A **blanket** is an `init_climb` written directly
-on a `runways` or `configs` entry — one value for every departure off that
+on a `runway_ends` or `runway_configs` entry — one value for every departure off that
 direction or configuration, with no per-SID entries needed. An explicit
 `init_climb` written for a specific SID still wins over any blanket.
 
 With no value anywhere, the game uses its built-in initial-clearance behavior described above.
+
+Copenhagen's file sets blankets only: 7,000 ft off 04L, 04R, 22L and 22R, and 4,000 ft off 12 and 30.
+
+[Source example](https://github.com/lainoa-software/voiceatc-simulator-community/blob/main/E/EK/EKDK/COPENHAGEN_TMA/EKCH/procedure_options.json)
+
+```json
+{
+  "airport": "EKCH",
+  "schema_version": 1,
+  "runway_ends": {
+    "04L": { "init_climb": 7000 },
+    "04R": { "init_climb": 7000 },
+    "12": { "init_climb": 4000 },
+    "22L": { "init_climb": 7000 },
+    "22R": { "init_climb": 7000 },
+    "30": { "init_climb": 4000 }
+  }
+}
+```
 
 Precedence illustration only; these combined values are not an operational airport configuration.
 
@@ -183,22 +285,22 @@ Precedence illustration only; these combined values are not an operational airpo
   "airac_min": 2503,
   "defaults": { "spawn_enabled": true, "init_climb": 3000 },
   "sids": { "CHAL1A": { "init_climb": 4000 } },
-  "runways": {
+  "runway_ends": {
     "05R": { "init_climb": 4500, "sids": { "CHAL1A": { "init_climb": 5000 } } }
   },
-  "configs": { "WEST": { "init_climb": 6000 } }
+  "runway_configs": { "WEST": { "init_climb": 6000 } }
 }
 ```
 
 Reading the example: `CHAL1A` off runway 05R climbs to 5000 (explicit SID entry);
-any other departure off 05R climbs to 4500 (runway blanket); under the `WEST`
+any other departure off 05R climbs to 4500 (runway-end blanket); under the `WEST`
 configuration everything climbs to 6000 unless a more specific entry exists;
 everywhere else departures use the global or default values.
 
 ## Approach transitions
 
 Approach feeders (IAP transitions) live in their own `transitions` block, allowed
-at the top level and under any `runways` entry. It takes a blanket
+at the top level and under any `runway_ends` or `runway_configs` entry. It takes a blanket
 `spawn_enabled` that covers every feeder at once, plus per-feeder entries keyed by
 transition identifier.
 
@@ -239,14 +341,17 @@ the listed fix, so the ARAMA STARs need no `spawn_enabled: false`. The player ca
 still clear them by voice. If every joined STAR is disabled or fits no active
 runway, arrivals fall back to the STARs that start at the listed fix.
 
-`join_from` is allowed only on STAR entries, at the top level and under `runways`
-or `configs`. The most specific entry that names `join_from` decides, and an
+`join_from` is allowed only on STAR entries, at the top level and under a runway end
+or configuration. The most specific entry that names `join_from` decides, and an
 empty list (`"join_from": []`) switches it off for that runway or configuration.
 It applies when the airport is the one you control.
 
 ## SID eligibility
 
-When several SIDs leave the same runway for the same exit fix, a SID entry may carry `only_for` and/or `not_for` (at `configs`, `runways`, or top-level `sids`; config overrides runway, which overrides global) to decide which flights fly each SID without percentages — the pattern for airports like Berlin Brandenburg (EDDB), where M SIDs off 24R start at 4000 ft for light aircraft while standard SIDs start at 5000 ft:
+When several SIDs leave the same runway for the same exit fix, a SID entry may carry `only_for` and/or `not_for` (at
+the configuration, runway-end, or top-level `sids` tier; configuration overrides runway end, which overrides global)
+to decide which flights fly each SID without percentages — the pattern for airports like Berlin Brandenburg (EDDB),
+where M SIDs off 24R start at 4000 ft for light aircraft while standard SIDs start at 5000 ft:
 
 ```json
 {
@@ -266,29 +371,11 @@ Both `types` and `wake_categories` must always be arrays, never a single string;
 - `not_for`: matching aircraft never fly this SID. If exclusions leave no eligible SID at that exit, the flight follows the empty-pool fallback without resurrecting switched-off SIDs.
 - `only_for`: only matching aircraft fly this SID, and a matching aircraft takes it over same-runway, same-exit siblings even when `spawn_enabled` is `false` (unless a player override turns it off or `not_for` excludes the flight).
 - After eligibility, remaining eligible siblings leaving that runway for the same exit fix split evenly per flight by callsign.
-- Legacy `aircraft_types` is still read as `only_for.types` (`only_for` wins when both exist) until existing community files migrate; use `only_for.types` in new or updated files.
+
+Madrid's X SIDs are the published example: `"SIE1X": {"spawn_enabled": false, "only_for": {"types": ["A388", ...]}}`
+in `L/LE/LECM/LECM_R2/MADRID_TMA/LEMD/procedure_options.json`.
 
 These rules affect auto-traffic only — never what the controller may assign by voice.
-
-## Runways limited by aircraft type
-
-A `runways` entry may carry `only_for` and `not_for` with the same meaning as on a SID, so a direction receives only the aircraft it serves. This filters departures only, and it applies when the airport is the one you control.
-
-```json
-{
-  "runways": {
-    "09": { "only_for": { "types": ["A220", "A318", "A319", "E190"] } }
-  }
-}
-```
-
-That list is an example, not a shipped airport rule. The shape is the same fixed object as on a SID: optional `types` and `wake_categories` lists, and an aircraft matches when its type is in `types` OR its wake category is in `wake_categories`. A bare string or an unknown key warns once naming the runway and is ignored. A runway without either field admits every aircraft.
-
-- `not_for`: matching aircraft never use this runway.
-- `only_for`: only matching aircraft use this runway.
-- An aircraft type that no departure runway of the active configuration admits is not scheduled to depart from that airport at all.
-
-Among the runways that admit the flight, a departure takes the one with the fewest other departures within five minutes of its take-off time. That balance is the game's choice, not an airport rule. Ties are settled per flight, so the same session seed makes the same choice every time.
 
 ## Climb variants
 
@@ -298,14 +385,14 @@ procedure identifier covers several distinct initial climbs (Kennedy's
 Breezy Point, Canarsie, Gateway, and Idlewild climbs on JFK5). Each variant
 appears as its own row in the procedure selector and route preview.
 
-Declare variants only on the airport-wide `sids` entry. Copies under `runways` or
-`configs` validate but are not read.
+Declare variants only on the airport-wide `sids` entry. Copies under a runway end or
+configuration validate but are not read.
 
 | Variant key | Type | Purpose |
 |---|---|---|
 | `id` | string | Unique identifier within the SID |
 | `display_name` | string | Row label in the procedure selector |
-| `runways` | array | Runway tokens this climb serves, e.g. `["31L", "31R"]` |
+| runways | array | Runway tokens this climb serves, e.g. `["31L", "31R"]` |
 | `auto_rule` | object | Which flights get it — see below |
 | `legs` | array | The climb itself, in order |
 
@@ -371,7 +458,7 @@ keep a climb inside protected airspace — shape the legs themselves instead.
 - Writing a runway configuration name instead of its short `id`.
 - Writing `init_climb` as a flight level or a decimal — it is whole feet.
 - Expecting a blanket to override an explicit `init_climb` written for the same SID — the explicit entry wins.
-- Placing `climb_variants` under `runways` or `configs`, where it is not read.
+- Placing `climb_variants` under a runway end or configuration, where it is not read.
 - Leaving `%APPDATA%\VoiceATCSimulator\community\local_override.json` set to
   `true` and expecting merged files to arrive — that switch pauses participating
   community datasets; the New Session screen shows

@@ -30,7 +30,7 @@ An existing replacement replaces the whole document; it never merges with the
 default. Empty content follows the existing rules for that file type.
 
 Supported files: `runway_configs.json`, `procedure_options.json`, `constraints.json`,
-`mva.json`, `sector_configs.json`, `sector_definitions.json`, `sector_influence.json`,
+`mva.json`, `tma_structure.json`, `sector_definitions.json`,
 `misc_drawings.json`, `visual_procedures.json`, `visual_go_arounds.json`, and
 `visual_sight_references.json`. Routes, colors and styles are unchanged.
 

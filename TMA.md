@@ -26,6 +26,7 @@ E/EH/EHAA/
 └── AMSTERDAM_TMA/
     ├── mva.json
     ├── sector_definitions.json
+    ├── tma_structure.json
     └── EHAM/
 ```
 
@@ -45,9 +46,8 @@ Follow [[Validate and Submit#register-a-new-terminal-area-or-airport]] for the s
 - [[MVA]]
 - [[Misc Drawings]]
 - [[Sector Definitions]]
-- [[Sector Configurations]]
-- [[Sector Influence]]
-- [[TMA File]]
+- [[TMA Structure]]
+- [[TMA Coordination]]
 - TMA-specific [[Colours]] and [[Styles]]
 
 ## Validate
