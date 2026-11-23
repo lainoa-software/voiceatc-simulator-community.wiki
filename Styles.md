@@ -1,10 +1,10 @@
 # Customize radar target symbols
 
-Create `style.json` beside `colors.json` in a region, nationality, FIR/ARTCC, ACC, or terminal scope (never in an airport or interface skin folder) to define vector radar target symbols (`defined_symbols`) and assign them to track states.
+Create `style.json` beside `colors.json` in a region, nationality, FIR/ARTCC, ACC, or terminal scope to define vector radar target symbols (`defined_symbols`) and assign them to track states. It is never an airport or interface-skin file, and Germany (`E/ED`), the United States (`K`) and Spain (`L/LE`) need none: those use the radar skins the game ships.
 
 ## Where it goes
 
-Put `style.json` next to `colors.json` at an operational hierarchy scope (`E/ED/style.json`, etc.). See [[Content Hierarchy]].
+Put `style.json` next to `colors.json` at the same operational hierarchy scope, for example `L/LO/style.json` or `E/ES/style.json`. The folder must also hold a `colors.json`; a style-only profile is refused. See [[Content Hierarchy]].
 For local testing, place it in `community\color_profiles\<scope>\style.json` alongside `colors.json` and `local_override.json`; see [[Test Locally#colours-and-styles]].
 
 ## The file

@@ -1,10 +1,10 @@
 # Customize radar colours
 
-Create `colors.json` in a region, nationality, FIR/ARTCC, ACC, or terminal folder (always an operational radar scope, never an airport or interface skin folder) to customize radar palette hex colours (`RRGGBB` or `RRGGBBAA`).
+Create `colors.json` in a region, nationality, FIR/ARTCC, ACC, or terminal folder to customize radar palette hex colours (`RRGGBB` or `RRGGBBAA`). It is never an airport or interface-skin file, and Germany (`E/ED`), the United States (`K`) and Spain (`L/LE`) need none: those use the radar skins the game ships.
 
 ## Where it goes
 
-Put `colors.json` at the matching operational hierarchy scope. Example: `E/ED/colors.json`. See [[Content Hierarchy]].
+Put `colors.json` at the matching operational hierarchy scope, for example `L/LO/colors.json` or `E/ES/colors.json`. A profile folder must hold `colors.json`; `style.json` is optional beside it. See [[Content Hierarchy]].
 For local testing, place it in `community\color_profiles\<scope>\colors.json` alongside a `local_override.json` flag; see [[Test Locally#colours-and-styles]].
 
 ## The file
