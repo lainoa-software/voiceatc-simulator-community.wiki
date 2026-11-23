@@ -13,6 +13,11 @@
 | `alien_symbol` | string | No | scope_1_to_5 | Symbol name drawn for uncontrolled/alien radar targets. |
 | `released_symbol` | string | No | scope_1_to_5 | Symbol name drawn for tracks handed off/released to another unit. |
 | `traildot_symbol` | string | No | scope_1_to_5 | Symbol name drawn for radar history trail dots. |
+| `symbol_size` | number | No | scope_1_to_5 | Aircraft target height as a fraction of the callsign row. Accepted so the profile installs; a community profile draws none of it. |
+| `traildot_size` | number | No | scope_1_to_5 | History dot size as a legacy ratio of the callsign row. Accepted so the profile installs; a community profile draws none of it. |
+| `traildot_px` | number | No | scope_1_to_5 | History dot size in whole screen pixels. Accepted so the profile installs; a community profile draws none of it. |
+| `symbol_line_width` | number | No | scope_1_to_5 | Symbol outline width. Accepted so the profile installs; a community profile draws none of it. |
+| `label` | object | No | scope_1_to_5 | Legacy label layout. Accepted so the profile installs; a community profile draws none of it. |
 | `defined_symbols` | map of object | No | scope_1_to_5 | Custom vector target symbols keyed by symbol name. |
 | `defined_symbols.<NAME>.type` | enum (`wireframe`, `filled`) | No | scope_1_to_5 | Stroke rendering mode for the symbol geometry (wireframe or filled). |
 | `defined_symbols.<NAME>.draw` | string | No | scope_1_to_5 | Vector M/L command path outlining the target symbol. |
