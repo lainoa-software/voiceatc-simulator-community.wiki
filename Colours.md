@@ -1,68 +1,64 @@
-# Create a radar colour profile
+# Customize radar colours
 
-Create `colors.json` in a [[Region]] or [[TMA]] folder to match a real radar
-display. A TMA profile overrides the regional profile.
+Create `colors.json` in a region, nationality, FIR/ARTCC, ACC, or terminal folder (always an operational radar scope, never an airport or interface skin folder) to customize radar palette hex colours (`RRGGBB` or `RRGGBBAA`).
 
-## Prerequisites
+## Where it goes
 
-- Choose the scope before editing colors.
-- Obtain a reliable display reference.
-- Keep enough contrast for traffic, alerts, and the background.
+Put `colors.json` at the matching operational hierarchy scope. Example: `E/ED/colors.json`. See [[Content Hierarchy]].
+For local testing, place it in `community\color_profiles\<scope>\colors.json` alongside a `local_override.json` flag; see [[Test Locally#colours-and-styles]].
 
-Use six-digit RGB or eight-digit RGBA hexadecimal strings without `#`.
+## The file
 
-## Where the files go
+<!-- modding-schema-fields:start:colors -->
+<!-- Generated from config/modding_schemas/colors.json. Do not hand-edit inside markers. -->
 
-Put `colors.json` at the appropriate repository profile scope (region through terminal).
-Example: `L/LE/colors.json`.
-Test under `community\color_profiles\<scope>\`, with `colors.json` and a scope-local override flag. See [[Test Locally#colours-and-styles]].
-
-## Example
-
-[Source example](https://github.com/lainoa-software/voiceatc-simulator-community/blob/main/L/LE/colors.json)
-
-```json
-{
-  "bg_color": "080808",
-  "assumed_tfc_color": "0bb14C",
-  "incoming_tfc_color": "B3dc91",
-  "selected_tfc_color": "f7ee2d",
-  "dragging_tfc_color": "f79621",
-  "alien_tfc_color": "888b90",
-  "alien_cs_color": "888b90",
-  "released_tfc_color": "85858e",
-  "released_cs_color": "85858e",
-  "wake_light_color": "6b6e6b",
-  "wake_medium_color": "3bf451",
-  "wake_heavy_color": "f0e12a",
-  "wake_super_color": "c00000",
-  "geo_color": "3c3c3c",
-  "sid_color": "7c7c7c",
-  "star_color": "7c7c7c",
-  "tran_color": "7c7c7c",
-  "fix_color": "7c7c7c",
-  "vor_color": "7c7c7c",
-  "rwy_color": "787878",
-  "ils_color": "969696",
-  "qdm_color": "ff7d41",
-  "route_tab_color": "ff7d41",
-  "mrva_color": "664c00",
-  "alert_color": "ff0000"
-}
-```
-
-## Steps
-
-1. Copy a complete profile from a similar region.
-2. Set the background and map colors first.
-3. Set traffic states and callsign colors.
-4. Make alerts unmistakable.
-5. Adjust wake and procedure colors.
-6. Create a TMA profile only where the display differs. Start from a working complete profile.
-
-## Test locally
-
-Follow [[Test Locally]] for installation and cleanup. Inspect traffic and callsign states, map layers and alerts against the background. Test the intended airport and another scope to detect unintended changes.
+| Field | Type | Required | Level | Meaning |
+|---|---|---|---|---|
+| `schema` | integer (3..3) | Yes | scope_1_to_5 | Modding file format version (must be 3). |
+| `airspace_color` | string | No | scope_1_to_5 | RRGGBB or RRGGBBAA hex color (no #) for palette role 'airspace_color'. |
+| `airway_high_color` | string | No | scope_1_to_5 | RRGGBB or RRGGBBAA hex color (no #) for palette role 'airway_high_color'. |
+| `airway_low_color` | string | No | scope_1_to_5 | RRGGBB or RRGGBBAA hex color (no #) for palette role 'airway_low_color'. |
+| `alert_color` | string | No | scope_1_to_5 | RRGGBB or RRGGBBAA hex color (no #) for palette role 'alert_color'. |
+| `alien_cs_color` | string | No | scope_1_to_5 | RRGGBB or RRGGBBAA hex color (no #) for palette role 'alien_cs_color'. |
+| `alien_tfc_color` | string | No | scope_1_to_5 | RRGGBB or RRGGBBAA hex color (no #) for palette role 'alien_tfc_color'. |
+| `assumed_cs_color` | string | No | scope_1_to_5 | RRGGBB or RRGGBBAA hex color (no #) for palette role 'assumed_cs_color'. |
+| `assumed_tfc_color` | string | No | scope_1_to_5 | RRGGBB or RRGGBBAA hex color (no #) for palette role 'assumed_tfc_color'. |
+| `bg_color` | string | No | scope_1_to_5 | RRGGBB or RRGGBBAA hex color (no #) for palette role 'bg_color'. |
+| `caution_tfc_color` | string | No | scope_1_to_5 | RRGGBB or RRGGBBAA hex color (no #) for palette role 'caution_tfc_color'. |
+| `controlled_sector_color` | string | No | scope_1_to_5 | RRGGBB or RRGGBBAA hex color (no #) for palette role 'controlled_sector_color'. |
+| `controlled_sector_line_color` | string | No | scope_1_to_5 | RRGGBB or RRGGBBAA hex color (no #) for palette role 'controlled_sector_line_color'. |
+| `dragging_cs_color` | string | No | scope_1_to_5 | RRGGBB or RRGGBBAA hex color (no #) for palette role 'dragging_cs_color'. |
+| `dragging_tfc_color` | string | No | scope_1_to_5 | RRGGBB or RRGGBBAA hex color (no #) for palette role 'dragging_tfc_color'. |
+| `fix_color` | string | No | scope_1_to_5 | RRGGBB or RRGGBBAA hex color (no #) for palette role 'fix_color'. |
+| `fix_name_color` | string | No | scope_1_to_5 | RRGGBB or RRGGBBAA hex color (no #) for palette role 'fix_name_color'. |
+| `forecast_cs_color` | string | No | scope_1_to_5 | RRGGBB or RRGGBBAA hex color (no #) for palette role 'forecast_cs_color'. |
+| `forecast_tfc_color` | string | No | scope_1_to_5 | RRGGBB or RRGGBBAA hex color (no #) for palette role 'forecast_tfc_color'. |
+| `geo_color` | string | No | scope_1_to_5 | RRGGBB or RRGGBBAA hex color (no #) for palette role 'geo_color'. |
+| `ils_color` | string | No | scope_1_to_5 | RRGGBB or RRGGBBAA hex color (no #) for palette role 'ils_color'. |
+| `incoming_cs_color` | string | No | scope_1_to_5 | RRGGBB or RRGGBBAA hex color (no #) for palette role 'incoming_cs_color'. |
+| `incoming_tfc_color` | string | No | scope_1_to_5 | RRGGBB or RRGGBBAA hex color (no #) for palette role 'incoming_tfc_color'. |
+| `mrva_color` | string | No | scope_1_to_5 | RRGGBB or RRGGBBAA hex color (no #) for palette role 'mrva_color'. |
+| `ndb_color` | string | No | scope_1_to_5 | RRGGBB or RRGGBBAA hex color (no #) for palette role 'ndb_color'. |
+| `neighbour_line_color` | string | No | scope_1_to_5 | RRGGBB or RRGGBBAA hex color (no #) for palette role 'neighbour_line_color'. |
+| `of_interest_cs_color` | string | No | scope_1_to_5 | RRGGBB or RRGGBBAA hex color (no #) for palette role 'of_interest_cs_color'. |
+| `of_interest_tfc_color` | string | No | scope_1_to_5 | RRGGBB or RRGGBBAA hex color (no #) for palette role 'of_interest_tfc_color'. |
+| `qdm_color` | string | No | scope_1_to_5 | RRGGBB or RRGGBBAA hex color (no #) for palette role 'qdm_color'. |
+| `qdm_text_color` | string | No | scope_1_to_5 | RRGGBB or RRGGBBAA hex color (no #) for palette role 'qdm_text_color'. |
+| `released_cs_color` | string | No | scope_1_to_5 | RRGGBB or RRGGBBAA hex color (no #) for palette role 'released_cs_color'. |
+| `released_tfc_color` | string | No | scope_1_to_5 | RRGGBB or RRGGBBAA hex color (no #) for palette role 'released_tfc_color'. |
+| `route_tab_color` | string | No | scope_1_to_5 | RRGGBB or RRGGBBAA hex color (no #) for palette role 'route_tab_color'. |
+| `rwy_color` | string | No | scope_1_to_5 | RRGGBB or RRGGBBAA hex color (no #) for palette role 'rwy_color'. |
+| `selected_cs_color` | string | No | scope_1_to_5 | RRGGBB or RRGGBBAA hex color (no #) for palette role 'selected_cs_color'. |
+| `selected_tfc_color` | string | No | scope_1_to_5 | RRGGBB or RRGGBBAA hex color (no #) for palette role 'selected_tfc_color'. |
+| `sid_color` | string | No | scope_1_to_5 | RRGGBB or RRGGBBAA hex color (no #) for palette role 'sid_color'. |
+| `star_color` | string | No | scope_1_to_5 | RRGGBB or RRGGBBAA hex color (no #) for palette role 'star_color'. |
+| `tran_color` | string | No | scope_1_to_5 | RRGGBB or RRGGBBAA hex color (no #) for palette role 'tran_color'. |
+| `vor_color` | string | No | scope_1_to_5 | RRGGBB or RRGGBBAA hex color (no #) for palette role 'vor_color'. |
+| `wake_heavy_color` | string | No | scope_1_to_5 | RRGGBB or RRGGBBAA hex color (no #) for palette role 'wake_heavy_color'. |
+| `wake_light_color` | string | No | scope_1_to_5 | RRGGBB or RRGGBBAA hex color (no #) for palette role 'wake_light_color'. |
+| `wake_medium_color` | string | No | scope_1_to_5 | RRGGBB or RRGGBBAA hex color (no #) for palette role 'wake_medium_color'. |
+| `wake_super_color` | string | No | scope_1_to_5 | RRGGBB or RRGGBBAA hex color (no #) for palette role 'wake_super_color'. |
+<!-- modding-schema-fields:end:colors -->
 
 ## Validate
 
@@ -71,56 +67,5 @@ From the community clone root:
 ```powershell
 python tools/color_profiles_manifest.py --validate-only
 ```
-
-- Parse the file as JSON.
-- Confirm every color is six or eight hexadecimal characters.
-- Inspect forecast, incoming, assumed, selected, alien, and released traffic.
-- Open map, procedure, MVA, route-preview, and ILS layers.
-- Trigger or use a test case for the alert color.
-
-A successful check reports validated content. If it fails, fix the named file/field; see [[Troubleshooting]].
-
-## Submit
-
-Follow [[Validate and Submit]]. Include the source evidence and what you checked in-game. Do not commit local test flags or generated manifests.
-
-## Traffic colors
-
-Traffic-symbol keys end in `_tfc_color`. Callsign keys end in `_cs_color`.
-
-| State prefix | Meaning |
-|---|---|
-| `forecast` | Will enter the airspace |
-| `incoming` | On inbound transfer |
-| `assumed` | Assumed by the player's sector |
-| `of_interest` | Relevant to the sector |
-| `selected` | Selected by the player |
-| `dragging` | Label currently being dragged |
-| `alien` | Not controlled or relevant |
-| `released` | Released from the sector |
-
-For example, `incoming_tfc_color` sets the target symbol and
-`incoming_cs_color` sets its callsign.
-
-## Wake colors
-
-- `wake_light_color`
-- `wake_medium_color`
-- `wake_heavy_color`
-- `wake_super_color`
-
-## Map and procedure colors
-
-- `geo_color`, `sid_color`, `star_color`, `tran_color`
-- `fix_color`, `vor_color`, `rwy_color`, `ils_color`
-- `qdm_color`, `route_tab_color`, `mrva_color`
-- `alert_color`, `bg_color`, `controlled_sector_color`
-
-## Common mistakes
-
-- Including `#` in a profile value.
-- Setting a target color but forgetting its callsign counterpart.
-- Giving assumed traffic too little contrast against the background.
-- Copying a TMA override to region level and changing unrelated airports.
 
 Return to [[Home]] or [[Test Locally]].

@@ -1,0 +1,42 @@
+# `misc_drawings.json` Field Reference
+
+<!-- modding-schema-fields:start:misc_drawings -->
+<!-- Generated from config/modding_schemas/misc_drawings.json. Do not hand-edit inside markers. -->
+
+| Field | Type | Required | Level | Meaning |
+|---|---|---|---|---|
+| `schema` | integer (3..3) | Yes | tma_or_airport | Modding file format version (must be 3). |
+| `airports` | list of string | Yes | tma_or_airport | ICAO airport codes where these supplementary radar drawings apply. |
+| `drawings` | list of object | No | tma_or_airport | Optional list of per-dataset drawing blocks when multiple datasets share one file. |
+| `drawings[].runway_configs` | list of string | No | tma_or_airport | Runway configuration preset IDs that select this drawing dataset. |
+| `drawings[].line_sections` | list of object | No | tma_or_airport | Polyline strokes drawn on the radar MISC layer. |
+| `drawings[].line_sections[].points` | list of point | Yes | tma_or_airport | Ordered [lat, lon] coordinate pairs forming the polyline. |
+| `drawings[].line_sections[].color` | string | No | tma_or_airport | Color role key or #RRGGBB hex string for this polyline. |
+| `drawings[].line_sections[].dash_length` | number (0..) | No | tma_or_airport | Dash segment length in world units (0 draws solid). |
+| `drawings[].line_sections[].gap_length` | number (0..) | No | tma_or_airport | Gap length between dashes in world units. |
+| `drawings[].line_sections[].runway_configs` | list of string | No | tma_or_airport | Runway configuration preset IDs for which this polyline is visible. |
+| `drawings[].filled_polygons` | list of object | No | tma_or_airport | Filled overlay regions drawn on the radar MISC layer. |
+| `drawings[].filled_polygons[].points` | list of point | Yes | tma_or_airport | Ordered [lat, lon] vertex coordinates outlining the filled polygon. |
+| `drawings[].filled_polygons[].color` | string | No | tma_or_airport | Color role key or #RRGGBB(AA) hex fill color. |
+| `drawings[].filled_polygons[].runway_configs` | list of string | No | tma_or_airport | Runway configuration preset IDs for which this polygon is visible. |
+| `drawings[].labels` | list of object | No | tma_or_airport | Static text annotations drawn on the radar MISC layer. |
+| `drawings[].labels[].text` | string | Yes | tma_or_airport | Text string displayed at the label position. |
+| `drawings[].labels[].point` | point | Yes | tma_or_airport | [lat, lon] coordinate pair centering the label. |
+| `drawings[].labels[].color` | string | No | tma_or_airport | Color role key or #RRGGBB hex string for the label text. |
+| `drawings[].labels[].runway_configs` | list of string | No | tma_or_airport | Runway configuration preset IDs for which this label is visible. |
+| `line_sections` | list of object | No | tma_or_airport | Polyline strokes drawn on the radar MISC layer. |
+| `line_sections[].points` | list of point | Yes | tma_or_airport | Ordered [lat, lon] coordinate pairs forming the polyline. |
+| `line_sections[].color` | string | No | tma_or_airport | Color role key or #RRGGBB hex string for this polyline. |
+| `line_sections[].dash_length` | number (0..) | No | tma_or_airport | Dash segment length in world units (0 draws solid). |
+| `line_sections[].gap_length` | number (0..) | No | tma_or_airport | Gap length between dashes in world units. |
+| `line_sections[].runway_configs` | list of string | No | tma_or_airport | Runway configuration preset IDs for which this polyline is visible. |
+| `filled_polygons` | list of object | No | tma_or_airport | Filled overlay regions drawn on the radar MISC layer. |
+| `filled_polygons[].points` | list of point | Yes | tma_or_airport | Ordered [lat, lon] vertex coordinates outlining the filled polygon. |
+| `filled_polygons[].color` | string | No | tma_or_airport | Color role key or #RRGGBB(AA) hex fill color. |
+| `filled_polygons[].runway_configs` | list of string | No | tma_or_airport | Runway configuration preset IDs for which this polygon is visible. |
+| `labels` | list of object | No | tma_or_airport | Static text annotations drawn on the radar MISC layer. |
+| `labels[].text` | string | Yes | tma_or_airport | Text string displayed at the label position. |
+| `labels[].point` | point | Yes | tma_or_airport | [lat, lon] coordinate pair centering the label. |
+| `labels[].color` | string | No | tma_or_airport | Color role key or #RRGGBB hex string for the label text. |
+| `labels[].runway_configs` | list of string | No | tma_or_airport | Runway configuration preset IDs for which this label is visible. |
+<!-- modding-schema-fields:end:misc_drawings -->

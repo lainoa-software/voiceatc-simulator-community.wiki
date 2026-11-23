@@ -1,0 +1,23 @@
+# `constraints.json` Field Reference
+
+<!-- modding-schema-fields:start:constraints -->
+<!-- Generated from config/modding_schemas/constraints.json. Do not hand-edit inside markers. -->
+
+| Field | Type | Required | Level | Meaning |
+|---|---|---|---|---|
+| `schema` | integer (3..3) | Yes | airport | Modding file format version (must be 3). |
+| `airport` | string | Yes | airport | ICAO code of the airport these crossing constraints patch. |
+| `airac_min` | integer (1..) | No | airport | Minimum AIRAC cycle (YYCC) for which this file was authored. |
+| `stars` | map of object | No | airport | STAR procedure or STAR.TRANSITION map of waypoint crossing constraints. |
+| `sids` | map of object | No | airport | SID procedure or SID.TRANSITION map of waypoint crossing constraints. |
+| `approaches` | map of object | No | airport | Instrument approach or APPROACH.TRANSITION map of waypoint crossing constraints. |
+| `<BUCKET>.<PROC>.<FIX>` | object | No | airport | Chart crossing restrictions at one procedure waypoint. |
+| `<BUCKET>.<PROC>.<FIX>.altitude` | object | No | airport | Altitude restriction using published chart wording (at_ft excludes bounds; at_or_above_ft and at_or_below_ft together form a window). |
+| `<BUCKET>.<PROC>.<FIX>.altitude.at_ft` | integer (0..) | No | airport | Mandatory crossing altitude in feet (excludes at_or_above_ft and at_or_below_ft). |
+| `<BUCKET>.<PROC>.<FIX>.altitude.at_or_above_ft` | integer (0..) | No | airport | Minimum crossing altitude floor in feet. |
+| `<BUCKET>.<PROC>.<FIX>.altitude.at_or_below_ft` | integer (0..) | No | airport | Maximum crossing altitude ceiling in feet. |
+| `<BUCKET>.<PROC>.<FIX>.speed` | object | No | airport | Speed restriction using published chart wording. |
+| `<BUCKET>.<PROC>.<FIX>.speed.at_kt` | integer (1..) | No | airport | Exact indicated airspeed restriction in knots. |
+| `<BUCKET>.<PROC>.<FIX>.speed.at_or_above_kt` | integer (1..) | No | airport | Minimum indicated airspeed restriction in knots. |
+| `<BUCKET>.<PROC>.<FIX>.speed.at_or_below_kt` | integer (1..) | No | airport | Maximum indicated airspeed restriction in knots. |
+<!-- modding-schema-fields:end:constraints -->

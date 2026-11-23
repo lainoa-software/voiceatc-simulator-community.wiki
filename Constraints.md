@@ -1,96 +1,43 @@
-# Override procedure constraints
+# Patch procedure crossing constraints
 
-Create `constraints.json` in an [[Airport]] folder only when the navigation
-source lacks a published STAR constraint or contains an incorrect one.
+Create `constraints.json` in an [[Airport]] folder to supply or correct published chart altitude and speed restrictions at procedure fixes.
 
-> [!WARNING]
-> Constraints change aircraft vertical behavior. Use a current chart and check
-> the result in game.
-
-## Prerequisites
-
-- Confirm the airport, STAR, fix, and applicable AIRAC.
-- Verify that the bundled navigation data is actually wrong or incomplete.
-- Know whether the chart says at, above, below, or between.
-
-## Where the files go
+## Where it goes
 
 Put `constraints.json` in the repository **airport folder**, after the terminal scope.
-Example: `R/RC/RCAA/TAIPEI_TMA/RCTP/constraints.json`.
-The local test copy instead uses `community\constraints\local\<ICAO>.json`; see [[Test Locally#airport-drop-ins]].
+Example: `E/ED/EDGG/FRANKFURT_MAIN_TMA/EDDF/constraints.json`. See [[Content Hierarchy]].
+For local testing, place it at `community\constraints\local\<ICAO>.json`; see [[Test Locally]].
 
-## Example
+## The file
 
-One existing restriction from the source file is shown. Copy the full source when testing the airport; do not replace its other corrections with this excerpt.
+<!-- modding-schema-fields:start:constraints -->
+<!-- Generated from config/modding_schemas/constraints.json. Do not hand-edit inside markers. -->
 
-[Source example](https://github.com/lainoa-software/voiceatc-simulator-community/blob/main/R/RC/RCAA/TAIPEI_TMA/RCTP/constraints.json)
-
-```json
-{
-  "airport": "RCTP",
-  "airac_min": 2604,
-  "stars": {
-    "GRAC1A": {
-      "GRACE": {
-        "altitude": {
-          "type": "at",
-          "ft": 20000
-        }
-      }
-    }
-  }
-}
-```
-
-## Steps
-
-1. Set `airport` and `airac_min`.
-2. Add the abbreviated STAR identifier.
-3. Add the exact fix identifier.
-4. Add one `altitude` object.
-5. Use `ft` for a single boundary, or both `min_ft` and `max_ft` for `between`.
-
-## Test locally
-
-Follow [[Test Locally]] for installation and cleanup. Inspect the corrected STAR restriction in the route/vertical profile and follow an arrival through the changed fix. Compare it with the chart and active AIRAC.
+| Field | Type | Required | Level | Meaning |
+|---|---|---|---|---|
+| `schema` | integer (3..3) | Yes | airport | Modding file format version (must be 3). |
+| `airport` | string | Yes | airport | ICAO code of the airport these crossing constraints patch. |
+| `airac_min` | integer (1..) | No | airport | Minimum AIRAC cycle (YYCC) for which this file was authored. |
+| `stars` | map of object | No | airport | STAR procedure or STAR.TRANSITION map of waypoint crossing constraints. |
+| `sids` | map of object | No | airport | SID procedure or SID.TRANSITION map of waypoint crossing constraints. |
+| `approaches` | map of object | No | airport | Instrument approach or APPROACH.TRANSITION map of waypoint crossing constraints. |
+| `<BUCKET>.<PROC>.<FIX>` | object | No | airport | Chart crossing restrictions at one procedure waypoint. |
+| `<BUCKET>.<PROC>.<FIX>.altitude` | object | No | airport | Altitude restriction using published chart wording (at_ft excludes bounds; at_or_above_ft and at_or_below_ft together form a window). |
+| `<BUCKET>.<PROC>.<FIX>.altitude.at_ft` | integer (0..) | No | airport | Mandatory crossing altitude in feet (excludes at_or_above_ft and at_or_below_ft). |
+| `<BUCKET>.<PROC>.<FIX>.altitude.at_or_above_ft` | integer (0..) | No | airport | Minimum crossing altitude floor in feet. |
+| `<BUCKET>.<PROC>.<FIX>.altitude.at_or_below_ft` | integer (0..) | No | airport | Maximum crossing altitude ceiling in feet. |
+| `<BUCKET>.<PROC>.<FIX>.speed` | object | No | airport | Speed restriction using published chart wording. |
+| `<BUCKET>.<PROC>.<FIX>.speed.at_kt` | integer (1..) | No | airport | Exact indicated airspeed restriction in knots. |
+| `<BUCKET>.<PROC>.<FIX>.speed.at_or_above_kt` | integer (1..) | No | airport | Minimum indicated airspeed restriction in knots. |
+| `<BUCKET>.<PROC>.<FIX>.speed.at_or_below_kt` | integer (1..) | No | airport | Maximum indicated airspeed restriction in knots. |
+<!-- modding-schema-fields:end:constraints -->
 
 ## Validate
 
 From the community clone root:
 
 ```powershell
-python tools/constraints_manifest.py --validate-sources
+python tools/constraints_manifest.py --validate-only
 ```
-
-- Confirm every STAR and fix exists in the target AIRAC.
-- Compare each value with the source chart.
-- Spawn or route an arrival on every changed STAR.
-- Inspect the route and vertical profile for the expected restriction.
-
-A successful check reports validated content. If it fails, fix the named file/field; see [[Troubleshooting]].
-
-## Submit
-
-Follow [[Validate and Submit]]. Include the source evidence and what you checked in-game. Do not commit local test flags or generated manifests.
-
-## Schema
-
-| Key | Type | Purpose |
-|---|---|---|
-| `airport` | string | Airport ICAO code |
-| `airac_min` | number | First AIRAC cycle to which the override applies |
-| `stars` | object | STAR identifiers |
-| STAR child key | object | Fix identifiers on that STAR |
-| `altitude.type` | string | `at`, `at_or_above`, `at_or_below`, or `between` |
-| `altitude.ft` | number | Altitude for all types except `between` |
-| `altitude.min_ft` | number | Lower bound for `between` |
-| `altitude.max_ft` | number | Upper bound for `between` |
-
-## Common mistakes
-
-- Using `ft` together with `type: "between"`.
-- Reversing `min_ft` and `max_ft`.
-- Applying an old chart to a newer AIRAC.
-- Correcting a full procedure name when the game uses an abbreviated identifier.
 
 Return to [[Home]] or [[Test Locally]].

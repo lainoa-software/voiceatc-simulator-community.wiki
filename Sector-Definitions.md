@@ -1,32 +1,32 @@
 # Define sector volumes
 
-Create `sector_definitions.json` to define each controller sector's horizontal boundary and vertical limits.
+Create `sector_definitions.json` to define each controller sector's display name (`sectors`) and horizontal/vertical 3D polygon volumes (`volumes`).
 Use an authoritative AIP or sector source.
 
 ## Prerequisites
 
 - Obtain sector polygons and vertical limits.
 - Convert coordinates to decimal latitude and longitude.
-- Choose stable sector IDs for the [[TMA Structure]] layouts and zones.
+- Choose stable sector IDs referenced by [[TMA Layout]] (`tma_layout.json`) and [[TMA Definitions]] (`tma_definitions.json`), or by [[ACC Layout]] / [[ACC Definitions]].
 
 ## Where the files go
 
-Put `sector_definitions.json` in the repository **terminal folder**, beside `tma_structure.json`.
+Put `sector_definitions.json` in the repository **terminal folder** (beside `tma_definitions.json` and `tma_layout.json`) or **FIR/ARTCC folder** (beside `acc_definitions.json` and `acc_layout.json`).
 Example: `E/EG/EGTT/LONDON_TMA/sector_definitions.json`.
 Copy the bundle to `community\sector_data\<scope>\` for testing, with the global override active. See [[Test Locally#repository-layout-datasets-and-sectors]].
 
-A bundle with no `tma_structure.json` offers no playable position: the definitions draw the air, and the
-[[TMA Structure]] says who works it.
-
 ## Example
-
-One sector of the Kalibo bundle, which the Roxas approach works:
-
-[Source example](https://github.com/lainoa-software/voiceatc-simulator-community/blob/main/R/RP/RPHI/KALIBO_TMA/ROXAS_APP/sector_definitions.json)
 
 ```json
 {
-  "sector_definitions": [
+  "schema": 3,
+  "sectors": {
+    "RPVR_APP": {
+      "name": "RPVR",
+      "title": "Roxas Approach"
+    }
+  },
+  "volumes": [
     {
       "sector_ids": ["RPVR_APP"],
       "lower_limit": 0,
@@ -46,18 +46,10 @@ One sector of the Kalibo bundle, which the Roxas approach works:
 
 ## Steps
 
-1. Add one row for each distinct three-dimensional volume.
-2. List in `sector_ids` every sector id that uses that volume. It is always a list, even with one entry, and a row
-   with an empty list is refused.
-3. Enter lower and upper limits in feet.
-4. Trace each polygon in order without crossing or revisiting a point. Split a shape that would need to.
-5. Repeat the first coordinate at the end.
-6. Add `airport` at the top of the file only when every row belongs to one airport, and `is_delegation` on a volume
-   that is not officially part of the playable area.
-
-## Test locally
-
-Follow [[Test Locally]] for installation and cleanup. Select a supported runway flow and sector split. Compare displayed boundaries and vertical limits with the source; check adjoining volumes and departure coverage.
+1. Set `"schema": 3` (and optional `airac_min` if needed).
+2. Add an entry under `sectors` for every sector ID: short `name` (at most 5 characters shown on datablocks), optional long `title` for New Session menus, or `made_of` to compose union sectors out of elemental child sector IDs.
+3. Add one volume row under `volumes` for each distinct 3D polygon boundary (`sector_ids`, `lower_limit`, `higher_limit`, closed `polygon`). Union sectors using `made_of` must not duplicate elemental `volumes[]`.
+4. Trace each polygon in order without crossing or revisiting a point, repeating the first point at the end.
 
 ## Validate
 
@@ -67,19 +59,8 @@ From the community clone root:
 python tools/sector_data_manifest.py --validate-only
 ```
 
-- Parse the file as JSON.
 - Confirm every lower limit is below its upper limit.
-- Confirm every polygon closes and has at least three distinct points.
-- Confirm no polygon crosses itself, touches itself or repeats a point. `python tools/validate_all.py` refuses
-  any that does and names the sector and the points.
-- Check coordinate order, signs, and shared boundaries.
-- Load the sector in game and inspect its horizontal and vertical coverage.
-
-A successful check reports validated content. If it fails, fix the named file/field; see [[Troubleshooting]].
-
-## Submit
-
-Follow [[Validate and Submit]]. Include the source evidence and what you checked in-game. Do not commit local test flags or generated manifests.
+- Confirm every polygon closes and has no self-intersections (`python tools/validate_all.py` checks geometry).
 
 ## Schema
 
@@ -88,34 +69,18 @@ Follow [[Validate and Submit]]. Include the source evidence and what you checked
 
 | Field | Type | Required | Level | Meaning |
 |---|---|---|---|---|
-| `airport` | string | No | tma_or_fir_acc | Optional anchor ICAO airport code when definitions belong to a single airport. |
-| `sector_definitions` | list of object | Yes | tma_or_fir_acc | Airspace sector polygon blocks owned by this TMA or FIR bundle. |
-| `sector_definitions[].sector_ids` | list of string | Yes | tma_or_fir_acc | Sector IDs that use this 3D airspace volume (always a list of strings). |
-| `sector_definitions[].lower_limit` | number (0..66000) | No | tma_or_fir_acc | Lower vertical boundary of the airspace volume in feet MSL (0 if omitted). |
-| `sector_definitions[].higher_limit` | number (0..66000) | No | tma_or_fir_acc | Upper vertical boundary of the airspace volume in feet MSL. |
-| `sector_definitions[].polygon` | list of point | Yes | tma_or_fir_acc | Closed perimeter of [lat, lon] degree coordinate pairs. |
-| `sector_definitions[].is_delegation` | boolean | No | tma_or_fir_acc | True when this volume represents delegated airspace excluded from primary selection. |
+| `schema` | integer (3..3) | Yes | tma_or_fir_acc | Modding file format version (must be 3). |
+| `airac_min` | integer (1..) | No | tma_or_fir_acc | Minimum AIRAC cycle (YYCC) for which this file was authored. |
+| `sectors` | map of object | Yes | tma_or_fir_acc | Catalogue of sector IDs owning display name (<=5 chars), long menu title, and optional made_of union. |
+| `sectors.<SECTOR_ID>.name` | string | Yes | tma_or_fir_acc | Short sector designator shown on datablocks and neighbour lists (at most 5 characters). |
+| `sectors.<SECTOR_ID>.title` | string | Yes | tma_or_fir_acc | Human-readable long sector title shown in New Session menus. |
+| `sectors.<SECTOR_ID>.made_of` | list of string | No | tma_or_fir_acc | Child sector IDs composed into this union sector (mutually exclusive with volume polygons tagging this ID). |
+| `volumes` | list of object | Yes | tma_or_fir_acc | 3D airspace polygon volumes belonging to elemental sectors in this bundle. |
+| `volumes[].sector_ids` | list of string | Yes | tma_or_fir_acc | Elemental sector IDs that share this 3D airspace volume. |
+| `volumes[].lower_limit` | number (0..66000) | No | tma_or_fir_acc | Lower vertical boundary of the airspace volume in feet MSL (0 when omitted). |
+| `volumes[].higher_limit` | number (0..66000) | No | tma_or_fir_acc | Upper vertical boundary of the airspace volume in feet MSL. |
+| `volumes[].polygon` | list of point | Yes | tma_or_fir_acc | Closed perimeter of [lat, lon] coordinate pairs in decimal degrees. |
+| `volumes[].is_delegation` | boolean | No | tma_or_fir_acc | True when this volume represents delegated airspace excluded from primary selection. |
 <!-- modding-schema-fields:end:sector_definitions -->
 
-- `sector_ids` may repeat across rows when a sector has different horizontal boundaries at different altitude
-  bands, or when a piece of one sector is drawn as several plain polygons.
-- `is_delegation` marks air that is not officially in the game: the map never draws it, and the session leaves it
-  out. Do not use it to hide a normal sector.
-- A sector id appears in [[TMA Structure]] as a position's `sector` or `zones`, or as an `on_duty` row's `sectors`.
-
-Each polygon must be a simple ring. No point may appear twice, except that the last point may repeat the first,
-and no two edges may cross or touch. An outline that crosses itself, or a cutout joined to the outline by a
-doubled seam, is not allowed. Write it as several rows with the same sector ids and the same limits, each one a
-plain polygon, so that together they cover the same air.
-
-## Common mistakes
-
-- Treating flight levels as feet without conversion.
-- Swapping latitude and longitude.
-- Leaving gaps or overlaps between adjacent altitude bands.
-- Writing one sector id as a string instead of a one-item list.
-- Renaming a sector without updating [[TMA Structure]].
-- Drawing a cutout as a hole joined to the outline by a seam. Split the sector into plain polygons instead.
-- Repeating a point twice in a row.
-
-Return to [[Home]] or [[Test Locally]].
+Return to [[Home]] or continue with [[TMA Definitions]].
