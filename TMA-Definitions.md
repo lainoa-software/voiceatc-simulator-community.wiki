@@ -36,7 +36,7 @@ For local testing, copy the terminal bundle to `community\sector_data\<scope>\` 
 | `positions[].call_sign` | string | Yes | tma | Controller seat call sign used in layouts, hand-offs, and map_display overrides, in either code form (e.g. LEMD_ALN_APP or LEMDANAPP). |
 | `positions[].unit` | string | Yes | tma | Parent unit ID from units[] staffing this position. |
 | `positions[].frequency` | string | Yes | tma | VHF airband frequency (118.000-136.990 MHz) for this controller position. |
-| `positions[].role` | enum (`approach`, `feeder`, `final`, `tower`, `center`) | No | tma | The seat's job, which the game's simulated controllers read: approach, feeder, final, tower or center. Omit it and the game decides from the sector name as before. |
+| `positions[].role` | enum (`approach`, `feeder`, `final`, `departure`, `tower`, `center`) | No | tma | The seat's job, which the game's simulated controllers read: approach (one seat does the whole approach, feeding and working final), feeder (brings arrivals into order and hands them to final), final (works the last part of the approach down to the tower), departure (climbs departures on their SID and hands them to the center), tower (the runway) or center (en route). Omit it and the game decides from the sector name as before. |
 | `zones` | list of object | No | tma | Control zones (CTR) and aerodrome traffic zones (ATZ) defined in this area. |
 | `zones[].sector` | string | Yes | tma | Sector ID from sector_definitions.json giving the zone polygon. |
 | `zones[].kind` | enum (`CTR`, `ATZ`) | Yes | tma | Airspace zone classification (CTR or ATZ). |
@@ -62,7 +62,7 @@ Each terminal facility (`approach` / `tower`) appears here:
 
 ### `positions[]`
 
-Each named controller seat appears once with its own `call_sign`, its parent `unit`, and its single primary VHF `frequency` (`118.000`–`136.990` MHz). Configurations in [[TMA Layout]] refer to seats by `positions[].call_sign`. A seat may also state its job in an optional `role`: `approach`, `feeder`, `final`, `tower` or `center`. The game's simulated controllers read it; leave it out and the game decides from the sector name.
+Each named controller seat appears once with its own `call_sign`, its parent `unit`, and its single primary VHF `frequency` (`118.000`–`136.990` MHz). Configurations in [[TMA Layout]] refer to seats by `positions[].call_sign`. A seat may also state its job in an optional `role`: `approach` (one seat does the whole approach), `feeder` (brings arrivals into order and hands them to final), `final` (the last part of the approach down to the tower), `departure` (climbs departures on their SID and hands them to the center), `tower` (the runway) or `center` (en route). The game's simulated controllers read it; leave it out and the game decides from the sector name.
 
 ### `zones[]`
 

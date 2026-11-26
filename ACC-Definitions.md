@@ -36,7 +36,7 @@ For local testing, place it under `community\sector_data\<FIR_SCOPE>\acc_definit
 | `positions[].call_sign` | string | Yes | fir_acc | Controller seat call sign used in layouts, hand-offs, and map_display overrides (e.g. LEMD_ALN_APP). |
 | `positions[].unit` | string | Yes | fir_acc | Parent unit ID from units[] staffing this position. |
 | `positions[].frequency` | string | Yes | fir_acc | VHF airband frequency (118.000-136.990 MHz) for this controller position. |
-| `positions[].role` | enum (`approach`, `feeder`, `final`, `tower`, `center`) | No | fir_acc | The seat's job, which the game's simulated controllers read: approach, feeder, final, tower or center. Omit it and the game decides from the sector name as before. |
+| `positions[].role` | enum (`approach`, `feeder`, `final`, `departure`, `tower`, `center`) | No | fir_acc | The seat's job, which the game's simulated controllers read: approach (one seat does the whole approach, feeding and working final), feeder (brings arrivals into order and hands them to final), final (works the last part of the approach down to the tower), departure (climbs departures on their SID and hands them to the center), tower (the runway) or center (en route). Omit it and the game decides from the sector name as before. |
 | `zones` | list of object | No | fir_acc | Control zones (CTR) and aerodrome traffic zones (ATZ) defined in this area. |
 | `zones[].sector` | string | Yes | fir_acc | Sector ID from sector_definitions.json giving the zone polygon. |
 | `zones[].kind` | enum (`CTR`, `ATZ`) | Yes | fir_acc | Airspace zone classification (CTR or ATZ). |
@@ -49,7 +49,7 @@ For local testing, place it under `community\sector_data\<FIR_SCOPE>\acc_definit
 
 - `schema`: must be `3`.
 - `units[]`: declares root FIR centres (`services: ["center"]` and spoken `call_sign`) and optional sub-centres (`part_of` pointing to the parent centre ID, optional `title`, omitting `call_sign` and `services`). Any unit container folder under the FIR (such as `LECP/` or `LECL/` under `L/LE/LECB/`) must match a unit defined here.
-- `positions[]`: declares every ACC seat (`call_sign`, owning `unit`, and single `frequency`). A seat may also state its job in an optional `role`: `approach`, `feeder`, `final`, `tower` or `center`. The game's simulated controllers read it; leave it out and the game decides from the sector name.
+- `positions[]`: declares every ACC seat (`call_sign`, owning `unit`, and single `frequency`). A seat may also state its job in an optional `role`: `approach` (one seat does the whole approach), `feeder` (brings arrivals into order and hands them to final), `final` (the last part of the approach down to the tower), `departure` (climbs departures on their SID and hands them to the center), `tower` (the runway) or `center` (en route). The game's simulated controllers read it; leave it out and the game decides from the sector name.
 - `unassigned_frequencies`: frequencies with no position yet (migration holding list; drains as seats are authored).
 - `zones[]`: optional CTR/ATZ references if declared at FIR scope.
 
