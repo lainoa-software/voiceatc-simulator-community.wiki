@@ -30,11 +30,13 @@ For local testing, place it under `community\sector_data\<FIR_SCOPE>\acc_definit
 | `units[].title` | string | No | fir_acc | Optional display title for a unit or sub-centre shown in selection menus (e.g. Ruta 1). |
 | `units[].services` | list of enum (`center`) | No (units[].part_of is omitted) | fir_acc | ATC services provided by this facility (tower, approach_radar, approach_conventional, center). |
 | `units[].airport` | string | No (units[].services includes tower) | fir_acc | ICAO code of the airport controlled by a tower unit. |
+| `units[].map_kind` | string (`tower`, `approach`, `center`) | No | acc | Colour the sector map paints the unit in when its services would paint another (MXX reads as a center): tower, approach or center. It changes no service and no playable seat. |
 | `units[].unassigned_frequencies` | list of string | No | fir_acc | Frequencies with no position yet (migration holding list). |
 | `positions` | list of object | Yes | fir_acc | Named controller seats staffed by the units in this file, each with its single primary VHF frequency. |
 | `positions[].call_sign` | string | Yes | fir_acc | Controller seat call sign used in layouts, hand-offs, and map_display overrides (e.g. LEMD_ALN_APP). |
 | `positions[].unit` | string | Yes | fir_acc | Parent unit ID from units[] staffing this position. |
 | `positions[].frequency` | string | Yes | fir_acc | VHF airband frequency (118.000-136.990 MHz) for this controller position. |
+| `positions[].role` | enum (`approach`, `feeder`, `final`, `tower`, `center`) | No | fir_acc | The seat's job, which the game's simulated controllers read: approach, feeder, final, tower or center. Omit it and the game decides from the sector name as before. |
 | `zones` | list of object | No | fir_acc | Control zones (CTR) and aerodrome traffic zones (ATZ) defined in this area. |
 | `zones[].sector` | string | Yes | fir_acc | Sector ID from sector_definitions.json giving the zone polygon. |
 | `zones[].kind` | enum (`CTR`, `ATZ`) | Yes | fir_acc | Airspace zone classification (CTR or ATZ). |
@@ -47,7 +49,7 @@ For local testing, place it under `community\sector_data\<FIR_SCOPE>\acc_definit
 
 - `schema`: must be `3`.
 - `units[]`: declares root FIR centres (`services: ["center"]` and spoken `call_sign`) and optional sub-centres (`part_of` pointing to the parent centre ID, optional `title`, omitting `call_sign` and `services`). Any unit container folder under the FIR (such as `LECP/` or `LECL/` under `L/LE/LECB/`) must match a unit defined here.
-- `positions[]`: declares every ACC seat (`call_sign`, owning `unit`, and single `frequency`).
+- `positions[]`: declares every ACC seat (`call_sign`, owning `unit`, and single `frequency`). A seat may also state its job in an optional `role`: `approach`, `feeder`, `final`, `tower` or `center`. The game's simulated controllers read it; leave it out and the game decides from the sector name.
 - `unassigned_frequencies`: frequencies with no position yet (migration holding list; drains as seats are authored).
 - `zones[]`: optional CTR/ATZ references if declared at FIR scope.
 
