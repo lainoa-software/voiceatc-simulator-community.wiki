@@ -64,6 +64,8 @@ Each terminal facility (`approach` / `tower`) appears here:
 
 Each named controller seat appears once with its own `call_sign`, its parent `unit`, and its single primary VHF `frequency` (`118.000`–`136.990` MHz). Configurations in [[TMA Layout]] refer to seats by `positions[].call_sign`. A seat may also list its jobs in an optional `roles`, and one seat can do several: `feeder` (brings arrivals into order and hands them to final), `final` (the last part of the approach down to the tower), `departure` (climbs departures on their SID and hands them to the center), `tower` (the runway) and `center` (en route). For example `["feeder", "final", "departure"]`, `["feeder"]` or `["feeder", "departure"]`. List each job once. The game's simulated controllers read it; leave it out and the game decides from the sector name.
 
+A seat may also carry `airports`, an optional list of the ICAO airports the seat works, for example `["LEMH"]` for a Menorca seat inside a larger TMA. A seat with no list falls back to the airport of its unit, else it works any airport. A file that lists `positions[].airports` requires the build capability `community.seat_airports`, so builds that do not read the key keep the fallback copy of the file.
+
 ### `zones[]`
 
 Each `CTR` or `ATZ` polygon declared in `sector_definitions.json`:
