@@ -18,7 +18,6 @@ For a first test, copy it to `community\misc_drawings\local\<ICAO>.json`; see [[
 
 ```json
 {
-  "schema": 3,
   "airports": ["EFHK"],
   "drawings": [
     {
@@ -38,7 +37,7 @@ For a first test, copy it to `community\misc_drawings\local\<ICAO>.json`; see [[
 
 | Field | Type | Required | Level | Meaning |
 |---|---|---|---|---|
-| `schema` | integer (3..3) | Yes | tma_or_airport | Modding file format version (must be 3). |
+| `schema` | integer (3..3) | No | tma_or_airport | Leave it out. The game reads the file by its content and ignores this key; the community repo adds it for older builds. |
 | `airports` | list of string | Yes | tma_or_airport | ICAO airport codes where these supplementary radar drawings apply. |
 | `drawings` | list of object | No | tma_or_airport | Optional list of per-dataset drawing blocks when multiple datasets share one file. |
 | `drawings[].runway_configs` | list of string | No | tma_or_airport | Runway configuration preset IDs that select this drawing dataset. |

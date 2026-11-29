@@ -5,7 +5,7 @@
 
 | Field | Type | Required | Level | Meaning |
 |---|---|---|---|---|
-| `schema` | integer (3..3) | Yes | scope_1_to_5 | Modding file format version (must be 3). |
+| `schema` | integer (3..3) | No | scope_1_to_5 | Leave it out. The game reads the file by its content and ignores this key; the community repo adds it for older builds. |
 | `airspace_color` | string | No | scope_1_to_5 | RRGGBB or RRGGBBAA hex color (no #) for palette role 'airspace_color'. |
 | `airway_high_color` | string | No | scope_1_to_5 | RRGGBB or RRGGBBAA hex color (no #) for palette role 'airway_high_color'. |
 | `airway_low_color` | string | No | scope_1_to_5 | RRGGBB or RRGGBBAA hex color (no #) for palette role 'airway_low_color'. |

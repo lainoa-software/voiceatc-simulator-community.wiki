@@ -25,6 +25,6 @@ Routes, `colors.json`, and `style.json` do not use `airac_overrides`.
 
 ## Contract
 
-Each override block (`bundled` or `latest`) must be a complete, independently valid Schema 3 document (`"schema": 3`) with the same identity (`airport` or scope) and no nested `airac_overrides`.
+Each override block (`bundled` or `latest`) must be a complete, independently valid document with the same identity (`airport` or scope) and no nested `airac_overrides`.
 
 The repository holds the [file contract](https://github.com/lainoa-software/voiceatc-simulator-community/blob/main/documentation/airac-overrides.md).

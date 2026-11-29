@@ -19,7 +19,7 @@ For local testing, place it at `community\map_display\local\<ICAO>.json` (or `co
 
 | Field | Type | Required | Level | Meaning |
 |---|---|---|---|---|
-| `schema` | integer (3..3) | No | fir_or_tma_or_airport | Modding file format version (must be 3). |
+| `schema` | integer (3..3) | No | fir_or_tma_or_airport | Leave it out. The game reads the file by its content and ignores this key; the community repo adds it for older builds. |
 | `notes` | string | No | fir_or_tma_or_airport | Optional maintainer notes describing this radar map display preset. |
 | `layers` | map of boolean | No | fir_or_tma_or_airport | Default on/off toggle state keyed by MAPS layer name (e.g. FIX, VOR, ILS). |
 | `ils_length_nm` | integer (1..50) | No | fir_or_tma_or_airport | Default extended localizer feather length in nautical miles (1-50). |

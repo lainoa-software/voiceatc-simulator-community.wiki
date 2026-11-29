@@ -22,7 +22,7 @@ Example: `L/LE/LECB/acc_coordination.json`. See [[Content Hierarchy]].
 
 | Field | Type | Required | Level | Meaning |
 |---|---|---|---|---|
-| `schema` | integer (3..3) | No | fir_acc | Modding file format version (must be 3). |
+| `schema` | integer (3..3) | No | fir_acc | Leave it out. The game reads the file by its content and ignores this key; the community repo adds it for older builds. |
 | `agreements` | list of object | Yes | fir_acc | Letters of agreement and position hand-off rules sorted by derived specificity (exact unit ends > position ends > runways > fix > traffic). |
 | `agreements[].name` | string | Yes | fir_acc | Unique agreement identifier within the file. |
 | `agreements[].from` | string | Yes | fir_acc | Transferring centre ID, unit ID, or position call sign. A position call sign matches the flights that position works in the active configuration. |
@@ -36,7 +36,6 @@ Example: `L/LE/LECB/acc_coordination.json`. See [[Content Hierarchy]].
 
 ## The fields in plain words
 
-- `schema`: write `3`.
 - `agreements[]`: follows the same rule shape as [[TMA Coordination]]: unique `name`, `from`, `to`, optional `arrives`/`departs`/`fix`/`runways`, and `level` (`F###`, `A###`, `EVEN`, or `ODD`).
 
 ## Validate

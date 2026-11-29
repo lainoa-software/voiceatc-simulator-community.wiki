@@ -15,7 +15,7 @@ For local testing, place a copy at `community\mva\local\<ICAO>.json`; see [[Test
 
 | Field | Type | Required | Level | Meaning |
 |---|---|---|---|---|
-| `schema` | integer (3..3) | Yes | tma_or_airport | Modding file format version (must be 3). |
+| `schema` | integer (3..3) | No | tma_or_airport | Leave it out. The game reads the file by its content and ignores this key; the community repo adds it for older builds. |
 | `airports` | list of string | Yes | tma_or_airport | ICAO airport codes that share this MVA chart. |
 | `mva_areas` | list of object | Yes | tma_or_airport | Minimum vectoring altitude sectors displayed on the MRVA layer. |
 | `mva_areas[].area_id` | string | Yes | tma_or_airport | Unique identifier for the MVA polygon region. |

@@ -24,7 +24,7 @@ For local testing, place it under `community\sector_data\<FIR_SCOPE>\acc_definit
 
 | Field | Type | Required | Level | Meaning |
 |---|---|---|---|---|
-| `schema` | integer (3..3) | No | fir_acc | Modding file format version (must be 3). |
+| `schema` | integer (3..3) | No | fir_acc | Leave it out. The game reads the file by its content and ignores this key; the community repo adds it for older builds. |
 | `units` | list of object | Yes | fir_acc | ATC units (centres, sub-centres, approach facilities, or towers) defined at this level. |
 | `units[].id` | string | Yes | fir_acc | Unique unit identifier: capital letters or digits in words split by one space, hyphen or underscore (e.g. ESOS_TMA, LECM_CTR, LECM_R1_CTR, LEMD_APP). |
 | `units[].call_sign` | string | No (units[].part_of is omitted (forbidden when part_of is set)) | fir_acc | Spoken radio call sign for this unit; sub-centres inherit from their parent centre. |
@@ -39,6 +39,7 @@ For local testing, place it under `community\sector_data\<FIR_SCOPE>\acc_definit
 | `positions[].unit` | string | Yes | fir_acc | Parent unit ID from units[] staffing this position. |
 | `positions[].frequency` | string | Yes | fir_acc | VHF airband frequency (118.000-136.990 MHz) for this controller position. |
 | `positions[].roles` | list of enum (`feeder`, `final`, `departure`, `tower`, `center`) | No | fir_acc | The seat's jobs, which the game's simulated controllers read. A seat can do several: feeder (brings arrivals into order and hands them to final), final (works the last part of the approach down to the tower), departure (climbs departures on their SID and hands them to the center), tower (the runway) and center (en route), e.g. ["feeder", "final", "departure"], ["feeder"] or ["feeder", "departure"]. Each at most once. Omit it and the game decides from the sector name as before. |
+| `positions[].map_kind` | string (`tower`, `approach`, `center`) | No | fir_acc | Colour the sector map paints this position in when its unit's services or map_kind would paint another (e.g. LECPMXX on LEPAAPP reads as a center): tower, approach or center. Overrides its unit's map_kind; changes no service and no playable seat. |
 | `zones` | list of object | No | fir_acc | Control zones (CTR) and aerodrome traffic zones (ATZ) defined in this area. |
 | `zones[].sector` | string | Yes | fir_acc | Sector ID from sector_definitions.json giving the zone polygon. |
 | `zones[].kind` | enum (`CTR`, `ATZ`) | Yes | fir_acc | Airspace zone classification (CTR or ATZ). |
@@ -47,9 +48,8 @@ For local testing, place it under `community\sector_data\<FIR_SCOPE>\acc_definit
 
 ## The fields in plain words
 
-### `schema`, `units[]`, `positions[]`, and `zones[]`
+### `units[]`, `positions[]`, and `zones[]`
 
-- `schema`: must be `3`.
 - `units[]`: declares root FIR centres (`services: ["center"]` and spoken `call_sign`) and optional sub-centres (`part_of` pointing to the parent centre ID, optional `title`, omitting `call_sign` and `services`). Any unit container folder under the FIR (such as `LECP/` or `LECL/` under `L/LE/LECB/`) must match a unit defined here.
 - `positions[]`: declares every ACC seat (`call_sign`, owning `unit`, and single `frequency`). A seat may also list its jobs in an optional `roles`, and one seat can do several: `feeder` (brings arrivals into order and hands them to final), `final` (the last part of the approach down to the tower), `departure` (climbs departures on their SID and hands them to the center), `tower` (the runway) and `center` (en route). For example `["feeder", "final", "departure"]`, `["feeder"]` or `["feeder", "departure"]`. List each job once. The game's simulated controllers read it; leave it out and the game decides from the sector name.
 - `unassigned_frequencies`: frequencies with no position yet (migration holding list; drains as seats are authored).

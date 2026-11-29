@@ -5,7 +5,7 @@
 
 | Field | Type | Required | Level | Meaning |
 |---|---|---|---|---|
-| `schema` | integer (3..3) | Yes | airport | Modding file format version (must be 3). |
+| `schema` | integer (3..3) | No | airport | Leave it out. The game reads the file by its content and ignores this key; the community repo adds it for older builds. |
 | `airport` | string | Yes | airport | ICAO code of the airport these departure climb variants belong to. |
 | `airac_min` | integer (1..) | No | airport | Minimum AIRAC cycle (YYCC) for which this file was authored. |
 | `sids` | map of object | Yes | airport | Curated alternate SID climb variants keyed by SID ident. |

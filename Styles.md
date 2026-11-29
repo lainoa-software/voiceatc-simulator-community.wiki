@@ -14,7 +14,7 @@ For local testing, place it in `community\color_profiles\<scope>\style.json` alo
 
 | Field | Type | Required | Level | Meaning |
 |---|---|---|---|---|
-| `schema` | integer (3..3) | Yes | scope_1_to_5 | Modding file format version (must be 3). |
+| `schema` | integer (3..3) | No | scope_1_to_5 | Leave it out. The game reads the file by its content and ignores this key; the community repo adds it for older builds. |
 | `forecast_symbol` | string | No | scope_1_to_5 | Symbol name drawn for forecast aircraft tracks. |
 | `incoming_symbol` | string | No | scope_1_to_5 | Symbol name drawn for incoming handoff tracks. |
 | `assumed_symbol` | string | No | scope_1_to_5 | Symbol name drawn for tracks currently under player control. |

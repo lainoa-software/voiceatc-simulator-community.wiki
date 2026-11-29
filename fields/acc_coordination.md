@@ -5,11 +5,11 @@
 
 | Field | Type | Required | Level | Meaning |
 |---|---|---|---|---|
-| `schema` | integer (3..3) | Yes | fir_acc | Modding file format version (must be 3). |
-| `agreements` | list of object | Yes | fir_acc | Letters of agreement and position hand-off rules sorted by derived specificity (position ends > runways > fix). |
+| `schema` | integer (3..3) | No | fir_acc | Leave it out. The game reads the file by its content and ignores this key; the community repo adds it for older builds. |
+| `agreements` | list of object | Yes | fir_acc | Letters of agreement and position hand-off rules sorted by derived specificity (exact unit ends > position ends > runways > fix > traffic). |
 | `agreements[].name` | string | Yes | fir_acc | Unique agreement identifier within the file. |
-| `agreements[].from` | string | Yes | fir_acc | Transferring centre ID, unit ID, or position call sign. |
-| `agreements[].to` | string | Yes | fir_acc | Receiving centre ID, unit ID, or position call sign. |
+| `agreements[].from` | string | Yes | fir_acc | Transferring centre ID, unit ID, or position call sign. A position call sign matches the flights that position works in the active configuration. |
+| `agreements[].to` | string | Yes | fir_acc | Receiving centre ID, unit ID, or position call sign. A position call sign matches the flights that position works in the active configuration. |
 | `agreements[].arrives` | list of string | No | fir_acc | Arrival airport ICAO codes matched by this agreement. |
 | `agreements[].departs` | list of string | No | fir_acc | Departure airport ICAO codes matched by this agreement. |
 | `agreements[].fix` | list of string | No | fir_acc | Boundary fix names along the route where the agreed level applies. |

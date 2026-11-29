@@ -22,7 +22,7 @@ Example: `K/KZBW/BOSTON_TMA/tma_coordination.json`. See [[Content Hierarchy]].
 
 | Field | Type | Required | Level | Meaning |
 |---|---|---|---|---|
-| `schema` | integer (3..3) | No | tma | Modding file format version (must be 3). |
+| `schema` | integer (3..3) | No | tma | Leave it out. The game reads the file by its content and ignores this key; the community repo adds it for older builds. |
 | `agreements` | list of object | Yes | tma | Letters of agreement and position hand-off rules sorted by derived specificity (exact unit ends > position ends > runways > fix > traffic). |
 | `agreements[].name` | string | Yes | tma | Unique agreement identifier within the file. |
 | `agreements[].from` | string | Yes | tma | Transferring centre ID, unit ID, or position call sign. A position call sign matches the flights that position works in the active configuration. The NEIGHBOURS layer reads the end by the same test (TmaAgreements.names_end). |
@@ -36,7 +36,6 @@ Example: `K/KZBW/BOSTON_TMA/tma_coordination.json`. See [[Content Hierarchy]].
 
 ## The fields in plain words
 
-- `schema`: write `3`.
 - `agreements[]`: sorted automatically by derived specificity (`from`/`to` position call signs beat unit IDs, `runways` filters beat un-scoped, and explicit `fix` matches beat airport-wide defaults).
 - `level`: agreed handoff altitude or flight level (`F###`, `A###`, `EVEN`, or `ODD`).
 
@@ -44,7 +43,6 @@ Example: `K/KZBW/BOSTON_TMA/tma_coordination.json`. See [[Content Hierarchy]].
 
 ```json
 {
-  "schema": 3,
   "agreements": [
     {
       "name": "KBOS_ARR_PROVI",

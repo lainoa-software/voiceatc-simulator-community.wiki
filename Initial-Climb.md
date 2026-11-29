@@ -17,7 +17,7 @@ For local hierarchy testing, place it in `community\procedure_options\<scope>\<I
 
 | Field | Type | Required | Level | Meaning |
 |---|---|---|---|---|
-| `schema` | integer (3..3) | Yes | airport | Modding file format version (must be 3). |
+| `schema` | integer (3..3) | No | airport | Leave it out. The game reads the file by its content and ignores this key; the community repo adds it for older builds. |
 | `airport` | string | Yes | airport | ICAO code of the airport these initial climb altitudes govern. |
 | `airac_min` | integer (1..) | No | airport | Minimum AIRAC cycle (YYCC) for which this file was authored. |
 | `initial_climb_ft` | integer (1..) | No | airport | Airport-wide default departure initial climb altitude in feet MSL. |
@@ -32,7 +32,6 @@ For local hierarchy testing, place it in `community\procedure_options\<scope>\<I
 
 ```json
 {
-  "schema": 3,
   "airport": "VABB",
   "airac_min": 2609,
   "initial_climb_ft": 9000

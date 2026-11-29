@@ -26,7 +26,7 @@ For local hierarchy testing, copy it to `community\procedure_options\<scope>\<IC
 
 | Field | Type | Required | Level | Meaning |
 |---|---|---|---|---|
-| `schema` | integer (3..3) | Yes | airport | Modding file format version (must be 3). |
+| `schema` | integer (3..3) | No | airport | Leave it out. The game reads the file by its content and ignores this key; the community repo adds it for older builds. |
 | `airport` | string | Yes | airport | ICAO code of the airport these procedure use rules govern. |
 | `airac_min` | integer (1..) | No | airport | Minimum AIRAC cycle (YYCC) for which this file was authored. |
 | `use` | list of object | Yes | airport | Ordered procedure eligibility and spawn rules resolved by most-specific-wins (named procedure > kind, configs, runways). |
