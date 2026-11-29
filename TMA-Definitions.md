@@ -17,14 +17,16 @@ For local testing, copy the terminal bundle to `community\sector_data\<scope>\` 
 
 ## The file
 
+# `tma_definitions.json` Field Reference
+
 <!-- modding-schema-fields:start:tma_definitions -->
 <!-- Generated from config/modding_schemas/tma_definitions.json. Do not hand-edit inside markers. -->
 
 | Field | Type | Required | Level | Meaning |
 |---|---|---|---|---|
-| `schema` | integer (3..3) | Yes | tma | Modding file format version (must be 3). |
+| `schema` | integer (3..3) | No | tma | Modding file format version (must be 3). |
 | `units` | list of object | Yes | tma | ATC units (centres, sub-centres, approach facilities, or towers) defined at this level. |
-| `units[].id` | string | Yes | tma | Unique unit identifier, either ICAO_PART_TYPE (e.g. LECM_CTR, LECM_R1_CTR, LEMD_APP) or the typed form of a four-character ICAO or FIR prefix and 2 to 6 letters or digits (e.g. LEMHTWR, LECPMXX). |
+| `units[].id` | string | Yes | tma | Unique unit identifier: capital letters or digits in words split by one space, hyphen or underscore (e.g. ESOS_TMA, LECM_CTR, LEMHTWR, LECPMXX). |
 | `units[].call_sign` | string | No (units[].part_of is omitted (forbidden when part_of is set)) | tma | Spoken radio call sign for this unit; sub-centres inherit from their parent centre. |
 | `units[].part_of` | string | No | tma | Parent centre unit ID when this unit is a sub-centre (e.g. LECM_CTR). |
 | `units[].title` | string | No | tma | Optional display title for a unit or sub-centre shown in selection menus (e.g. Ruta 1). |
@@ -33,7 +35,7 @@ For local testing, copy the terminal bundle to `community\sector_data\<scope>\` 
 | `units[].map_kind` | string (`tower`, `approach`, `center`) | No | tma | Colour the sector map paints the unit in when its services would paint another (MXX reads as a center): tower, approach or center. It changes no service and no playable seat. |
 | `units[].unassigned_frequencies` | list of string | No | tma | Frequencies with no position yet (migration holding list). |
 | `positions` | list of object | Yes | tma | Named controller seats staffed by the units in this file, each with its single primary VHF frequency. |
-| `positions[].call_sign` | string | Yes | tma | Controller seat call sign used in layouts, hand-offs, and map_display overrides, in either code form (e.g. LEMD_ALN_APP or LEMDANAPP). |
+| `positions[].call_sign` | string | Yes | tma | Controller seat call sign used in layouts, hand-offs, and map_display overrides (e.g. ESOS 12679, ESOS-W, LEMD_ALN_APP or LEMDANAPP). |
 | `positions[].unit` | string | Yes | tma | Parent unit ID from units[] staffing this position. |
 | `positions[].frequency` | string | Yes | tma | VHF airband frequency (118.000-136.990 MHz) for this controller position. |
 | `positions[].roles` | list of enum (`feeder`, `final`, `departure`, `tower`, `center`) | No | tma | The seat's jobs, which the game's simulated controllers read. A seat can do several: feeder (brings arrivals into order and hands them to final), final (works the last part of the approach down to the tower), departure (climbs departures on their SID and hands them to the center), tower (the runway) and center (en route), e.g. ["feeder", "final", "departure"], ["feeder"] or ["feeder", "departure"]. Each at most once. Omit it and the game decides from the sector name as before. |

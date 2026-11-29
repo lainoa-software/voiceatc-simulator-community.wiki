@@ -12,19 +12,21 @@ For local testing, place it at `community\map_display\local\<ICAO>.json` (or `co
 
 ## The file
 
+# `map_display.json` Field Reference
+
 <!-- modding-schema-fields:start:map_display -->
 <!-- Generated from config/modding_schemas/map_display.json. Do not hand-edit inside markers. -->
 
 | Field | Type | Required | Level | Meaning |
 |---|---|---|---|---|
-| `schema` | integer (3..3) | Yes | fir_or_tma_or_airport | Modding file format version (must be 3). |
+| `schema` | integer (3..3) | No | fir_or_tma_or_airport | Modding file format version (must be 3). |
 | `notes` | string | No | fir_or_tma_or_airport | Optional maintainer notes describing this radar map display preset. |
 | `layers` | map of boolean | No | fir_or_tma_or_airport | Default on/off toggle state keyed by MAPS layer name (e.g. FIX, VOR, ILS). |
 | `ils_length_nm` | integer (1..50) | No | fir_or_tma_or_airport | Default extended localizer feather length in nautical miles (1-50). |
 | `fixes` | list of string | No | fir_or_tma_or_airport | Default curated waypoint/fix idents drawn when curated map mode is active. |
 | `vors` | list of string | No | fir_or_tma_or_airport | Default curated VOR navaid idents drawn when curated map mode is active. |
 | `ndbs` | list of string | No | fir_or_tma_or_airport | Default curated NDB navaid idents drawn when curated map mode is active. |
-| `positions` | map of object | No | fir_or_tma_or_airport | Per-position display overrides keyed by position call sign (e.g. LEBL_CORE_APP, LECM_R1_CTR). |
+| `positions` | map of object | No | fir_or_tma_or_airport | Per-position display overrides keyed by position call sign (e.g. ESOS 12679, LEBL_CORE_APP, LECM_R1_CTR or LEBLTWR). |
 | `positions.<CALL_SIGN>.layers` | map of boolean | No | fir_or_tma_or_airport | MAPS layer toggles replacing defaults when working this position. |
 | `positions.<CALL_SIGN>.ils_length_nm` | integer (1..50) | No | fir_or_tma_or_airport | Position-specific extended localizer feather length in NM (1-50). |
 | `positions.<CALL_SIGN>.airspaces` | list of string | No | fir_or_tma_or_airport | Airspace layer names enabled for this position. |

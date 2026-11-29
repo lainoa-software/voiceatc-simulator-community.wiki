@@ -17,14 +17,16 @@ For local testing, place it under `community\sector_data\<FIR_SCOPE>\acc_definit
 
 ## The file
 
+# `acc_definitions.json` Field Reference
+
 <!-- modding-schema-fields:start:acc_definitions -->
 <!-- Generated from config/modding_schemas/acc_definitions.json. Do not hand-edit inside markers. -->
 
 | Field | Type | Required | Level | Meaning |
 |---|---|---|---|---|
-| `schema` | integer (3..3) | Yes | fir_acc | Modding file format version (must be 3). |
+| `schema` | integer (3..3) | No | fir_acc | Modding file format version (must be 3). |
 | `units` | list of object | Yes | fir_acc | ATC units (centres, sub-centres, approach facilities, or towers) defined at this level. |
-| `units[].id` | string | Yes | fir_acc | Unique unit identifier in ICAO_PART_TYPE format (e.g. LECM_CTR, LECM_R1_CTR, LEMD_APP). |
+| `units[].id` | string | Yes | fir_acc | Unique unit identifier: capital letters or digits in words split by one space, hyphen or underscore (e.g. ESOS_TMA, LECM_CTR, LECM_R1_CTR, LEMD_APP). |
 | `units[].call_sign` | string | No (units[].part_of is omitted (forbidden when part_of is set)) | fir_acc | Spoken radio call sign for this unit; sub-centres inherit from their parent centre. |
 | `units[].part_of` | string | No | fir_acc | Parent centre unit ID when this unit is a sub-centre (e.g. LECM_CTR). |
 | `units[].title` | string | No | fir_acc | Optional display title for a unit or sub-centre shown in selection menus (e.g. Ruta 1). |
