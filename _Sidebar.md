@@ -14,13 +14,16 @@
 - [[Departure Variants]]
 - [[Constraints]]
 - [[Visual Approaches]]
+-----------
 - [[Sector Definitions]]
 - [[TMA Definitions]]
 - [[TMA Layout]]
 - [[TMA Coordination]]
+-----------
 - [[ACC Definitions]]
 - [[ACC Layout]]
 - [[ACC Coordination]]
+-----------
 - [[MVA]]
 - [[Misc Drawings]]
 - [[Map Display]]
