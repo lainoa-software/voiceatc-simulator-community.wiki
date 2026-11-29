@@ -41,6 +41,7 @@
 
 - [[Content Hierarchy]]
 - [[Region]] · [[FIR]] · [[ACC]] · [[TMA]]
+- [[Airspace Basics]]
 - [[Glossary]]
 
 ## Maintainers

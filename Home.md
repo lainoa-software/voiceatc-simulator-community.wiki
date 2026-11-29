@@ -24,6 +24,7 @@ This wiki takes you from your first edit to a contribution other players can use
 
 ## Content hierarchy and local tests
 
+- What unit, position, sector and volume mean, with a Spanish example: [[Airspace Basics]]
 - Layout rules: [[Content Hierarchy]]
 - Local game folder paths: [[Test Locally]]
 - AIRAC variant overrides: [[AIRAC Variants]]
