@@ -41,6 +41,18 @@ For local testing, copy the bundle to `community\sector_data\<scope>\` with the 
 - Each configuration specifies `positions`, mapping each open `call_sign` (declared in [[TMA Definitions]]) to the list of sector or zone IDs it works.
 - `airports`: optional list of ICAO airports served (primary airport first).
 - `valid_for_runways`: optional per-airport filter mapping an ICAO code to matching `runway_configs.json` preset IDs.
+- `preferred`: optional boolean, default `false`. From game version 0.6.4, `true` marks a configuration you recommend. New Session's CONFIGURATION question opens on a **★ PREFERRED** filter that shows only these, with a star on each card, unless the player's selected configuration is not preferred. Mark a handful in a unit with many configurations so players do not scroll through all of them. Older builds ignore the key.
+
+```json
+"configurations": {
+  "LEPAAPP": {
+    "4_NORTH_FLOW": {
+      "positions": { "LEPA_APP_N": ["N1"], "LEPA_APP_S": ["S1"] },
+      "preferred": true
+    }
+  }
+}
+```
 
 ### `runway_combinations[]`
 
